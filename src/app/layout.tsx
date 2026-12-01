@@ -119,9 +119,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const rybbitSiteId = process.env.PUBLIC_RYBBIT_SITE_ID;
-  const rybbitHost = process.env.PUBLIC_RYBBIT_HOST || "https://app.rybbit.io";
-  const rybbitScriptSrc = `${rybbitHost}/api/script.js`;
+  const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+  const umamiHost = process.env.NEXT_PUBLIC_UMAMI_HOST || "https://umami.hellokaton.me";
+  const umamiScriptSrc = `${umamiHost}/script.js`;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -132,11 +132,11 @@ export default function RootLayout({
           dingTalkFont.variable
         )}
       >
-        {/* Rybbit Tracking Script */}
-        {rybbitSiteId && (
+        {/* Umami Analytics Script */}
+        {umamiWebsiteId && (
           <Script
-            src={rybbitScriptSrc}
-            data-site-id={rybbitSiteId}
+            src={umamiScriptSrc}
+            data-website-id={umamiWebsiteId}
             strategy="afterInteractive"
           />
         )}
