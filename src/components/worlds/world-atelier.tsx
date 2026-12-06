@@ -8,12 +8,11 @@ import {
   Mail,
   Sparkles,
 } from "lucide-react";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { GithubHeatmap } from "@/components/github-heatmap";
 import { GitHubIcon, XIcon } from "@/components/icons";
 import { StackMarquee } from "@/components/magic-effects";
 import {
-  BlurFade,
   copyToClipboard,
   Magnetic,
   playTick,
@@ -89,8 +88,29 @@ const CATEGORY_BADGE: Record<ProjectCategory, { zh: string; en: string }> = {
 export function WorldAtelier({ locale, telemetry }: WorldProps) {
   const { theme } = useVisualWorld();
   const [screenIdx, setScreenIdx] = useState(0);
+  const [mount3d, setMount3d] = useState(false);
+  const [ready3d, setReady3d] = useState(false);
   const [copiedRepo, setCopiedRepo] = useState<string | null>(null);
   const zh = locale === "zh";
+
+  // Defer heavy Three.js chunk load until after first paint so Hero LCP is instant
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (
+        cb: () => void,
+        opts?: { timeout: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(() => setMount3d(true), {
+        timeout: 450,
+      });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => setMount3d(true), 120);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const selectedCards = SELECTED_IDS.map((id) =>
     PROJECTS.find((p) => p.id === id),
@@ -124,10 +144,10 @@ export function WorldAtelier({ locale, telemetry }: WorldProps) {
         <div className="min-w-0 bg-[var(--bg)]">
           <SiteHeader locale={locale} currentPath="home" />
 
-          {/* 01 · Editorial Serif-Accented Split Hero + Lazy-Loaded 3D Hardware Display */}
+          {/* 01 · Editorial Serif-Accented Split Hero + Instant-Paint Monitor → Seamless 3D Upgrade */}
           <section className="px-4 sm:px-9 py-10 sm:py-16 border-b border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <BlurFade delay={0.02} yOffset={6}>
+              <div>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono text-xs text-[var(--accent)]">
                   <Sparkles className="size-3.5" strokeWidth={1.8} />
                   <TextScramble
@@ -135,102 +155,123 @@ export function WorldAtelier({ locale, telemetry }: WorldProps) {
                     triggerOnHover
                   />
                 </span>
-              </BlurFade>
+              </div>
 
-              <BlurFade delay={0.06} yOffset={8}>
-                <h1 className="text-[28px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.18] text-[var(--fg)]">
-                  {zh ? (
-                    <>
-                      代码归于无限，
-                      <br />用
-                      <span className="font-serif italic font-normal text-[var(--accent)] mx-1.5">
-                        Taste
-                      </span>
-                      雕刻下一代造物。
-                    </>
-                  ) : (
-                    <>
-                      Code is infinite.
-                      <br />
-                      Sculpting what&apos;s next with{" "}
-                      <span className="font-serif italic font-normal text-[var(--accent)]">
-                        taste
-                      </span>
-                      .
-                    </>
-                  )}
-                </h1>
-              </BlurFade>
+              <h1 className="text-[28px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.18] text-[var(--fg)]">
+                {zh ? (
+                  <>
+                    代码归于无限，
+                    <br />用
+                    <span className="font-serif italic font-normal text-[var(--accent)] mx-1.5">
+                      Taste
+                    </span>
+                    雕刻下一代造物。
+                  </>
+                ) : (
+                  <>
+                    Code is infinite.
+                    <br />
+                    Sculpting what&apos;s next with{" "}
+                    <span className="font-serif italic font-normal text-[var(--accent)]">
+                      taste
+                    </span>
+                    .
+                  </>
+                )}
+              </h1>
 
-              <BlurFade delay={0.1} yOffset={8}>
-                <p className="text-sm sm:text-[15px] leading-[1.76] text-[var(--fg-muted)] max-w-[46ch]">
-                  {zh
-                    ? "我是 Katon。24k+ GitHub Stars 开源作者，正用多 Agent 编排持续交付有品味的 AI 产品、Skills 与开源基础设施。"
-                    : "I'm Katon—24k+ GitHub stars in open source, now orchestrating autonomous agents to ship opinionated AI products, Skills, and developer tools."}
-                </p>
-              </BlurFade>
+              <p className="text-sm sm:text-[15px] leading-[1.76] text-[var(--fg-muted)] max-w-[46ch]">
+                {zh
+                  ? "我是 Katon。24k+ GitHub Stars 开源作者，正用多 Agent 编排持续交付有品味的 AI 产品、Skills 与开源基础设施。"
+                  : "I'm Katon—24k+ GitHub stars in open source, now orchestrating autonomous agents to ship opinionated AI products, Skills, and developer tools."}
+              </p>
 
-              <BlurFade delay={0.14} yOffset={8}>
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <Magnetic intensity={0.2}>
-                    <a
-                      href={`/${locale}/projects/${themeSuffix}`}
-                      className="group inline-flex items-center gap-1.5 h-10 px-4 rounded-[4px] bg-[var(--cta-bg)] text-[var(--cta-fg)] text-xs font-semibold hover:opacity-90 active:scale-[0.97] transition-transform"
-                    >
-                      {zh ? "浏览全部作品" : "Explore Work"}
-                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </a>
-                  </Magnetic>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <Magnetic intensity={0.2}>
                   <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] text-xs font-medium text-[var(--fg)] hover:bg-[var(--surface-alt)] transition-colors"
+                    href={`/${locale}/projects/${themeSuffix}`}
+                    className="group inline-flex items-center gap-1.5 h-10 px-4 rounded-[4px] bg-[var(--cta-bg)] text-[var(--cta-fg)] text-xs font-semibold hover:opacity-90 active:scale-[0.97] transition-transform"
                   >
-                    <Mail className="size-3.5 text-[var(--accent)]" />
-                    {zh ? "联系我" : "Get in touch"}
+                    {zh ? "浏览全部作品" : "Explore Work"}
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </a>
-                  <a
-                    href="https://github.com/hellokaton"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="size-10 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
-                  >
-                    <GitHubIcon className="size-4" />
-                  </a>
-                  <a
-                    href="https://x.com/hellokaton"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="X"
-                    className="size-10 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
-                  >
-                    <XIcon className="size-3.5" />
-                  </a>
-                </div>
-              </BlurFade>
+                </Magnetic>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] text-xs font-medium text-[var(--fg)] hover:bg-[var(--surface-alt)] transition-colors"
+                >
+                  <Mail className="size-3.5 text-[var(--accent)]" />
+                  {zh ? "联系我" : "Get in touch"}
+                </a>
+                <a
+                  href="https://github.com/hellokaton"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="size-10 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+                >
+                  <GitHubIcon className="size-4" />
+                </a>
+                <a
+                  href="https://x.com/hellokaton"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  className="size-10 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+                >
+                  <XIcon className="size-3.5" />
+                </a>
+              </div>
             </div>
 
             <div className="lg:col-span-6 space-y-2.5">
-              <Suspense
-                fallback={
-                  <div className="w-full h-[245px] sm:h-[325px] rounded-[6px] border border-[var(--border)] bg-[var(--surface)]/60 flex items-center justify-center">
-                    <img
-                      src={ATELIER_SCREENS[0].image}
-                      alt="Artifox Studio preview"
-                      width={640}
-                      height={400}
-                      fetchPriority="high"
-                      className="w-[82%] aspect-[16/10] object-cover rounded-[4px] border border-[var(--border-strong)] shadow-2xl"
+              <div className="relative w-full h-[245px] sm:h-[325px]">
+                {/* Instant 0ms SSR Monitor Underlay (LCP paints immediately with zero JS wait) */}
+                <div
+                  aria-hidden={ready3d}
+                  className={`absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-300 ${
+                    ready3d ? "opacity-0 pointer-events-none" : "opacity-100"
+                  }`}
+                >
+                  <div className="relative w-[84%] max-w-[410px] rounded-[5px] p-[5px] bg-[#22201e] border border-[var(--border-strong)] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65)]">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-[1.5px] left-3 right-3 h-[2px] rounded-full bg-[var(--accent)]"
                     />
+                    <div className="aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-zinc-950">
+                      <img
+                        src={ATELIER_SCREENS[screenIdx].image}
+                        alt={ATELIER_SCREENS[screenIdx].label}
+                        width={960}
+                        height={600}
+                        fetchPriority="high"
+                        decoding="sync"
+                        className="size-full object-cover"
+                      />
+                    </div>
                   </div>
-                }
-              >
-                <ThreeStudio
-                  theme={theme}
-                  screenImage={ATELIER_SCREENS[screenIdx].image}
-                  className="w-full h-[245px] sm:h-[325px]"
-                />
-              </Suspense>
+                  <div className="w-7 h-5 bg-gradient-to-b from-zinc-500/70 to-zinc-600/80" />
+                  <div className="w-28 h-1.5 rounded-[2px] bg-zinc-500/70 shadow-md" />
+                </div>
+
+                {/* Interactive WebGL 3D Monitor — fades in smoothly ONLY once first textured frame is rendered */}
+                {mount3d && (
+                  <Suspense fallback={null}>
+                    <div
+                      className={`absolute inset-0 transition-opacity duration-300 ${
+                        ready3d ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      <ThreeStudio
+                        theme={theme}
+                        screenImage={ATELIER_SCREENS[screenIdx].image}
+                        onReady={() => setReady3d(true)}
+                        className="w-full h-full"
+                      />
+                    </div>
+                  </Suspense>
+                )}
+              </div>
               <div className="flex flex-wrap items-center justify-center gap-1.5">
                 {ATELIER_SCREENS.map((s, idx) => (
                   <button

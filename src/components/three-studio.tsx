@@ -10,6 +10,7 @@ interface ThreeStudioProps {
   theme: ColorTheme;
   screenImage?: string;
   className?: string;
+  onReady?: () => void;
 }
 
 const CHAMPAGNE_GOLD = 0xd4a359;
@@ -24,9 +25,12 @@ export default function ThreeStudio({
   theme,
   screenImage = "/images/artifox_hero.webp",
   className = "w-full h-[250px] sm:h-[310px]",
+  onReady,
 }: ThreeStudioProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const screenMatRef = useRef<THREE.MeshBasicMaterial | null>(null);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
   // Hot-swap screen texture without rebuilding WebGL context
   useEffect(() => {
@@ -127,7 +131,10 @@ export default function ThreeStudio({
     // 3. Live screen plane
     const screenGeo = new THREE.PlaneGeometry(4.28, 2.66);
     const loader = new THREE.TextureLoader();
-    const initialTex = loader.load(screenImage);
+    const initialTex = loader.load(screenImage, () => {
+      renderer.render(scene, camera);
+      onReadyRef.current?.();
+    });
     initialTex.colorSpace = THREE.SRGBColorSpace;
     initialTex.anisotropy = 8;
     const screenMat = new THREE.MeshBasicMaterial({ map: initialTex });
