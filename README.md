@@ -1,109 +1,92 @@
-# 个人作品集网站
+<div align="center">
 
-基于 Next.js 15 构建的现代化响应式个人作品集网站，使用 TypeScript、Tailwind CSS 和 Framer Motion。
+# hellokaton.me
 
-## 🌟 功能特性
+**Personal Homepage of Katon (`@hellokaton`)**
 
-- **响应式设计**: 完美适配所有设备
-- **深色/浅色模式**: 根据系统偏好自动切换主题
-- **动画效果**: 流畅的页面过渡和微交互
-- **GitHub 集成**: 实时 GitHub 贡献日历
-- **SEO 优化**: 支持 Meta 标签和 OpenGraph
-- **性能优先**: 优化核心网页指标
+[Live Site](https://hellokaton.me) · [简体中文](./README.zh-CN.md) · [`/llms.txt`](https://hellokaton.me/llms.txt) · [`/en.md`](https://hellokaton.me/en.md)
 
-## 🚀 技术栈
+</div>
 
-- **框架**: [Next.js 15](https://nextjs.org/)
-- **语言**: [TypeScript](https://www.typescriptlang.org/)
-- **样式**: [Tailwind CSS](https://tailwindcss.com/)
-- **UI 组件**: [shadcn/ui](https://ui.shadcn.com/)
-- **动画**: [Framer Motion](https://www.framer.com/motion/)
-- **内容管理**: [MDX](https://mdxjs.com/)
-- **部署**: [Vercel](https://vercel.com)
+---
 
-## 📦 安装指南
+## Overview
 
-1. 克隆仓库：
+`hellokaton.me` is my personal homepage — built as an **Agent-Native, static-first** web experience with an architectural Champagne Obsidian design system (`#090807` + `#d4a359`), interactive 3D hardware display, live GitHub telemetry, and first-class machine-readable mirrors for LLMs and coding agents.
 
-```bash
-git clone https://github.com/hellokaton/hellokaton.me
+## Highlights
+
+- **Champagne Obsidian Atelier Design System** — Architectural `45°` diagonal hatched rails, `Instrument Serif` editorial accent, precision `3px / 4px / 6px` micro-chamfer radii, and full Light / Dark mode support (`D`).
+- **Interactive PBR 3D Hardware Display** — Lazy-loaded Three.js brushed-titanium monitor rendering live product screens (`Artifox`, `Y2K Themes`, `China Ranking`) with pointer drag-to-orbit inertia and `IntersectionObserver` offscreen pausing.
+- **Agent-Native by Default** — Static [`/llms.txt`](https://hellokaton.me/llms.txt), [`/llms-full.txt`](https://hellokaton.me/llms-full.txt), [`/zh.md`](https://hellokaton.me/zh.md), and [`/en.md`](https://hellokaton.me/en.md) endpoints, plus an instant Human ↔ Agent Markdown view toggle (`M`).
+- **Command Palette & Tactile Micro-Interactions** — Zero-latency `⌘K` search across all projects, open-source repositories, and actions; spring-physics magnetic CTAs, 3D tilt cards, optional Web Audio tactile micro-ticks (muted by default), and a 52-week interactive GitHub contribution heatmap.
+- **Bilingual & Performance-First** — Full Chinese (`/zh`) and English (`/en`) routes with automatic language routing, 0ms static SSR HTML, async-split Three.js chunk, and WebP-optimized media.
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | [Astro 7](https://astro.build) (`output: "static"`) + [React 19](https://react.dev) Islands |
+| Styling | [Tailwind CSS v4](https://tailwindcss.com) (`@tailwindcss/vite`) |
+| 3D & Motion | [Three.js](https://threejs.org) (lazy-loaded PBR) · [Motion](https://motion.dev) |
+| Command Menu | [cmdk](https://cmdk.paco.me) · [Lucide Icons](https://lucide.dev) |
+| Quality | [TypeScript](https://www.typescriptlang.org) · [Biome](https://biomejs.dev) |
+| Analytics | [Umami](https://umami.is) (privacy-friendly, optional via env) |
+
+## Project Structure
+
+```text
+├── public/
+│   ├── favicons/                 # App icons
+│   └── images/                   # WebP-optimized visual assets
+└── src/
+    ├── components/
+    │   ├── worlds/world-atelier.tsx  # Main Atelier homepage
+    │   ├── three-studio.tsx          # Lazy-loaded PBR 3D hardware display
+    │   ├── github-heatmap.tsx        # 52-week interactive contribution graph
+    │   ├── command-menu.tsx          # ⌘K command palette
+    │   ├── agent-markdown-view.tsx   # Live Human ↔ Agent Markdown view
+    │   ├── site-chrome.tsx           # Unified header & footer
+    │   ├── floating-dock.tsx         # Theme / sound / md / ⌘K dock
+    │   └── motion-primitives.tsx     # Tilt, Magnetic, Scramble & tactile audio
+    ├── data/profile.ts           # Profile, projects & open-source catalog
+    ├── layouts/BaseLayout.astro  # SEO, JSON-LD, fonts & Umami
+    ├── lib/
+    │   ├── github.ts             # Build-time GitHub telemetry fetcher
+    │   └── llms.ts               # /llms.txt & Markdown mirror generator
+    └── pages/
+        ├── index.astro           # Locale auto-router
+        ├── zh/ & en/             # Bilingual homepage & /projects routes
+        └── llms*.txt.ts / *.md.ts # Static Agent-Native endpoints
 ```
 
-2. 安装依赖：
+## Local Development
 
 ```bash
+# 1. Install dependencies
 pnpm install
+
+# 2. Start local dev server
+pnpm dev
+
+# 3. Lint & typecheck
+pnpm lint
+pnpm typecheck
+
+# 4. Build & preview static output
+pnpm build
+pnpm preview
 ```
 
-3. 启动开发服务器：
+### Environment Variables (Optional)
+
+Copy `.env.example` if you want Umami analytics enabled in production builds:
 
 ```bash
-pnpm run dev
+PUBLIC_UMAMI_WEBSITE_ID=your_website_id
+PUBLIC_UMAMI_HOST=https://umami.hellokaton.me
 ```
 
-4. 在浏览器中打开 [http://localhost:3000](http://localhost:3000)
+## License
 
-## 🔧 配置说明
-
-1. 在 `src/data/resume.tsx` 中更新个人信息
-2. 更新 `src/data/products.ts` 来添加推荐产品
-3. 在 `tailwind.config.ts` 中自定义主题颜色
-
-## 📁 项目结构
-
-```
-├── public/           # 静态资源
-├── src/
-│   ├── app/         # Next.js 应用路由页面
-│   ├── components/  # React 组件
-│   ├── data/        # 数据文件和类型定义
-│   └── lib/         # 工具函数
-```
-
-## 🎨 自定义主题
-
-在 `tailwind.config.ts` 中自定义主题：
-
-```ts
-theme: {
-  extend: {
-    colors: {
-      primary: {...},
-      secondary: {...},
-    }
-  }
-}
-```
-
-## 🛠️ 开发命令
-
-```bash
-# 启动开发服务器
-pnpm run dev
-
-# 生产环境构建
-pnpm run build
-
-# 启动生产服务器
-pnpm start
-
-# 代码检查
-pnpm run lint
-```
-
-## 📱 渐进式网页应用
-
-本网站支持 PWA 功能：
-
-- Service Worker 支持
-- 离线访问功能
-- 安装提示
-- 应用清单
-
-## 📄 开源协议
-
-[MIT](LICENSE)
-
-## 🙏 致谢
-
-- [StarKnightt/prasendev](https://github.com/StarKnightt/prasendev) 提供的项目模板
+[MIT](./LICENSE) © Katon (`@hellokaton`)
