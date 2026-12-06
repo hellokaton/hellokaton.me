@@ -5,60 +5,57 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { ColorTheme } from "@/components/style-provider";
+import type { ContributionDay } from "@/lib/github";
 
 interface ThreeStudioProps {
-  variant: "cubes" | "gyro" | "monolith";
+  variant: "constellation" | "device" | "terrain";
   theme: ColorTheme;
   accentHex?: number;
+  screenImage?: string;
+  days?: ContributionDay[];
   className?: string;
 }
 
-function createBrushedTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 256;
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    ctx.fillStyle = "#888888";
-    ctx.fillRect(0, 0, 256, 256);
-    for (let y = 0; y < 256; y++) {
-      const v = 118 + Math.floor(Math.sin(y * 1.7) * 14 + (y % 5) * 4);
-      ctx.fillStyle = `rgb(${v},${v},${v})`;
-      ctx.fillRect(0, y, 256, 1);
-    }
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2, 2);
-  return tex;
-}
-
 /**
- * Studio-lit PBR 3D sculptures for all 3 DevTool Editions:
- * - cubes (Obsidian Grid): 7 chamfered brushed-titanium cubes + refractive glass hero cube
- * - gyro (Solaris): concentric brushed-titanium orbital rings + glowing amber-copper core
- * - monolith (Blueprint): architectural titanium & smoked glass slabs + emerald/terracotta axis
+ * Three MEANINGFUL, data/product-driven PBR 3D studio centerpieces:
+ * 1. `constellation` (Fleet): Live Multi-Agent Orchestration Graph — central Katon Core
+ *    connected via optical fiber filaments to 6 orbiting artifact nodes with pulsing data packets.
+ * 2. `device` (Studio): Physical chamfered brushed-titanium & glass 3D Hardware Display
+ *    rendering Katon's ACTUAL live product screenshots (Artifox / Y2K / game-copycat) in 3D!
+ * 3. `terrain` (Terrain): Real 3D extruded architectural commit relief built directly from
+ *    Katon's live 52-week GitHub contribution data (34,888 commits)!
  */
 export function ThreeStudio({
   variant,
   theme,
   accentHex = 0x38bdf8,
-  className = "w-full h-[300px]",
+  screenImage = "/images/artifox_hero.png",
+  days = [],
+  className = "w-full h-[320px]",
 }: ThreeStudioProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const accentRef = useRef<{
-    glass?: THREE.MeshPhysicalMaterial;
-    rim?: THREE.PointLight;
-  }>({});
+  const screenMatRef = useRef<THREE.MeshBasicMaterial | null>(null);
+  const accentLightRef = useRef<THREE.PointLight | null>(null);
+
+  // Swap live product texture on the 3D Hardware Display without rebuilding WebGL
+  useEffect(() => {
+    if (variant !== "device" || !screenMatRef.current) return;
+    const loader = new THREE.TextureLoader();
+    loader.load(screenImage, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      if (screenMatRef.current) {
+        const prev = screenMatRef.current.map;
+        screenMatRef.current.map = tex;
+        screenMatRef.current.needsUpdate = true;
+        prev?.dispose();
+      }
+    });
+  }, [variant, screenImage]);
 
   useEffect(() => {
-    if (accentRef.current.glass) {
-      accentRef.current.glass.color.setHex(accentHex);
-      accentRef.current.glass.emissive.setHex(accentHex);
-    }
-    if (accentRef.current.rim) {
-      accentRef.current.rim.color.setHex(accentHex);
+    if (accentLightRef.current) {
+      accentLightRef.current.color.setHex(accentHex);
     }
   }, [accentHex]);
 
@@ -78,13 +75,13 @@ export function ThreeStudio({
     }
 
     const isDark = theme === "dark";
-    const width = container.clientWidth || 360;
-    const height = container.clientHeight || 310;
+    const width = container.clientWidth || 440;
+    const height = container.clientHeight || 320;
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = isDark ? 1.28 : 1.06;
+    renderer.toneMappingExposure = isDark ? 1.2 : 1.05;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -96,235 +93,242 @@ export function ThreeStudio({
     roomEnv.dispose();
     pmrem.dispose();
 
-    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(
+      variant === "device" ? 28 : 34,
+      width / height,
+      0.1,
+      100,
+    );
     camera.position.set(
       0,
-      0,
-      variant === "monolith" ? 6.4 : variant === "gyro" ? 6.6 : 7.3,
+      variant === "terrain" ? 2.4 : 0,
+      variant === "device" ? 6.8 : variant === "terrain" ? 7.2 : 6.8,
     );
+    if (variant === "terrain") {
+      camera.lookAt(0, -0.2, 0);
+    }
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, isDark ? 2.8 : 2.1);
-    keyLight.position.set(5, 6, 6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, isDark ? 2.6 : 2.0);
+    keyLight.position.set(5, 7, 6);
     scene.add(keyLight);
 
-    const rimA = new THREE.PointLight(accentHex, isDark ? 18 : 10, 18);
-    rimA.position.set(-4, -2.5, 4);
-    scene.add(rimA);
+    const rimLight = new THREE.PointLight(accentHex, isDark ? 16 : 9, 20);
+    rimLight.position.set(-4.5, 2.5, 4.5);
+    scene.add(rimLight);
+    accentLightRef.current = rimLight;
 
-    const rimB = new THREE.PointLight(
-      variant === "gyro" ? 0xf97316 : 0xf59e0b,
-      isDark ? 11 : 5,
-      16,
-    );
-    rimB.position.set(4.5, 3.5, 2.5);
-    scene.add(rimB);
-
-    const brushedTex = createBrushedTexture();
     const root = new THREE.Group();
     scene.add(root);
 
-    const disposables: { dispose: () => void }[] = [brushedTex, envRT];
-    const animParts: {
-      obj: THREE.Object3D;
-      baseY: number;
-      phase: number;
-      amp: number;
-      spin?: [number, number, number];
-    }[] = [];
+    const disposables: { dispose: () => void }[] = [envRT];
+    const updaters: ((t: number) => void)[] = [];
 
-    if (variant === "cubes") {
-      const geo = new RoundedBoxGeometry(0.94, 0.94, 0.94, 5, 0.085);
-      disposables.push(geo);
-
-      const darkMetal = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x262832 : 0xd4d4dc,
-        metalness: 0.9,
-        roughness: 0.2,
-        roughnessMap: brushedTex,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.12,
-        envMapIntensity: isDark ? 1.9 : 1.35,
-      });
-
-      const chromeMetal = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x3f495e : 0x22242c,
-        metalness: 0.95,
-        roughness: 0.12,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        emissive: isDark ? 0x0c243a : 0x091624,
-        emissiveIntensity: isDark ? 0.45 : 0.16,
-        envMapIntensity: 2.1,
-      });
-
-      const glassMat = new THREE.MeshPhysicalMaterial({
+    if (variant === "constellation") {
+      // 1. Live Multi-Agent Orchestration Graph
+      const coreGeo = new THREE.OctahedronGeometry(0.62, 1);
+      const coreMat = new THREE.MeshPhysicalMaterial({
         color: accentHex,
-        metalness: 0.15,
-        roughness: 0.08,
-        transmission: 0.62,
+        metalness: 0.25,
+        roughness: 0.12,
+        transmission: 0.52,
         thickness: 0.8,
-        ior: 1.5,
         clearcoat: 1.0,
         emissive: accentHex,
-        emissiveIntensity: isDark ? 0.28 : 0.12,
+        emissiveIntensity: isDark ? 0.55 : 0.25,
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      root.add(coreMesh);
+
+      const haloGeo = new THREE.TorusGeometry(1.18, 0.015, 16, 96);
+      const haloMat = new THREE.MeshStandardMaterial({
+        color: isDark ? 0x64748b : 0x94a3b8,
+        metalness: 0.9,
+        roughness: 0.2,
+      });
+      const halo1 = new THREE.Mesh(haloGeo, haloMat);
+      halo1.rotation.set(Math.PI / 2.4, 0.2, 0);
+      const halo2 = new THREE.Mesh(haloGeo, haloMat);
+      halo2.scale.setScalar(1.38);
+      halo2.rotation.set(-Math.PI / 3, 0.5, 0.2);
+      root.add(halo1, halo2);
+
+      // 6 satellite artifact nodes connected to central orchestrator by glowing filaments + traveling packets
+      const nodeGeo = new RoundedBoxGeometry(0.36, 0.36, 0.36, 3, 0.05);
+      const nodeMat = new THREE.MeshPhysicalMaterial({
+        color: isDark ? 0x252834 : 0x1e2028,
+        metalness: 0.9,
+        roughness: 0.18,
+        clearcoat: 0.9,
+      });
+      const packetGeo = new THREE.SphereGeometry(0.055, 12, 12);
+      const packetMat = new THREE.MeshBasicMaterial({ color: accentHex });
+      const lineMat = new THREE.LineBasicMaterial({
+        color: accentHex,
+        transparent: true,
+        opacity: isDark ? 0.42 : 0.5,
       });
 
-      accentRef.current = { glass: glassMat, rim: rimA };
-      disposables.push(darkMetal, chromeMetal, glassMat);
+      disposables.push(
+        coreGeo,
+        coreMat,
+        haloGeo,
+        haloMat,
+        nodeGeo,
+        nodeMat,
+        packetGeo,
+        packetMat,
+        lineMat,
+      );
 
-      const layout: [number, number, number, "dark" | "chrome" | "glass"][] = [
-        [-1.08, 0.72, 0.1, "dark"],
-        [0.02, 0.96, -0.32, "chrome"],
-        [1.1, 0.44, 0.22, "dark"],
-        [-0.78, -0.68, 0.34, "dark"],
-        [0.24, -0.14, 0.76, "glass"],
-        [1.02, -0.82, -0.2, "chrome"],
-        [-0.14, -1.04, -0.58, "dark"],
+      const satPositions: THREE.Vector3[] = [
+        new THREE.Vector3(1.85, 0.85, 0.45),
+        new THREE.Vector3(-1.9, 0.65, 0.55),
+        new THREE.Vector3(1.45, -1.15, 0.72),
+        new THREE.Vector3(-1.4, -1.05, -0.65),
+        new THREE.Vector3(0.35, 1.55, -1.1),
+        new THREE.Vector3(-0.25, -1.45, 1.15),
       ];
 
-      layout.forEach(([x, y, z, kind], i) => {
-        const mat =
-          kind === "glass"
-            ? glassMat
-            : kind === "chrome"
-              ? chromeMetal
-              : darkMetal;
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(x, y, z);
-        root.add(mesh);
-        animParts.push({ obj: mesh, baseY: y, phase: i * 0.85, amp: 0.075 });
+      satPositions.forEach((pos, idx) => {
+        const sat = new THREE.Mesh(nodeGeo, nodeMat);
+        sat.position.copy(pos);
+        root.add(sat);
+
+        const pts = [new THREE.Vector3(0, 0, 0), pos];
+        const lGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        disposables.push(lGeo);
+        root.add(new THREE.Line(lGeo, lineMat));
+
+        const packet = new THREE.Mesh(packetGeo, packetMat);
+        root.add(packet);
+
+        updaters.push((t) => {
+          sat.rotation.x = t * 0.4 + idx;
+          sat.rotation.y = t * 0.5 + idx;
+          const p = (t * 0.45 + idx * 0.17) % 1;
+          packet.position.lerpVectors(new THREE.Vector3(0, 0, 0), pos, p);
+        });
       });
 
-      root.rotation.set(0.42, -0.58, 0.16);
-    } else if (variant === "gyro") {
-      // Solaris — precision brushed-titanium orbital gyro rings + floating amber solar core
-      const outerRingGeo = new THREE.TorusGeometry(1.55, 0.065, 28, 96);
-      const midRingGeo = new THREE.TorusGeometry(1.12, 0.055, 24, 84);
-      const innerRingGeo = new THREE.TorusGeometry(0.76, 0.04, 20, 72);
-      const coreGeo = new RoundedBoxGeometry(0.68, 0.68, 0.68, 5, 0.1);
-      disposables.push(outerRingGeo, midRingGeo, innerRingGeo, coreGeo);
-
-      const titaniumMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x3b3840 : 0x262429,
-        metalness: 0.94,
-        roughness: 0.18,
-        roughnessMap: brushedTex,
-        clearcoat: 0.9,
-        envMapIntensity: 1.9,
+      updaters.push((t) => {
+        coreMesh.rotation.y = t * 0.45;
+        coreMesh.rotation.x = t * 0.25;
+        halo1.rotation.z = t * 0.18;
+        halo2.rotation.z = -t * 0.14;
       });
-
-      const copperMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0xd4d0cc : 0x9ca3af,
+      root.rotation.set(0.18, -0.25, 0);
+    } else if (variant === "device") {
+      // 2. Physical 3D Brushed-Titanium Hardware Display showcasing Katon's REAL Product Screenshots!
+      const chassisGeo = new RoundedBoxGeometry(4.55, 2.92, 0.16, 4, 0.05);
+      const chassisMat = new THREE.MeshPhysicalMaterial({
+        color: isDark ? 0x22232b : 0xd4d4dc,
         metalness: 0.92,
-        roughness: 0.14,
-        clearcoat: 1.0,
-        envMapIntensity: 2.0,
-      });
-
-      const solarCoreMat = new THREE.MeshPhysicalMaterial({
-        color: 0xf97316,
-        metalness: 0.25,
-        roughness: 0.1,
-        transmission: 0.42,
-        thickness: 0.9,
-        clearcoat: 1.0,
-        emissive: 0xea580c,
-        emissiveIntensity: isDark ? 0.55 : 0.22,
-      });
-
-      accentRef.current = { glass: solarCoreMat, rim: rimA };
-      disposables.push(titaniumMat, copperMat, solarCoreMat);
-
-      const r1 = new THREE.Mesh(outerRingGeo, titaniumMat);
-      r1.rotation.set(0.7, 0.3, 0);
-      const r2 = new THREE.Mesh(midRingGeo, copperMat);
-      r2.rotation.set(-0.6, 0.8, 0.3);
-      const r3 = new THREE.Mesh(innerRingGeo, titaniumMat);
-      r3.rotation.set(0.9, -0.4, 0.5);
-      const core = new THREE.Mesh(coreGeo, solarCoreMat);
-
-      root.add(r1, r2, r3, core);
-      animParts.push(
-        { obj: r1, baseY: 0, phase: 0, amp: 0, spin: [0.16, 0.24, 0.08] },
-        { obj: r2, baseY: 0, phase: 1, amp: 0, spin: [-0.28, 0.18, -0.1] },
-        { obj: r3, baseY: 0, phase: 2, amp: 0, spin: [0.22, -0.32, 0.14] },
-        {
-          obj: core,
-          baseY: 0,
-          phase: 0.5,
-          amp: 0.06,
-          spin: [0.35, 0.45, 0.12],
-        },
-      );
-
-      root.rotation.set(0.24, -0.42, 0.08);
-    } else {
-      // Blueprint — architectural titanium + smoked optical glass + emerald laser axis
-      const slabWide = new RoundedBoxGeometry(2.35, 0.22, 1.5, 4, 0.035);
-      const slabTall = new RoundedBoxGeometry(0.95, 1.85, 0.24, 4, 0.035);
-      const glassPane = new RoundedBoxGeometry(1.45, 1.15, 0.12, 4, 0.025);
-      const accentBar = new RoundedBoxGeometry(0.08, 1.65, 0.08, 2, 0.015);
-      disposables.push(slabWide, slabTall, glassPane, accentBar);
-
-      const titaniumMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x353742 : 0xd4d4d8,
-        metalness: 0.88,
-        roughness: 0.22,
-        roughnessMap: brushedTex,
-        clearcoat: 0.55,
-        envMapIntensity: isDark ? 1.8 : 1.3,
-      });
-
-      const obsidianMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x22242c : 0x18181b,
-        metalness: 0.78,
-        roughness: 0.18,
-        clearcoat: 0.9,
-        clearcoatRoughness: 0.1,
-        envMapIntensity: 1.7,
-      });
-
-      const frostedGlass = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x71717a : 0x94a3b8,
-        metalness: 0.12,
-        roughness: 0.22,
-        transmission: 0.48,
-        thickness: 0.5,
-        ior: 1.48,
-        clearcoat: 1.0,
-      });
-
-      const barMat = new THREE.MeshPhysicalMaterial({
-        color: 0x10b981,
-        metalness: 0.35,
         roughness: 0.2,
-        emissive: 0x059669,
-        emissiveIntensity: isDark ? 0.55 : 0.24,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.12,
+        envMapIntensity: 1.8,
       });
+      const chassis = new THREE.Mesh(chassisGeo, chassisMat);
+      root.add(chassis);
 
-      accentRef.current = { glass: barMat, rim: rimA };
-      disposables.push(titaniumMat, obsidianMat, frostedGlass, barMat);
+      // Subtle glowing edge accent strip along the top edge
+      const rimBarGeo = new RoundedBoxGeometry(4.3, 0.03, 0.18, 2, 0.01);
+      const rimBarMat = new THREE.MeshBasicMaterial({ color: accentHex });
+      const rimBar = new THREE.Mesh(rimBarGeo, rimBarMat);
+      rimBar.position.set(0, 1.46, 0);
+      root.add(rimBar);
 
-      const m1 = new THREE.Mesh(slabWide, titaniumMat);
-      m1.position.set(0, -0.62, 0);
-      const m2 = new THREE.Mesh(slabTall, obsidianMat);
-      m2.position.set(-0.48, 0.25, -0.22);
-      const m3 = new THREE.Mesh(glassPane, frostedGlass);
-      m3.position.set(0.42, 0.32, 0.34);
-      const m4 = new THREE.Mesh(accentBar, barMat);
-      m4.position.set(-0.98, 0.22, -0.22);
+      // Live screen plane textured with Katon's actual screenshot
+      const screenGeo = new THREE.PlaneGeometry(4.32, 2.7);
+      const loader = new THREE.TextureLoader();
+      const initialTex = loader.load(screenImage);
+      initialTex.colorSpace = THREE.SRGBColorSpace;
+      initialTex.anisotropy = 8;
 
-      root.add(m1, m2, m3, m4);
-      animParts.push(
-        { obj: m1, baseY: -0.62, phase: 0, amp: 0.035 },
-        { obj: m2, baseY: 0.25, phase: 1.4, amp: 0.06 },
-        { obj: m3, baseY: 0.32, phase: 2.8, amp: 0.08 },
-        { obj: m4, baseY: 0.22, phase: 1.4, amp: 0.06 },
+      const screenMat = new THREE.MeshBasicMaterial({ map: initialTex });
+      screenMatRef.current = screenMat;
+      const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+      screenMesh.position.set(0, 0, 0.086);
+      root.add(screenMesh);
+
+      // Subtle floating glass reflection sheet slightly in front
+      const standGeo = new RoundedBoxGeometry(1.4, 0.08, 0.7, 3, 0.02);
+      const standMesh = new THREE.Mesh(standGeo, chassisMat);
+      standMesh.position.set(0, -1.68, -0.1);
+      root.add(standMesh);
+
+      disposables.push(
+        chassisGeo,
+        chassisMat,
+        rimBarGeo,
+        rimBarMat,
+        screenGeo,
+        screenMat,
+        initialTex,
+        standGeo,
       );
 
-      root.rotation.set(0.32, -0.62, 0.06);
+      root.rotation.set(0.08, -0.22, 0.02);
+      updaters.push((t) => {
+        root.position.y = Math.sin(t * 1.1) * 0.06;
+      });
+    } else {
+      // 3. Real 3D Extruded GitHub Contribution Terrain (from Katon's live 364-day data!)
+      const cols = 26; // last 26 weeks (6 months of dense 34.8k velocity)
+      const rows = 7;
+      const slice = days.slice(-(cols * rows));
+      const baseGeo = new RoundedBoxGeometry(5.6, 0.16, 1.9, 3, 0.03);
+      const baseMat = new THREE.MeshPhysicalMaterial({
+        color: isDark ? 0x161c1a : 0xd8e2dd,
+        metalness: 0.85,
+        roughness: 0.28,
+        clearcoat: 0.5,
+      });
+      const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+      baseMesh.position.set(0, -0.12, 0);
+      root.add(baseMesh);
+
+      const barGeo = new THREE.BoxGeometry(0.15, 1, 0.15);
+      const palette = isDark
+        ? [0x1c2522, 0x065f46, 0x059669, 0x10b981, 0x6ee7b7]
+        : [0xe2e8f0, 0x6ee7b7, 0x10b981, 0x059669, 0x065f46];
+
+      const mats = palette.map(
+        (hex, lvl) =>
+          new THREE.MeshPhysicalMaterial({
+            color: hex,
+            metalness: lvl >= 3 ? 0.45 : 0.7,
+            roughness: 0.22,
+            clearcoat: 0.8,
+            emissive: lvl === 4 ? hex : 0x000000,
+            emissiveIntensity: lvl === 4 && isDark ? 0.4 : 0,
+          }),
+      );
+
+      disposables.push(baseGeo, baseMat, barGeo, ...mats);
+
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const idx = c * rows + r;
+          const day = slice[idx];
+          const lvl = day ? day.level : (((c + r) % 4) as 0 | 1 | 2 | 3 | 4);
+          const h =
+            0.08 + lvl * 0.26 + (day ? Math.min(day.count / 45, 0.45) : 0);
+          const bar = new THREE.Mesh(barGeo, mats[lvl]);
+          bar.scale.y = h;
+          bar.position.set(
+            (c - (cols - 1) / 2) * 0.2,
+            h / 2 - 0.04,
+            (r - (rows - 1) / 2) * 0.22,
+          );
+          root.add(bar);
+        }
+      }
+
+      root.rotation.set(0.18, -0.45, 0);
     }
 
+    // Real drag-to-orbit + hover parallax with inertia
     const drag = {
       active: false,
       lastX: 0,
@@ -356,10 +360,10 @@ export function ThreeStudio({
         const dy = e.clientY - drag.lastY;
         drag.lastX = e.clientX;
         drag.lastY = e.clientY;
-        drag.velY = dx * 0.008;
-        drag.velX = dy * 0.008;
+        drag.velY = dx * 0.007;
+        drag.velX = dy * 0.007;
         drag.rotY += drag.velY;
-        drag.rotX = Math.max(-0.9, Math.min(0.9, drag.rotX + drag.velX));
+        drag.rotX = Math.max(-0.65, Math.min(0.65, drag.rotX + drag.velX));
       }
     };
 
@@ -379,8 +383,8 @@ export function ThreeStudio({
     container.addEventListener("pointerleave", onPointerLeave);
 
     const ro = new ResizeObserver(() => {
-      const w = container.clientWidth || 360;
-      const h = container.clientHeight || 310;
+      const w = container.clientWidth || 440;
+      const h = container.clientHeight || 320;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -414,25 +418,17 @@ export function ThreeStudio({
       const t = (now - start) * 0.001;
       if (!drag.active) {
         drag.rotY += drag.velY;
-        drag.rotX = Math.max(-0.9, Math.min(0.9, drag.rotX + drag.velX));
-        drag.velY *= 0.94;
-        drag.velX *= 0.94;
+        drag.rotX = Math.max(-0.65, Math.min(0.65, drag.rotX + drag.velX));
+        drag.velY *= 0.93;
+        drag.velX *= 0.93;
       }
 
       if (!reducedMotion) {
-        root.rotation.y = baseRotY + t * 0.2 + drag.rotY + drag.hoverX * 0.26;
-        root.rotation.x =
-          baseRotX + Math.sin(t * 0.5) * 0.06 + drag.rotX + drag.hoverY * 0.2;
-        for (const p of animParts) {
-          if (p.amp > 0) {
-            p.obj.position.y = p.baseY + Math.sin(t * 1.1 + p.phase) * p.amp;
-          }
-          if (p.spin) {
-            p.obj.rotation.x = p.spin[0] * t + p.phase;
-            p.obj.rotation.y = p.spin[1] * t + p.phase;
-            p.obj.rotation.z = p.spin[2] * t;
-          }
-        }
+        const autoSpin =
+          variant === "device" ? Math.sin(t * 0.5) * 0.14 : t * 0.16;
+        root.rotation.y = baseRotY + autoSpin + drag.rotY + drag.hoverX * 0.24;
+        root.rotation.x = baseRotX + drag.rotX + drag.hoverY * 0.16;
+        for (const fn of updaters) fn(t);
       }
 
       renderer.render(scene, camera);
@@ -448,6 +444,7 @@ export function ThreeStudio({
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerup", onPointerUp);
       container.removeEventListener("pointerleave", onPointerLeave);
+      screenMatRef.current = null;
       for (const d of disposables) d.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {

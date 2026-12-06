@@ -2,10 +2,6 @@
 
 import { motion } from "motion/react";
 
-/**
- * MagicUI-inspired Animated Architectural Grid Pattern for Hero backdrop.
- * Crisp SVG hairline grid + softly pulsing illuminated cells + radial vignette mask.
- */
 const HIGHLIGHT_CELLS = [
   { x: 2, y: 1, d: 0 },
   { x: 5, y: 2, d: 0.8 },
@@ -20,60 +16,23 @@ const HIGHLIGHT_CELLS = [
 ];
 
 export function AnimatedGridBackdrop({
-  edition,
+  edition = "fleet",
 }: {
-  edition: "obsidian" | "solaris" | "blueprint";
+  edition?: "fleet" | "studio" | "terrain";
 }) {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Edition-specific optical ambient light */}
-      {edition === "obsidian" && (
-        <div
-          className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px]"
-          style={{
-            background:
-              "radial-gradient(ellipse 62% 55% at 50% 0%, var(--accent-soft), transparent 72%)",
-          }}
-        />
-      )}
+      <div
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 62% 55% at 50% 0%, var(--accent-soft), transparent 72%)",
+        }}
+      />
 
-      {edition === "solaris" && (
-        <>
-          <div
-            className="absolute -bottom-28 right-[-8%] w-[780px] h-[420px]"
-            style={{
-              background:
-                "radial-gradient(ellipse 60% 58% at 65% 65%, var(--accent-soft), transparent 72%)",
-            }}
-          />
-          <div
-            className="absolute top-0 inset-x-0 h-px"
-            style={{
-              background:
-                "linear-gradient(90deg, transparent 10%, var(--accent) 50%, transparent 90%)",
-              opacity: 0.45,
-            }}
-          />
-        </>
-      )}
-
-      {edition === "blueprint" && (
-        <div
-          className="absolute inset-0 opacity-65"
-          style={{
-            backgroundImage:
-              "radial-gradient(var(--dot-color) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-            maskImage:
-              "radial-gradient(ellipse 75% 70% at 50% 40%, black 35%, transparent 90%)",
-          }}
-        />
-      )}
-
-      {/* Architectural SVG Hairline Grid + Animated Highlight Cells */}
       <svg
         className="absolute inset-0 size-full"
         style={{
@@ -98,39 +57,26 @@ export function AnimatedGridBackdrop({
         </defs>
         <rect width="100%" height="100%" fill={`url(#hk-grid-${edition})`} />
 
-        {edition !== "blueprint" &&
-          HIGHLIGHT_CELLS.map((cell) => (
-            <motion.rect
-              key={`${cell.x}-${cell.y}`}
-              x={cell.x * 44 + 1}
-              y={cell.y * 44 + 1}
-              width="42"
-              height="42"
-              fill="var(--accent)"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: [0, 0.14, 0] }}
-              transition={{
-                duration: 4.2,
-                delay: cell.d,
-                repeat: Number.POSITIVE_INFINITY,
-                repeatDelay: 1.8,
-                ease: "easeInOut",
-              }}
-            />
-          ))}
+        {HIGHLIGHT_CELLS.map((cell) => (
+          <motion.rect
+            key={`${cell.x}-${cell.y}`}
+            x={cell.x * 44 + 1}
+            y={cell.y * 44 + 1}
+            width="42"
+            height="42"
+            fill="var(--accent)"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 0.14, 0] }}
+            transition={{
+              duration: 4.2,
+              delay: cell.d,
+              repeat: Number.POSITIVE_INFINITY,
+              repeatDelay: 1.8,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
       </svg>
-
-      {/* Blueprint edition corner architectural crosshairs */}
-      {edition === "blueprint" && (
-        <>
-          <span className="absolute top-3 left-3 font-mono text-xs text-[var(--fg-subtle)] opacity-60">
-            + 00.00
-          </span>
-          <span className="absolute top-3 right-3 font-mono text-xs text-[var(--fg-subtle)] opacity-60">
-            1060PX +
-          </span>
-        </>
-      )}
     </div>
   );
 }
@@ -150,7 +96,6 @@ const STACK_ITEMS = [
   "Playwright Verify",
 ];
 
-/** MagicUI-inspired seamless monochrome stack marquee */
 export function StackMarquee() {
   return (
     <section

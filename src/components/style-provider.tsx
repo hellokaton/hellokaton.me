@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-export type VisualWorld = "obsidian" | "solaris" | "blueprint";
+export type VisualWorld = "fleet" | "studio" | "terrain";
 export type ColorTheme = "light" | "dark";
 
 interface WorldContextValue {
@@ -27,10 +27,10 @@ interface WorldContextValue {
 }
 
 const WorldContext = createContext<WorldContextValue | null>(null);
-const VALID_WORLDS: VisualWorld[] = ["obsidian", "solaris", "blueprint"];
+const VALID_WORLDS: VisualWorld[] = ["fleet", "studio", "terrain"];
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-  const [world, setWorldState] = useState<VisualWorld>("obsidian");
+  const [world, setWorldState] = useState<VisualWorld>("fleet");
   const [theme, setThemeState] = useState<ColorTheme>("dark");
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [agentMode, setAgentMode] = useState(false);
@@ -60,7 +60,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
   const setTheme = useCallback((next: ColorTheme) => {
     setThemeState(next);
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("hk-theme-v7", next);
+    localStorage.setItem("hk-theme-v8", next);
     const url = new URL(window.location.href);
     url.searchParams.set("theme", next);
     window.history.replaceState({}, "", url.toString());
@@ -70,7 +70,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => {
       const next: ColorTheme = prev === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      localStorage.setItem("hk-theme-v7", next);
+      localStorage.setItem("hk-theme-v8", next);
       const url = new URL(window.location.href);
       url.searchParams.set("theme", next);
       window.history.replaceState({}, "", url.toString());
@@ -86,7 +86,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     setWorldState(next);
     setAgentMode(false);
     document.documentElement.dataset.world = next;
-    localStorage.setItem("hk-world-v7", next);
+    localStorage.setItem("hk-world-v8", next);
 
     const url = new URL(window.location.href);
     url.searchParams.delete("style");
@@ -118,9 +118,9 @@ export function StyleProvider({ children }: { children: ReactNode }) {
           target.isContentEditable);
       if (isInput || e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.key === "1") setWorld("obsidian");
-      else if (e.key === "2") setWorld("solaris");
-      else if (e.key === "3") setWorld("blueprint");
+      if (e.key === "1") setWorld("fleet");
+      else if (e.key === "2") setWorld("studio");
+      else if (e.key === "3") setWorld("terrain");
       else if (e.key.toLowerCase() === "d") toggleTheme();
       else if (e.key.toLowerCase() === "m") toggleAgentMode();
     };

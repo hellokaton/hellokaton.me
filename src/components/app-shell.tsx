@@ -6,6 +6,8 @@ import { FloatingDock } from "@/components/floating-dock";
 import { MotionProvider } from "@/components/motion-primitives";
 import { StyleProvider, useVisualWorld } from "@/components/style-provider";
 import { WorldDevTool } from "@/components/worlds/world-devtool";
+import { WorldStudio } from "@/components/worlds/world-studio";
+import { WorldTerrain } from "@/components/worlds/world-terrain";
 import type { GithubTelemetry } from "@/lib/github";
 
 interface AppShellProps {
@@ -24,7 +26,15 @@ function ActiveWorld({ locale, telemetry }: AppShellProps) {
     return <AgentMarkdownView locale={locale} />;
   }
 
-  return <WorldDevTool edition={world} locale={locale} telemetry={telemetry} />;
+  if (world === "studio") {
+    return <WorldStudio locale={locale} telemetry={telemetry} />;
+  }
+
+  if (world === "terrain") {
+    return <WorldTerrain locale={locale} telemetry={telemetry} />;
+  }
+
+  return <WorldDevTool locale={locale} telemetry={telemetry} />;
 }
 
 export function HomeApp({ locale, telemetry }: AppShellProps) {

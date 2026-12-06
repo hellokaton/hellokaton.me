@@ -33,7 +33,7 @@ const personJsonLd = {
 <!doctype html>
 <html
   lang={locale === "zh" ? "zh-CN" : "en"}
-  data-world="obsidian"
+  data-world="fleet"
   data-theme="dark"
 >
   <head>
@@ -71,22 +71,21 @@ const personJsonLd = {
       rel="stylesheet"
     />
 
-    <!-- Zero-flash initial edition + theme hydration -->
     <script is:inline>
       (() => {
         try {
           const params = new URLSearchParams(window.location.search);
-          const validWorlds = ["obsidian", "solaris", "blueprint"];
+          const validWorlds = ["fleet", "studio", "terrain"];
           const qWorld = params.get("world") || params.get("style");
-          const savedWorld = localStorage.getItem("hk-world-v7");
+          const savedWorld = localStorage.getItem("hk-world-v8");
           const world = validWorlds.includes(qWorld)
             ? qWorld
             : validWorlds.includes(savedWorld)
               ? savedWorld
-              : "obsidian";
+              : "fleet";
 
           const qTheme = params.get("theme");
-          const savedTheme = localStorage.getItem("hk-theme-v7");
+          const savedTheme = localStorage.getItem("hk-theme-v8");
           const theme =
             qTheme === "dark" || qTheme === "light"
               ? qTheme

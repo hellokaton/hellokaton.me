@@ -5,14 +5,11 @@ import { motion } from "motion/react";
 import { useVisualWorld, type VisualWorld } from "@/components/style-provider";
 
 const WORLDS: { id: VisualWorld; zh: string; en: string }[] = [
-  { id: "obsidian", zh: "黑曜网格", en: "Obsidian" },
-  { id: "solaris", zh: "星际光束", en: "Solaris" },
-  { id: "blueprint", zh: "建筑蓝图", en: "Blueprint" },
+  { id: "fleet", zh: "舰队中枢", en: "Fleet" },
+  { id: "studio", zh: "视觉展厅", en: "Studio" },
+  { id: "terrain", zh: "数据地形", en: "Terrain" },
 ];
 
-/**
- * Single unified bottom preview dock for the 3 DevTool Editions + Light/Dark + Agent Markdown + ⌘K.
- */
 export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
   const {
     world,

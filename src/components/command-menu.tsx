@@ -83,27 +83,27 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
     key: string;
   }[] = [
     {
-      id: "obsidian",
-      label: zh ? "黑曜网格 (Obsidian)" : "Obsidian Grid",
+      id: "fleet",
+      label: zh ? "舰队中枢 (Fleet)" : "Fleet Command",
       desc: zh
-        ? "动态网格 · 3D 立方簇 · 冰蓝光束"
-        : "Animated grid · 3D cubes · Ice cyan",
+        ? "动态网格 · 3D Agent 星图 · 冰蓝光束"
+        : "Animated grid · 3D Agent Constellation · Ice cyan",
       key: "1",
     },
     {
-      id: "solaris",
-      label: zh ? "星际光束 (Solaris)" : "Solaris",
+      id: "studio",
+      label: zh ? "视觉展厅 (Studio)" : "Visual Studio",
       desc: zh
-        ? "蚀日地平线 · 3D 陀螺环 · 暖琥珀"
-        : "Solar horizon · 3D gyro · Warm amber",
+        ? "电影大字 · 3D 真机产品展台 · 暖琥珀"
+        : "Cinema type · 3D Hardware Product Display · Amber",
       key: "2",
     },
     {
-      id: "blueprint",
-      label: zh ? "建筑蓝图 (Blueprint)" : "Blueprint",
+      id: "terrain",
+      label: zh ? "数据地形 (Terrain)" : "Commit Terrain",
       desc: zh
-        ? "45° 斜线导轨 · 3D 建筑雕塑 · 翠绿"
-        : "Hatched rails · 3D monolith · Emerald",
+        ? "斜线导轨 · 3D 真实提交地形 · 翠绿"
+        : "Hatched rails · 3D GitHub Commit Relief · Emerald",
       key: "3",
     },
   ];
