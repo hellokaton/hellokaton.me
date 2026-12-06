@@ -53,7 +53,7 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
       role="dialog"
       aria-modal="true"
       aria-label="Command Menu"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/55 backdrop-blur-sm"
       onClick={close}
     >
       <div
@@ -62,7 +62,7 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
       >
         <Command label="Command Menu" className="w-full">
           <div className="flex items-center border-b border-[var(--border)] px-4">
-            <Search className="size-4 text-[var(--accent)] mr-3 shrink-0" />
+            <Search className="size-4 text-[var(--fg-muted)] mr-3 shrink-0" />
             <Command.Input
               autoFocus
               placeholder={t("placeholder")}
@@ -91,7 +91,7 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
               heading={t("groupWorld")}
               className="mb-2 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-[var(--fg-muted)]"
             >
-              {(["paper", "cinema", "playground"] as const).map((w) => (
+              {(["minimalist", "framed", "devtool"] as const).map((w) => (
                 <Command.Item
                   key={w}
                   value={`world ${w} ${tWorlds(w)}`}
@@ -99,11 +99,11 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                   className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Palette className="size-4 text-[var(--accent)]" />
+                    <Palette className="size-4 text-[var(--fg-muted)]" />
                     <span>{tWorlds(w)}</span>
                   </span>
                   {world === w && (
-                    <span className="text-xs font-medium text-[var(--accent)]">
+                    <span className="font-mono text-xs text-[var(--fg-muted)]">
                       Active
                     </span>
                   )}

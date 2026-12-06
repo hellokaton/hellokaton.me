@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import {
-  Bricolage_Grotesque,
   DM_Sans,
   JetBrains_Mono,
   Newsreader,
   Noto_Serif_SC,
-  Syne,
 } from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
@@ -16,6 +14,7 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import type { ReactNode } from "react";
+import { MotionProvider } from "@/components/motion-primitives";
 import { SiteShell } from "@/components/site-shell";
 import { StyleProvider } from "@/components/style-provider";
 import { PROFILE } from "@/data/profile";
@@ -23,6 +22,7 @@ import { routing } from "@/i18n/routing";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-dm-sans",
   display: "swap",
 });
@@ -30,6 +30,7 @@ const dmSans = DM_Sans({
 const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400", "500"],
+  style: ["normal", "italic"],
   variable: "--font-newsreader",
   display: "swap",
 });
@@ -41,23 +42,9 @@ const notoSerifSC = Noto_Serif_SC({
   preload: false,
 });
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -185,8 +172,8 @@ export default async function LocaleLayout({
     <html
       lang={locale === "zh" ? "zh-CN" : "en"}
       suppressHydrationWarning
-      data-world="paper"
-      className={`${dmSans.variable} ${newsreader.variable} ${notoSerifSC.variable} ${syne.variable} ${bricolage.variable} ${jetbrains.variable}`}
+      data-world="minimalist"
+      className={`${dmSans.variable} ${newsreader.variable} ${notoSerifSC.variable} ${jetbrains.variable}`}
     >
       <head>
         <link rel="describedby" href="/llms.txt" />
@@ -206,9 +193,11 @@ export default async function LocaleLayout({
         )}
 
         <NextIntlClientProvider messages={messages}>
-          <StyleProvider>
-            <SiteShell locale={locale}>{children}</SiteShell>
-          </StyleProvider>
+          <MotionProvider>
+            <StyleProvider>
+              <SiteShell locale={locale}>{children}</SiteShell>
+            </StyleProvider>
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

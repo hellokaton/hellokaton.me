@@ -1,62 +1,58 @@
 {
   "meta": {
     "title": "Katon (@hellokaton) — AI Native Builder",
-    "description": "代码已无限供给，品味与想象力才是护城河。来自中国的 AI Native Builder，24,300+ GitHub Stars 开源作者，打造 Artifox、Agent Skills 与下一代软件。",
+    "description": "为自主 Agent 时代锻造有品味的软件。来自中国的 AI Native Builder，24,300+ GitHub Stars 开源作者，打造 Artifox、Agent Skills 与下一代工具。",
     "projectsTitle": "全部作品 — Katon (@hellokaton)",
     "projectsDescription": "Katon 的 AI 原生产品、Agent Skills、MCP 服务端与 24k+★ 开源项目全集。"
   },
   "nav": {
     "work": "作品",
     "oss": "开源",
-    "about": "关于",
     "contact": "联系",
     "allWork": "全部作品",
-    "menu": "导航菜单",
+    "menu": "菜单",
     "close": "关闭"
   },
   "worlds": {
-    "paper": "01 留白画册",
-    "cinema": "02 暗幕剧场",
-    "playground": "03 未来玩具盒"
+    "minimalist": "极简志",
+    "framed": "建筑线框",
+    "devtool": "暗黑架构"
   },
   "hero": {
-    "manifestoTitle": "代码已无限供给，品味与想象力才是最后的护城河。",
-    "manifestoCinema": "软件正在长出意志。我造人类与 Agent 共创的新物种。",
-    "manifestoPlayground": "告别手写软件的旧时代。一人一队 Agent，把野想法在几小时内变成真的。",
-    "intro": "我是 Katon（@hellokaton），来自中国的 AI Native Builder。曾经写出 24,000+ Stars 的开源框架；如今和一群自主 Agent 一起，以小时级速度把狂想锻造成能玩、能用、有灵魂的软件——从 AI 影像工坊 Artifox，到把 2026 编程工具开回 2008 网吧的皮肤，再到一句话造出完整游戏的 Agent Skill。",
-    "primaryCta": "看我造了什么",
-    "secondaryCta": "直接聊聊",
-    "chinaOrigin": "中国 · UTC+8",
-    "starsNote": "24,300+ GitHub Stars",
-    "velocityNote": "近一年 34,888 次工程提交",
-    "audienceNote": "X 11.9k · YouTube 20k+ · 小红书 14k+"
+    "devtoolHeadline": "为自主 Agent 时代，锻造有品味的软件。",
+    "intro": "Katon（@hellokaton），来自中国的 AI Native Builder。24,300+ GitHub Stars 开源作者；正用多 Agent 编排打造 Artifox、Agent Skills 与下一代开发者工具。",
+    "primaryCta": "浏览作品",
+    "secondaryCta": "联系合作",
+    "starsNote": "24,300+ Stars",
+    "velocityNote": "34,888 年度提交",
+    "origin": "中国 · UTC+8"
   },
   "sections": {
-    "selectedWork": "近期交付",
-    "selectedWorkSub": "不写 PPT，只看跑在真实世界里的东西。",
-    "openSource": "开源足迹",
-    "openSourceSub": "从十年前的 Blade（5.8k★）与 Tale（4.8k★），到今天的 MCP 与 Agent Skills——工具变了，对简洁和手感的偏执没变。",
-    "beliefs": "构建哲学",
-    "connect": "一起造点有意思的",
-    "connectSub": "如果你也在探索多 Agent 工程、AI 原生产品，或者单纯想聊聊下一个十年的软件形态，随时写信或在 X 上找我。",
-    "viewAll": "浏览全部 {count} 件作品",
+    "selectedWork": "精选交付",
+    "selectedWorkSub": "跑在真实世界里的软件、皮肤、游戏与 Agent 协议。",
+    "openSource": "开源谱系",
+    "openSourceSub": "从 Blade（5.8k★）与 Tale（4.8k★），到今天的 MCP 与 Agent Skills。",
+    "beliefs": "构建原则",
+    "connect": "一起造点定义未来的东西",
+    "connectSub": "探索多 Agent 工程、AI 原生产品或高品味独立项目，欢迎直接写信或在 X 上交流。",
+    "viewAll": "全部 {count} 件作品",
     "openLive": "在线体验",
     "viewCode": "源码",
-    "agentRead": "给你的 AI Agent 读：/llms.txt",
+    "agentRead": "/llms.txt",
     "copied": "已复制"
   },
   "beliefs": [
     {
-      "title": "一人成军，但不妥协品味",
-      "body": "Agent 让代码边际成本趋近于零，也让平庸软件泛滥。真正稀缺的，是知道什么值得做、以及删掉多余九成的克制。"
+      "title": "一人成军，绝不妥协手感",
+      "body": "Agent 让代码边际成本归零，也让平庸软件泛滥。真正稀缺的，是删掉多余九成的判断力。"
     },
     {
-      "title": "严肃的架构，好玩的灵魂",
-      "body": "写过百万级并发系统，也会花周末给 2026 年的 AI 编程工具做一套 2008 年 QQ 空间皮肤。顶级工程师不该无聊。"
+      "title": "硬核系统，不无聊的灵魂",
+      "body": "能写千星底层框架，也会把 2026 编程工具开回 2008 中文网吧。顶级 Builder 必须鲜活。"
     },
     {
-      "title": "面向人类，也面向 Agent",
-      "body": "下一代互联网有两类读者：人眼与大模型。我的作品和主页天生自带结构化协议（MCP、Agent Skills、llms.txt）。"
+      "title": "对人类优雅，对 Agent 原生",
+      "body": "下一代互联网有两类读者：人眼与模型。每件作品都同时交付直觉交互与结构化协议。"
     }
   ],
   "filters": {
@@ -68,21 +64,21 @@
   },
   "projectsPage": {
     "title": "全部作品与开源档案",
-    "subtitle": "从 AI 影像工作台、Agent Skills、MCP 服务端，到陪伴数万开发者的经典框架。",
+    "subtitle": "AI 原生产品、Agent Skills、MCP 服务端、浏览器插件与底层框架。",
     "searchPlaceholder": "搜索作品名、技术栈或关键词...",
     "backHome": "返回首页",
-    "empty": "没有匹配的作品，试试清空搜索词或切换分类。"
+    "empty": "没有匹配的作品，试试切换分类或清空搜索词。"
   },
   "cmdk": {
-    "placeholder": "跳转页面、切换世界风格或直达作品...",
+    "placeholder": "跳转页面、切换三种设计风格或直达作品...",
     "empty": "没有找到匹配项",
-    "groupWorld": "切换 3 套独立视觉世界",
+    "groupWorld": "切换设计风格（快捷键 1 / 2 / 3）",
     "groupNav": "页面导航",
     "groupActions": "快捷操作",
     "groupProjects": "直达作品",
     "toggleLang": "切换到 English (/en)",
     "copyEmail": "复制邮箱 hellokaton@gmail.com",
     "copyLlms": "复制 curl https://hellokaton.me/llms.txt",
-    "openLlms": "查看 /llms.txt 原文"
+    "openLlms": "打开 /llms.txt"
   }
 }

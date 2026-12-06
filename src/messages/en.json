@@ -1,62 +1,58 @@
 {
   "meta": {
     "title": "Katon (@hellokaton) — AI Native Builder",
-    "description": "Code is infinite now. Taste is the last moat. AI Native Builder from China with 24,300+ GitHub stars, building Artifox, Agent Skills, and post-IDE software.",
-    "projectsTitle": "All Artifacts — Katon (@hellokaton)",
-    "projectsDescription": "Complete archive of AI-native products, Agent Skills, MCP servers, and 24k+★ open-source systems built by Katon."
+    "description": "Purpose-built software for the autonomous agent era. AI Native Builder from China with 24,300+ GitHub stars, crafting Artifox, Agent Skills, and frontier dev tools.",
+    "projectsTitle": "Selected Work — Katon (@hellokaton)",
+    "projectsDescription": "AI-native products, Agent Skills, MCP servers, and 24k+★ open-source systems built by Katon."
   },
   "nav": {
     "work": "Work",
     "oss": "Open Source",
-    "about": "Ethos",
     "contact": "Contact",
     "allWork": "All Work",
     "menu": "Menu",
     "close": "Close"
   },
   "worlds": {
-    "paper": "01 Editorial Paper",
-    "cinema": "02 Shader Cinema",
-    "playground": "03 Maker Studio"
+    "minimalist": "Minimalist",
+    "framed": "Framed",
+    "devtool": "DevTool"
   },
   "hero": {
-    "manifestoTitle": "Code is infinite now. Taste and imagination are the last moat.",
-    "manifestoCinema": "Software is waking up. I build the tools where humans and agents create together.",
-    "manifestoPlayground": "Past the hand-coded era. One engineer, autonomous fleets, shipping wild ideas in hours.",
-    "intro": "I'm Katon (@hellokaton), an AI Native Builder from China. 24,000+ GitHub stars was the old craft. Today I orchestrate autonomous agents to forge ambitious ideas into tactile, living software — from Artifox's generative visual studio to 2008 Chinese netcafé skins for 2026 coding agents and one-prompt playable games.",
-    "primaryCta": "Explore the Work",
-    "secondaryCta": "Start a Conversation",
-    "chinaOrigin": "China · UTC+8",
-    "starsNote": "24,300+ GitHub Stars",
-    "velocityNote": "34,888 commits in the past year",
-    "audienceNote": "11.9k X · 20k+ YouTube · 14k+ RedNote"
+    "devtoolHeadline": "Purpose-built software for the autonomous agent era.",
+    "intro": "Katon (@hellokaton) — AI Native Builder from China. 24,300+ GitHub stars. Orchestrating autonomous agents to ship Artifox, Agent Skills, and frontier developer tools.",
+    "primaryCta": "Explore Work",
+    "secondaryCta": "Get in Touch",
+    "starsNote": "24,300+ Stars",
+    "velocityNote": "34,888 commits / yr",
+    "origin": "China · UTC+8"
   },
   "sections": {
     "selectedWork": "Selected Artifacts",
-    "selectedWorkSub": "No slide decks. Only real software running in the wild.",
+    "selectedWorkSub": "Living software, skins, games, and agent protocols shipped in the wild.",
     "openSource": "Open-Source Lineage",
-    "openSourceSub": "From Blade (5.8k★) and Tale (4.8k★) to MCP servers and Agent Skills — the stack evolved, the obsession with clarity stayed.",
-    "beliefs": "How I Build",
-    "connect": "Let's build what comes next",
-    "connectSub": "Exploring multi-agent engineering, AI-native consumer craft, or an ambitious collaboration? Reach out directly.",
-    "viewAll": "View all {count} artifacts",
+    "openSourceSub": "From Blade (5.8k★) and Tale (4.8k★) to MCP servers and Agent Skills.",
+    "beliefs": "Principles",
+    "connect": "Build what comes next",
+    "connectSub": "Exploring multi-agent engineering, AI-native products, or an ambitious collaboration? Reach out directly.",
+    "viewAll": "All {count} artifacts",
     "openLive": "Open Live",
     "viewCode": "Source",
-    "agentRead": "For your AI agent: /llms.txt",
+    "agentRead": "/llms.txt",
     "copied": "Copied"
   },
   "beliefs": [
     {
-      "title": "One-person fleet, zero compromise on taste",
-      "body": "Agents drove the marginal cost of code to zero—and flooded the web with soulless apps. What's scarce now is knowing what deserves to exist, and cutting everything else."
+      "title": "One-person fleet, zero compromise",
+      "body": "Agents pushed the marginal cost of code to zero. What stays scarce is taste—knowing what to build and what to cut."
     },
     {
-      "title": "Serious systems, mischievous soul",
-      "body": "Battle-tested on million-scale architectures, yet happy to spend a weekend turning 2026 coding agents into a 2008 Chinese netcafé. Great builders shouldn't be boring."
+      "title": "Serious systems, alive spirit",
+      "body": "From 5.8k-star Java frameworks to 2008 Chinese netcafé skins for 2026 coding agents. Frontier builders shouldn't be dull."
     },
     {
-      "title": "Native to humans and agents alike",
-      "body": "The next web has two readers: human eyes and language models. Everything I ship speaks both—from tactile UIs to MCP, Agent Skills, and llms.txt."
+      "title": "Native to humans and agents",
+      "body": "The next web has two readers: human eyes and language models. Every artifact ships both tactile UX and clean protocol."
     }
   ],
   "filters": {
@@ -68,15 +64,15 @@
   },
   "projectsPage": {
     "title": "Complete Artifact & Open-Source Archive",
-    "subtitle": "AI-native products, Agent Skills, MCP servers, browser extensions, and web frameworks shipped over 13 years.",
-    "searchPlaceholder": "Search projects, stack, or keywords...",
+    "subtitle": "AI-native products, Agent Skills, MCP servers, browser extensions, and web frameworks.",
+    "searchPlaceholder": "Search artifacts, stack, or keywords...",
     "backHome": "Back Home",
     "empty": "No matching artifacts. Try another category or clear search."
   },
   "cmdk": {
-    "placeholder": "Jump to section, switch visual world, or open work...",
+    "placeholder": "Navigate, switch styles (1 / 2 / 3), or open work...",
     "empty": "Nothing matched",
-    "groupWorld": "Switch 3 Visual Worlds",
+    "groupWorld": "Switch Design Style (Keys 1 / 2 / 3)",
     "groupNav": "Navigate",
     "groupActions": "Actions",
     "groupProjects": "Artifacts",

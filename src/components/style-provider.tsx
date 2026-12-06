@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-export type VisualWorld = "paper" | "cinema" | "playground";
+export type VisualWorld = "minimalist" | "framed" | "devtool";
 
 interface WorldContextValue {
   world: VisualWorld;
@@ -21,10 +21,10 @@ interface WorldContextValue {
 }
 
 const WorldContext = createContext<WorldContextValue | null>(null);
-const VALID_WORLDS: VisualWorld[] = ["paper", "cinema", "playground"];
+const VALID_WORLDS: VisualWorld[] = ["minimalist", "framed", "devtool"];
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-  const [world, setWorldState] = useState<VisualWorld>("paper");
+  const [world, setWorldState] = useState<VisualWorld>("minimalist");
   const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [cmdkOpen, setCmdkOpen] = useState<boolean>(false);
 
@@ -35,29 +35,28 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     if (q && VALID_WORLDS.includes(q)) {
       setWorldState(q);
       document.documentElement.dataset.world = q;
-      localStorage.setItem("hk-world", q);
+      localStorage.setItem("hk-world-v5", q);
       return;
     }
-    const saved = localStorage.getItem("hk-world") as VisualWorld | null;
+    const saved = localStorage.getItem("hk-world-v5") as VisualWorld | null;
     if (saved && VALID_WORLDS.includes(saved)) {
       setWorldState(saved);
       document.documentElement.dataset.world = saved;
     } else {
-      document.documentElement.dataset.world = "paper";
+      document.documentElement.dataset.world = "minimalist";
     }
   }, []);
 
   const setWorld = useCallback((next: VisualWorld) => {
     setWorldState(next);
     document.documentElement.dataset.world = next;
-    localStorage.setItem("hk-world", next);
+    localStorage.setItem("hk-world-v5", next);
     const url = new URL(window.location.href);
     url.searchParams.delete("style");
     url.searchParams.set("world", next);
     window.history.replaceState({}, "", url.toString());
   }, []);
 
-  // Global keyboard shortcuts: Cmd/Ctrl+K, Escape to close, 1/2/3 to switch worlds
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -79,9 +78,9 @@ export function StyleProvider({ children }: { children: ReactNode }) {
           target.isContentEditable);
       if (isInput || e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.key === "1") setWorld("paper");
-      else if (e.key === "2") setWorld("cinema");
-      else if (e.key === "3") setWorld("playground");
+      if (e.key === "1") setWorld("minimalist");
+      else if (e.key === "2") setWorld("framed");
+      else if (e.key === "3") setWorld("devtool");
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
