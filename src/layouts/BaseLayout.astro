@@ -11,6 +11,7 @@ interface Props {
 
 const { locale, title, description, path = "" } = Astro.props;
 const canonical = `${PROFILE.url}/${locale}${path}`;
+const ogImage = `${PROFILE.url}/images/y2k_themes_hero.webp`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -52,16 +53,17 @@ const personJsonLd = {
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="hellokaton.me" />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@hellokaton" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-icon-180x180.png" />
 
-    <!-- Geist + Geist Mono + Instrument Serif + Noto Sans SC -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

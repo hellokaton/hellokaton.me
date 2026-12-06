@@ -1,22 +1,14 @@
 "use client";
 
 import {
-  animate,
   MotionConfig,
   motion,
-  useInView,
   useMotionTemplate,
   useMotionValue,
 } from "motion/react";
-import {
-  type MouseEvent,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { MouseEvent, ReactNode } from "react";
 
-export const EASE_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
@@ -31,21 +23,22 @@ interface BlurFadeProps {
   inView?: boolean;
 }
 
+/** Compositor-only entrance (transform + opacity, zero blur() repaints per baseline-ui) */
 export function BlurFade({
   children,
   className = "",
   delay = 0,
-  yOffset = 10,
-  duration = 0.48,
+  yOffset = 8,
+  duration = 0.28,
   inView = false,
 }: BlurFadeProps) {
   if (inView) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: yOffset, filter: "blur(5px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration, delay, ease: EASE_EXPO }}
+        initial={{ opacity: 0, y: yOffset }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration, delay, ease: EASE_OUT }}
         className={className}
       >
         {children}
@@ -55,9 +48,9 @@ export function BlurFade({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, filter: "blur(5px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={{ duration, delay, ease: EASE_EXPO }}
+      initial={{ opacity: 0, y: yOffset }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration, delay, ease: EASE_OUT }}
       className={className}
     >
       {children}
@@ -65,40 +58,22 @@ export function BlurFade({
   );
 }
 
-interface CountUpNumberProps {
-  value: number;
-  decimals?: number;
-  suffix?: string;
+interface MetricNumberProps {
+  value: string;
   className?: string;
 }
 
-export function CountUpNumber({
-  value,
-  decimals = 0,
-  suffix = "",
-  className = "",
-}: CountUpNumberProps) {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
-  const [display, setDisplay] = useState(`${value.toFixed(decimals)}${suffix}`);
-
-  useEffect(() => {
-    if (!isInView) return;
-    const startVal = value * 0.72;
-    const controls = animate(startVal, value, {
-      duration: 0.72,
-      ease: EASE_EXPO,
-      onUpdate: (latest) => {
-        setDisplay(`${latest.toFixed(decimals)}${suffix}`);
-      },
-    });
-    return () => controls.stop();
-  }, [isInView, value, decimals, suffix]);
-
+export function MetricNumber({ value, className = "" }: MetricNumberProps) {
   return (
-    <span ref={ref} className={`tabular ${className}`}>
-      {display}
-    </span>
+    <motion.span
+      initial={{ opacity: 0, y: 5 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.24, ease: EASE_OUT }}
+      className={`inline-block tabular ${className}`}
+    >
+      {value}
+    </motion.span>
   );
 }
 
@@ -111,7 +86,7 @@ interface SpotlightCardProps {
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(255, 255, 255, 0.08)",
+  spotlightColor = "var(--spotlight)",
 }: SpotlightCardProps) {
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
@@ -127,7 +102,7 @@ export function SpotlightCard({
     mouseY.set(-300);
   };
 
-  const background = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
+  const background = useMotionTemplate`radial-gradient(260px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
 
   return (
     <div
@@ -137,10 +112,35 @@ export function SpotlightCard({
     >
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{ background }}
       />
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );
+}
+
+export async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const el = document.createElement("textarea");
+    el.value = text;
+    el.setAttribute("readonly", "");
+    el.style.position = "fixed";
+    el.style.opacity = "0";
+    document.body.appendChild(el);
+    el.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(el);
+    return ok;
+  } catch {
+    return false;
+  }
 }

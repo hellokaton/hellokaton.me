@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "motion/react";
-import { AgentDrawer } from "@/components/agent-drawer";
+import { AgentMarkdownView } from "@/components/agent-markdown-view";
 import { CommandMenu } from "@/components/command-menu";
 import { FloatingDock } from "@/components/floating-dock";
-import { EASE_EXPO, MotionProvider } from "@/components/motion-primitives";
+import { EASE_OUT, MotionProvider } from "@/components/motion-primitives";
 import { StyleProvider, useVisualWorld } from "@/components/style-provider";
 import { WorldDevTool } from "@/components/worlds/world-devtool";
 import { WorldFramed } from "@/components/worlds/world-framed";
@@ -17,14 +17,22 @@ interface AppShellProps {
 }
 
 function ActiveWorld({ locale, telemetry }: AppShellProps) {
-  const { world } = useVisualWorld();
+  const { world, agentMode, hydrated } = useVisualWorld();
+
+  if (!hydrated) {
+    return <div className="min-h-dvh bg-[var(--bg)]" />;
+  }
+
+  if (agentMode) {
+    return <AgentMarkdownView locale={locale} />;
+  }
 
   return (
     <motion.div
       key={world}
-      initial={{ opacity: 0, y: 6 }}
+      initial={{ opacity: 0, y: 5 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: EASE_EXPO }}
+      transition={{ duration: 0.2, ease: EASE_OUT }}
     >
       {world === "minimalist" ? (
         <WorldMinimalist locale={locale} telemetry={telemetry} />
@@ -45,7 +53,6 @@ export function HomeApp({ locale, telemetry }: AppShellProps) {
           <ActiveWorld locale={locale} telemetry={telemetry} />
         </main>
         <FloatingDock locale={locale} />
-        <AgentDrawer locale={locale} />
         <CommandMenu locale={locale} />
       </StyleProvider>
     </MotionProvider>

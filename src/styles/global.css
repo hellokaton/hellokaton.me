@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --font-sans:
@@ -14,7 +15,7 @@
 }
 
 /* =========================================================
-   LIGHT MODE TOKENS (All 3 Worlds)
+   LIGHT MODE TOKENS (WCAG AA >= 5.0:1 across all surfaces)
    ========================================================= */
 :root,
 [data-theme="light"] {
@@ -22,11 +23,11 @@
   --surface: #ffffff;
   --surface-alt: #f3f3f0;
   --fg: #111113;
-  --fg-muted: #52525b;
-  --fg-subtle: #6e6e77;
-  --border: rgba(17, 17, 19, 0.09);
-  --border-strong: rgba(17, 17, 19, 0.18);
-  --accent: #e04600;
+  --fg-muted: #4a4a52;
+  --fg-subtle: #595962;
+  --border: rgba(17, 17, 19, 0.1);
+  --border-strong: rgba(17, 17, 19, 0.2);
+  --accent: #d94300;
   --cta-bg: #111113;
   --cta-fg: #fafaf9;
   --selection-bg: #111113;
@@ -39,29 +40,29 @@
 [data-world="framed"][data-theme="light"] {
   --bg: #f9f9fa;
   --surface: #ffffff;
-  --surface-alt: #f2f2f4;
+  --surface-alt: #f1f1f3;
   --accent: #111113;
 }
 
 [data-world="devtool"][data-theme="light"] {
-  --bg: #f6f6f7;
+  --bg: #f7f7f8;
   --surface: #ffffff;
-  --surface-alt: #ececef;
-  --accent: #0284c7;
+  --surface-alt: #ededf0;
+  --accent: #0369a1;
 }
 
 /* =========================================================
-   DARK MODE TOKENS (All 3 Worlds)
+   DARK MODE TOKENS (WCAG AA >= 5.5:1 across all surfaces)
    ========================================================= */
 [data-theme="dark"] {
   --bg: #09090b;
-  --surface: #0f0f12;
-  --surface-alt: #16161b;
+  --surface: #101014;
+  --surface-alt: #18181d;
   --fg: #f4f4f6;
-  --fg-muted: #a1a1aa;
-  --fg-subtle: #787883;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --fg-muted: #b0b0ba;
+  --fg-subtle: #9494a0;
+  --border: rgba(255, 255, 255, 0.095);
+  --border-strong: rgba(255, 255, 255, 0.2);
   --accent: #38bdf8;
   --cta-bg: #f4f4f6;
   --cta-fg: #09090b;
@@ -74,15 +75,15 @@
 
 [data-world="minimalist"][data-theme="dark"] {
   --bg: #0c0c0d;
-  --surface: #131315;
-  --surface-alt: #1b1b1e;
-  --accent: #ff5d1f;
+  --surface: #131316;
+  --surface-alt: #1c1c20;
+  --accent: #ff6328;
 }
 
 [data-world="framed"][data-theme="dark"] {
   --bg: #08080a;
-  --surface: #0d0d10;
-  --surface-alt: #16161a;
+  --surface: #0e0e11;
+  --surface-alt: #17171c;
   --accent: #f4f4f6;
 }
 
@@ -127,7 +128,7 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* 45-degree diagonal architectural hatched gutter (works in BOTH Light & Dark!) */
+/* 45-degree diagonal architectural hatched gutter */
 .hatched-rail {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -138,72 +139,10 @@ p {
   );
 }
 
-/* Dot-matrix halftone section divider band (works in BOTH Light & Dark!) */
+/* Dot-matrix halftone section divider band */
 .dot-matrix-band {
   background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 9px 9px;
-}
-
-/* Sharp architectural card elevation for Minimalist reach tiles */
-.tactile-tile {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s ease,
-    box-shadow 0.24s ease;
-}
-
-.tactile-tile:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.22);
-}
-
-/* Marquee fade masks for Framed voices/principles strip */
-.mask-fade-x {
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
-}
-
-/* Concentric orbital motion */
-@keyframes orbit-cw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-ccw {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.animate-orbit-slow {
-  animation: orbit-cw 24s linear infinite;
-}
-
-.animate-orbit-reverse {
-  animation: orbit-ccw 17s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-orbit-slow,
-  .animate-orbit-reverse {
-    animation: none;
-  }
 }
 
 ::-webkit-scrollbar {

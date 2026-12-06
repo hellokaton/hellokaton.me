@@ -4,37 +4,63 @@ import { Command } from "cmdk";
 import {
   ArrowUpRight,
   Check,
+  Code2,
   Copy,
   FileCode2,
   FolderKanban,
   Home,
   Languages,
+  Mail,
   Moon,
   Palette,
   Search,
   Sun,
+  Terminal,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { copyToClipboard } from "@/components/motion-primitives";
 import { useVisualWorld, type VisualWorld } from "@/components/style-provider";
-import { PROFILE, PROJECTS } from "@/data/profile";
+import { OSS_LEDGER, PROFILE, PROJECTS } from "@/data/profile";
 
+/**
+ * Keyboard-first Command Palette — ZERO open/close animation (Raycast / Emil Kowalski rule).
+ * Indexes ALL 14 projects + open-source repos, locks body scroll, preserves subpaths.
+ */
 export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
-  const { cmdkOpen, setCmdkOpen, world, setWorld, theme, toggleTheme } =
-    useVisualWorld();
+  const {
+    cmdkOpen,
+    setCmdkOpen,
+    world,
+    setWorld,
+    theme,
+    toggleTheme,
+    toggleAgentMode,
+  } = useVisualWorld();
   const [copiedMsg, setCopiedMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!cmdkOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [cmdkOpen]);
 
   if (!cmdkOpen) return null;
 
   const close = () => setCmdkOpen(false);
   const zh = locale === "zh";
 
-  const copyText = (text: string, label: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {});
-    setCopiedMsg(label);
-    setTimeout(() => {
-      setCopiedMsg(null);
-      close();
-    }, 650);
+  const copyText = async (text: string, label: string) => {
+    const ok = await copyToClipboard(text);
+    if (ok) {
+      setCopiedMsg(label);
+      setTimeout(() => {
+        setCopiedMsg(null);
+        close();
+      }, 650);
+    }
   };
 
   const switchWorld = (next: VisualWorld) => {
@@ -43,7 +69,7 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
   };
 
   const worldNames: Record<VisualWorld, string> = zh
-    ? { minimalist: "极简志", framed: "建筑线框", devtool: "暗黑架构" }
+    ? { minimalist: "极简志", framed: "建筑线框", devtool: "工程台" }
     : { minimalist: "Minimalist", framed: "Framed", devtool: "DevTool" };
 
   return (
@@ -68,8 +94,8 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
               autoFocus
               placeholder={
                 zh
-                  ? "搜索作品、切风格 (1/2/3)、切深浅色 (D)..."
-                  : "Search artifacts, styles (1/2/3), theme (D)..."
+                  ? "搜索全部 14 件作品、切风格 (1/2/3)、Agent 视图 (M)..."
+                  : "Search all 14 artifacts, styles (1/2/3), Agent View (M)..."
               }
               className="h-12 w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none"
             />
@@ -81,22 +107,22 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
             <button
               type="button"
               onClick={close}
-              className="px-1.5 py-0.5 rounded-[2px] border border-[var(--border)] font-mono text-[11px] text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
+              className="px-1.5 py-0.5 rounded-[2px] border border-[var(--border)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
             >
               ESC
             </button>
           </div>
 
-          <Command.List className="max-h-[340px] overflow-y-auto p-2 text-sm">
+          <Command.List className="max-h-[360px] overflow-y-auto p-2 text-sm">
             <Command.Empty className="py-8 text-center text-xs text-[var(--fg-muted)]">
               {zh ? "没有匹配项" : "Nothing matched"}
             </Command.Empty>
 
             <Command.Group
-              heading={zh ? "风格与主题" : "Style & Theme"}
-              className="mb-1.5 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:text-[var(--fg-subtle)]"
+              heading={zh ? "风格与模式" : "Style & Modes"}
+              className="mb-1.5 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-[var(--fg-subtle)]"
             >
-              {(["minimalist", "framed", "devtool"] as const).map((w) => (
+              {(["minimalist", "framed", "devtool"] as const).map((w, idx) => (
                 <Command.Item
                   key={w}
                   value={`world ${w} ${worldNames[w]}`}
@@ -110,11 +136,9 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                     />
                     <span>{worldNames[w]}</span>
                   </span>
-                  {world === w && (
-                    <span className="font-mono text-[10px] text-[var(--fg-subtle)]">
-                      ACTIVE
-                    </span>
-                  )}
+                  <span className="font-mono text-xs text-[var(--fg-subtle)]">
+                    {world === w ? "ACTIVE" : idx + 1}
+                  </span>
                 </Command.Item>
               ))}
               <Command.Item
@@ -123,39 +147,67 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                   toggleTheme();
                   close();
                 }}
-                className="flex items-center gap-2 rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
+                className="flex items-center justify-between rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
               >
-                {theme === "dark" ? (
-                  <Sun
+                <span className="flex items-center gap-2">
+                  {theme === "dark" ? (
+                    <Sun
+                      className="size-3.5 text-[var(--fg-muted)]"
+                      strokeWidth={1.65}
+                    />
+                  ) : (
+                    <Moon
+                      className="size-3.5 text-[var(--fg-muted)]"
+                      strokeWidth={1.65}
+                    />
+                  )}
+                  <span>
+                    {theme === "dark"
+                      ? zh
+                        ? "切换到浅色模式"
+                        : "Switch to Light Mode"
+                      : zh
+                        ? "切换到深色模式"
+                        : "Switch to Dark Mode"}
+                  </span>
+                </span>
+                <span className="font-mono text-xs text-[var(--fg-subtle)]">
+                  D
+                </span>
+              </Command.Item>
+              <Command.Item
+                value="agent markdown llms.txt 源码视图"
+                onSelect={() => {
+                  toggleAgentMode();
+                  close();
+                }}
+                className="flex items-center justify-between rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Terminal
                     className="size-3.5 text-[var(--fg-muted)]"
                     strokeWidth={1.65}
                   />
-                ) : (
-                  <Moon
-                    className="size-3.5 text-[var(--fg-muted)]"
-                    strokeWidth={1.65}
-                  />
-                )}
-                <span>
-                  {theme === "dark"
-                    ? zh
-                      ? "切换到浅色模式"
-                      : "Switch to Light Mode"
-                    : zh
-                      ? "切换到深色模式"
-                      : "Switch to Dark Mode"}
+                  <span>
+                    {zh
+                      ? "切换 Agent Markdown 视图"
+                      : "Toggle Agent Markdown View"}
+                  </span>
+                </span>
+                <span className="font-mono text-xs text-[var(--fg-subtle)]">
+                  M
                 </span>
               </Command.Item>
             </Command.Group>
 
             <Command.Group
-              heading={zh ? "导航与协议" : "Navigate & Protocol"}
-              className="mb-1.5 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:text-[var(--fg-subtle)]"
+              heading={zh ? "页面与操作" : "Navigation & Actions"}
+              className="mb-1.5 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-[var(--fg-subtle)]"
             >
               <Command.Item
                 value="home 首页"
                 onSelect={() => {
-                  window.location.href = `/${locale}`;
+                  window.location.href = `/${locale}/${window.location.search}`;
                 }}
                 className="flex items-center gap-2 rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
               >
@@ -163,12 +215,12 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                   className="size-3.5 text-[var(--fg-muted)]"
                   strokeWidth={1.65}
                 />
-                <span>/{locale}</span>
+                <span>{zh ? "首页" : "Home"}</span>
               </Command.Item>
               <Command.Item
-                value="projects 作品"
+                value="projects 全部作品"
                 onSelect={() => {
-                  window.location.href = `/${locale}/projects`;
+                  window.location.href = `/${locale}/projects/${window.location.search}`;
                 }}
                 className="flex items-center gap-2 rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
               >
@@ -176,13 +228,17 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                   className="size-3.5 text-[var(--fg-muted)]"
                   strokeWidth={1.65}
                 />
-                <span>/{locale}/projects</span>
+                <span>{zh ? "全部作品档案" : "All Artifacts Archive"}</span>
               </Command.Item>
               <Command.Item
                 value="language english chinese 语言"
                 onSelect={() => {
                   const next = zh ? "en" : "zh";
-                  window.location.href = `/${next}${window.location.search}`;
+                  const nextPath = window.location.pathname.replace(
+                    /^\/(zh|en)/,
+                    `/${next}`,
+                  );
+                  window.location.href = `${nextPath}${window.location.search}`;
                 }}
                 className="flex items-center gap-2 rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
               >
@@ -192,6 +248,21 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                 />
                 <span>
                   {zh ? "Switch to English (/en)" : "切换到中文 (/zh)"}
+                </span>
+              </Command.Item>
+              <Command.Item
+                value="copy email 邮箱"
+                onSelect={() => copyText(PROFILE.email, PROFILE.email)}
+                className="flex items-center gap-2 rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
+              >
+                <Mail
+                  className="size-3.5 text-[var(--fg-muted)]"
+                  strokeWidth={1.65}
+                />
+                <span>
+                  {zh
+                    ? `复制邮箱 (${PROFILE.email})`
+                    : `Copy Email (${PROFILE.email})`}
                 </span>
               </Command.Item>
               <Command.Item
@@ -224,13 +295,17 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
             </Command.Group>
 
             <Command.Group
-              heading={zh ? "直达作品" : "Artifacts"}
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:text-[var(--fg-subtle)]"
+              heading={
+                zh
+                  ? `全部作品 (${PROJECTS.length})`
+                  : `All Artifacts (${PROJECTS.length})`
+              }
+              className="mb-1.5 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-[var(--fg-subtle)]"
             >
-              {PROJECTS.slice(0, 6).map((p) => (
+              {PROJECTS.map((p) => (
                 <Command.Item
                   key={p.id}
-                  value={`${p.title} ${p.stack.join(" ")}`}
+                  value={`${p.title} ${p.subtitle[locale]} ${p.stack.join(" ")}`}
                   onSelect={() => {
                     const href = p.liveUrl || p.repoUrl;
                     if (href)
@@ -240,8 +315,36 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                   className="flex items-center justify-between rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
                 >
                   <span>{p.title}</span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--fg-muted)]">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg-muted)]">
                     {p.metric} <ArrowUpRight className="size-3" />
+                  </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+
+            <Command.Group
+              heading={zh ? "开源仓库" : "Open Source"}
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-[var(--fg-subtle)]"
+            >
+              {OSS_LEDGER.map((r) => (
+                <Command.Item
+                  key={r.fullName}
+                  value={`${r.fullName} ${r.summary[locale]}`}
+                  onSelect={() => {
+                    window.open(r.url, "_blank", "noopener,noreferrer");
+                    close();
+                  }}
+                  className="flex items-center justify-between rounded-[2px] px-2.5 py-2 text-xs text-[var(--fg)] aria-selected:bg-[var(--surface-alt)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <Code2
+                      className="size-3.5 text-[var(--fg-muted)]"
+                      strokeWidth={1.65}
+                    />
+                    <span className="font-mono">{r.fullName}</span>
+                  </span>
+                  <span className="font-mono text-xs text-[var(--fg-muted)] tabular">
+                    ★ {r.stars.toLocaleString()}
                   </span>
                 </Command.Item>
               ))}

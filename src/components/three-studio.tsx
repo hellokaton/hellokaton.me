@@ -7,12 +7,12 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { ColorTheme } from "@/components/style-provider";
 
 interface ThreeStudioProps {
-  variant: "cubes" | "monolith" | "totem";
+  variant: "cubes" | "monolith";
   theme: ColorTheme;
+  accentHex?: number;
   className?: string;
 }
 
-/** Generate subtle procedural brushed-metal roughness & micro-grain map */
 function createBrushedTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
@@ -36,15 +36,31 @@ function createBrushedTexture(): THREE.CanvasTexture {
 
 /**
  * Studio-lit PBR 3D hardware sculptures using PMREM RoomEnvironment,
- * chamfered RoundedBoxGeometry, brushed anodized metal & physical glass.
- * Automatically adapts lighting & materials for both Light and Dark mode.
+ * chamfered RoundedBoxGeometry, real pointer drag-to-orbit with inertia,
+ * and IntersectionObserver offscreen pause.
  */
 export function ThreeStudio({
   variant,
   theme,
+  accentHex = 0x38bdf8,
   className = "w-full h-[300px]",
 }: ThreeStudioProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const accentRef = useRef<{
+    glass?: THREE.MeshPhysicalMaterial;
+    rim?: THREE.PointLight;
+  }>({});
+
+  // Smoothly update optical glass accent when Inspector tab switches (zero WebGL re-init!)
+  useEffect(() => {
+    if (accentRef.current.glass) {
+      accentRef.current.glass.color.setHex(accentHex);
+      accentRef.current.glass.emissive.setHex(accentHex);
+    }
+    if (accentRef.current.rim) {
+      accentRef.current.rim.color.setHex(accentHex);
+    }
+  }, [accentHex]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -68,12 +84,11 @@ export function ThreeStudio({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = isDark ? 1.25 : 1.08;
+    renderer.toneMappingExposure = isDark ? 1.28 : 1.06;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
 
-    // Real studio softbox reflections via PMREM RoomEnvironment
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envRT = pmrem.fromScene(roomEnv, 0.04);
@@ -81,37 +96,18 @@ export function ThreeStudio({
     roomEnv.dispose();
     pmrem.dispose();
 
-    const fov = variant === "totem" ? 30 : 32;
-    const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 100);
-    camera.position.set(
-      0,
-      0,
-      variant === "totem" ? 4.4 : variant === "monolith" ? 6.6 : 7.4,
-    );
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
+    camera.position.set(0, 0, variant === "monolith" ? 6.4 : 7.3);
 
-    // Sculpted studio lights
-    const keyLight = new THREE.DirectionalLight(0xffffff, isDark ? 2.8 : 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, isDark ? 2.8 : 2.1);
     keyLight.position.set(5, 6, 6);
     scene.add(keyLight);
 
-    const accentColor =
-      variant === "totem"
-        ? 0xe04600
-        : variant === "monolith"
-          ? isDark
-            ? 0x94a3b8
-            : 0x3b82f6
-          : 0x38bdf8;
-
-    const rimA = new THREE.PointLight(accentColor, isDark ? 18 : 9, 18);
+    const rimA = new THREE.PointLight(accentHex, isDark ? 18 : 10, 18);
     rimA.position.set(-4, -2.5, 4);
     scene.add(rimA);
 
-    const rimB = new THREE.PointLight(
-      variant === "cubes" ? 0xa855f7 : 0xf59e0b,
-      isDark ? 12 : 5,
-      16,
-    );
+    const rimB = new THREE.PointLight(0xf59e0b, isDark ? 10 : 5, 16);
     rimB.position.set(4.5, 3.5, 2.5);
     scene.add(rimB);
 
@@ -128,43 +124,43 @@ export function ThreeStudio({
     }[] = [];
 
     if (variant === "cubes") {
-      // 7 chamfered precision cubes — brushed anodized titanium/obsidian + optical glass hero cubes
       const geo = new RoundedBoxGeometry(0.94, 0.94, 0.94, 5, 0.085);
       disposables.push(geo);
 
       const darkMetal = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x1c1d24 : 0xd4d4dc,
-        metalness: 0.92,
+        color: isDark ? 0x262832 : 0xd4d4dc,
+        metalness: 0.9,
         roughness: 0.2,
         roughnessMap: brushedTex,
         clearcoat: 0.85,
         clearcoatRoughness: 0.12,
-        envMapIntensity: isDark ? 1.8 : 1.35,
+        envMapIntensity: isDark ? 1.9 : 1.35,
       });
 
       const chromeMetal = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x3a4256 : 0x22242c,
-        metalness: 0.96,
+        color: isDark ? 0x3f495e : 0x22242c,
+        metalness: 0.95,
         roughness: 0.12,
         clearcoat: 1.0,
         clearcoatRoughness: 0.08,
-        emissive: isDark ? 0x0c3454 : 0x091a2e,
-        emissiveIntensity: isDark ? 0.55 : 0.2,
+        emissive: isDark ? 0x0c243a : 0x091624,
+        emissiveIntensity: isDark ? 0.45 : 0.16,
         envMapIntensity: 2.1,
       });
 
       const glassMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x38bdf8 : 0x0284c7,
+        color: accentHex,
         metalness: 0.15,
         roughness: 0.08,
-        transmission: 0.65,
+        transmission: 0.62,
         thickness: 0.8,
         ior: 1.5,
         clearcoat: 1.0,
-        emissive: isDark ? 0x0ea5e9 : 0x0369a1,
-        emissiveIntensity: isDark ? 0.32 : 0.12,
+        emissive: accentHex,
+        emissiveIntensity: isDark ? 0.28 : 0.12,
       });
 
+      accentRef.current = { glass: glassMat, rim: rimA };
       disposables.push(darkMetal, chromeMetal, glassMat);
 
       const layout: [number, number, number, "dark" | "chrome" | "glass"][] = [
@@ -187,46 +183,55 @@ export function ThreeStudio({
         const mesh = new THREE.Mesh(geo, mat);
         mesh.position.set(x, y, z);
         root.add(mesh);
-        animParts.push({ obj: mesh, baseY: y, phase: i * 0.85, amp: 0.08 });
+        animParts.push({ obj: mesh, baseY: y, phase: i * 0.85, amp: 0.075 });
       });
 
       root.rotation.set(0.42, -0.58, 0.16);
-    } else if (variant === "monolith") {
-      // Architectural precision slabs — brushed titanium, matte graphite, frosted optical glass
-      const slabWide = new RoundedBoxGeometry(2.3, 0.22, 1.5, 4, 0.04);
-      const slabTall = new RoundedBoxGeometry(0.95, 1.85, 0.22, 4, 0.04);
-      const glassPane = new RoundedBoxGeometry(1.45, 1.15, 0.1, 4, 0.025);
-      disposables.push(slabWide, slabTall, glassPane);
+    } else {
+      // Architectural Monolith — high-contrast anodized titanium + smoked optical slate + terracotta beam
+      const slabWide = new RoundedBoxGeometry(2.35, 0.22, 1.5, 4, 0.035);
+      const slabTall = new RoundedBoxGeometry(0.95, 1.85, 0.24, 4, 0.035);
+      const glassPane = new RoundedBoxGeometry(1.45, 1.15, 0.12, 4, 0.025);
+      const accentBar = new RoundedBoxGeometry(0.08, 1.65, 0.08, 2, 0.015);
+      disposables.push(slabWide, slabTall, glassPane, accentBar);
 
       const titaniumMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x2c2d35 : 0xe4e4e7,
+        color: isDark ? 0x353742 : 0xd4d4d8,
         metalness: 0.88,
         roughness: 0.22,
         roughnessMap: brushedTex,
-        clearcoat: 0.5,
-        envMapIntensity: isDark ? 1.7 : 1.25,
+        clearcoat: 0.55,
+        envMapIntensity: isDark ? 1.8 : 1.3,
       });
 
       const obsidianMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x111216 : 0x18181b,
-        metalness: 0.75,
+        color: isDark ? 0x22242c : 0x18181b,
+        metalness: 0.78,
         roughness: 0.18,
         clearcoat: 0.9,
         clearcoatRoughness: 0.1,
-        envMapIntensity: 1.6,
+        envMapIntensity: 1.7,
       });
 
       const frostedGlass = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0xd4d4d8 : 0xffffff,
-        metalness: 0.05,
-        roughness: 0.14,
-        transmission: 0.78,
+        color: isDark ? 0x71717a : 0x94a3b8,
+        metalness: 0.12,
+        roughness: 0.22,
+        transmission: 0.48,
         thickness: 0.5,
         ior: 1.48,
         clearcoat: 1.0,
       });
 
-      disposables.push(titaniumMat, obsidianMat, frostedGlass);
+      const barMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe04600,
+        metalness: 0.35,
+        roughness: 0.25,
+        emissive: 0xb83800,
+        emissiveIntensity: isDark ? 0.5 : 0.22,
+      });
+
+      disposables.push(titaniumMat, obsidianMat, frostedGlass, barMat);
 
       const m1 = new THREE.Mesh(slabWide, titaniumMat);
       m1.position.set(0, -0.62, 0);
@@ -234,71 +239,73 @@ export function ThreeStudio({
       m2.position.set(-0.48, 0.25, -0.22);
       const m3 = new THREE.Mesh(glassPane, frostedGlass);
       m3.position.set(0.42, 0.32, 0.34);
+      const m4 = new THREE.Mesh(accentBar, barMat);
+      m4.position.set(-0.98, 0.22, -0.22);
 
-      root.add(m1, m2, m3);
+      root.add(m1, m2, m3, m4);
       animParts.push(
-        { obj: m1, baseY: -0.62, phase: 0, amp: 0.04 },
-        { obj: m2, baseY: 0.25, phase: 1.4, amp: 0.07 },
-        { obj: m3, baseY: 0.32, phase: 2.8, amp: 0.09 },
+        { obj: m1, baseY: -0.62, phase: 0, amp: 0.035 },
+        { obj: m2, baseY: 0.25, phase: 1.4, amp: 0.06 },
+        { obj: m3, baseY: 0.32, phase: 2.8, amp: 0.08 },
+        { obj: m4, baseY: 0.22, phase: 1.4, amp: 0.06 },
       );
 
       root.rotation.set(0.32, -0.62, 0.06);
-    } else {
-      // Minimalist Totem — chamfered optical crystal cube enclosing a floating terracotta precision core
-      const outerGeo = new RoundedBoxGeometry(1.45, 1.45, 1.45, 5, 0.12);
-      const innerGeo = new RoundedBoxGeometry(0.68, 0.68, 0.68, 4, 0.06);
-      disposables.push(outerGeo, innerGeo);
-
-      const shellMat = new THREE.MeshPhysicalMaterial({
-        color: isDark ? 0x27272a : 0x71717a,
-        metalness: isDark ? 0.1 : 0.18,
-        roughness: 0.08,
-        transmission: isDark ? 0.82 : 0.62,
-        thickness: 1.1,
-        ior: 1.52,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.06,
-      });
-
-      const coreMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe04600,
-        metalness: 0.45,
-        roughness: 0.22,
-        clearcoat: 0.9,
-        emissive: 0x9a2c00,
-        emissiveIntensity: isDark ? 0.45 : 0.18,
-      });
-
-      disposables.push(shellMat, coreMat);
-
-      const outer = new THREE.Mesh(outerGeo, shellMat);
-      const inner = new THREE.Mesh(innerGeo, coreMat);
-      inner.rotation.set(0.5, 0.7, 0.2);
-      root.add(outer, inner);
-
-      animParts.push(
-        { obj: outer, baseY: 0, phase: 0, amp: 0.05 },
-        { obj: inner, baseY: 0, phase: 1.6, amp: 0.08 },
-      );
-
-      root.rotation.set(0.38, -0.52, 0.12);
     }
 
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    const onMove = (e: PointerEvent) => {
+    // Real drag-to-orbit + subtle hover parallax with spring inertia
+    const drag = {
+      active: false,
+      lastX: 0,
+      lastY: 0,
+      rotY: 0,
+      rotX: 0,
+      velY: 0,
+      velX: 0,
+      hoverX: 0,
+      hoverY: 0,
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      drag.active = true;
+      drag.lastX = e.clientX;
+      drag.lastY = e.clientY;
+      container.setPointerCapture?.(e.pointerId);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
       const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
-      pointer.tx = Math.max(-1, Math.min(1, nx));
-      pointer.ty = Math.max(-1, Math.min(1, ny));
-    };
-    const onLeave = () => {
-      pointer.tx = 0;
-      pointer.ty = 0;
+      drag.hoverX = Math.max(-1, Math.min(1, nx));
+      drag.hoverY = Math.max(-1, Math.min(1, ny));
+
+      if (drag.active) {
+        const dx = e.clientX - drag.lastX;
+        const dy = e.clientY - drag.lastY;
+        drag.lastX = e.clientX;
+        drag.lastY = e.clientY;
+        drag.velY = dx * 0.008;
+        drag.velX = dy * 0.008;
+        drag.rotY += drag.velY;
+        drag.rotX = Math.max(-0.9, Math.min(0.9, drag.rotX + drag.velX));
+      }
     };
 
-    container.addEventListener("pointermove", onMove, { passive: true });
-    container.addEventListener("pointerleave", onLeave, { passive: true });
+    const onPointerUp = () => {
+      drag.active = false;
+    };
+
+    const onPointerLeave = () => {
+      drag.active = false;
+      drag.hoverX = 0;
+      drag.hoverY = 0;
+    };
+
+    container.addEventListener("pointerdown", onPointerDown);
+    container.addEventListener("pointermove", onPointerMove, { passive: true });
+    container.addEventListener("pointerup", onPointerUp);
+    container.addEventListener("pointerleave", onPointerLeave);
 
     const ro = new ResizeObserver(() => {
       const w = container.clientWidth || 340;
@@ -308,6 +315,15 @@ export function ThreeStudio({
       renderer.setSize(w, h);
     });
     ro.observe(container);
+
+    let visible = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(container);
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -319,27 +335,29 @@ export function ThreeStudio({
     const baseRotX = root.rotation.x;
 
     const tick = (now: number) => {
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      }
+      if (!visible) return;
+
       const t = (now - start) * 0.001;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
+      if (!drag.active) {
+        drag.rotY += drag.velY;
+        drag.rotX = Math.max(-0.9, Math.min(0.9, drag.rotX + drag.velX));
+        drag.velY *= 0.94;
+        drag.velX *= 0.94;
+      }
 
       if (!reducedMotion) {
-        root.rotation.y = baseRotY + t * 0.26 + pointer.x * 0.48;
+        root.rotation.y = baseRotY + t * 0.22 + drag.rotY + drag.hoverX * 0.28;
         root.rotation.x =
-          baseRotX + Math.sin(t * 0.55) * 0.07 + pointer.y * 0.36;
+          baseRotX + Math.sin(t * 0.5) * 0.06 + drag.rotX + drag.hoverY * 0.22;
         for (const p of animParts) {
-          p.obj.position.y = p.baseY + Math.sin(t * 1.15 + p.phase) * p.amp;
-          if (variant === "totem" && p.phase > 0) {
-            p.obj.rotation.y = t * 0.6;
-            p.obj.rotation.x = t * 0.45;
-          }
+          p.obj.position.y = p.baseY + Math.sin(t * 1.1 + p.phase) * p.amp;
         }
       }
 
       renderer.render(scene, camera);
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(tick);
-      }
     };
 
     tick(performance.now());
@@ -347,8 +365,11 @@ export function ThreeStudio({
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
-      container.removeEventListener("pointermove", onMove);
-      container.removeEventListener("pointerleave", onLeave);
+      io.disconnect();
+      container.removeEventListener("pointerdown", onPointerDown);
+      container.removeEventListener("pointermove", onPointerMove);
+      container.removeEventListener("pointerup", onPointerUp);
+      container.removeEventListener("pointerleave", onPointerLeave);
       for (const d of disposables) d.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -361,7 +382,7 @@ export function ThreeStudio({
     <div
       ref={mountRef}
       aria-hidden="true"
-      className={`relative cursor-grab active:cursor-grabbing select-none ${className}`}
+      className={`relative cursor-grab active:cursor-grabbing select-none touch-none ${className}`}
     />
   );
 }
