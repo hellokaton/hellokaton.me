@@ -1,102 +1,88 @@
 {
   "meta": {
-    "title": "Katon (@hellokaton) — AI Native Builder & Open-Source Author",
-    "description": "AI Native Builder & open-source author (24.3k+ GitHub stars). Creator of Blade & Tale. Building AI agent harnesses, MCP servers, Agent Skills & Artifox.",
-    "projectsTitle": "Selected Work — Katon (@hellokaton)",
-    "projectsDescription": "Explore AI-native products, Agent Skills, MCP servers, and 24k+★ open-source systems built by Katon."
+    "title": "Katon (@hellokaton) — AI Native Builder",
+    "description": "Code is infinite now. Taste is the last moat. AI Native Builder from China with 24,300+ GitHub stars, building Artifox, Agent Skills, and post-IDE software.",
+    "projectsTitle": "All Artifacts — Katon (@hellokaton)",
+    "projectsDescription": "Complete archive of AI-native products, Agent Skills, MCP servers, and 24k+★ open-source systems built by Katon."
   },
   "nav": {
-    "overview": "Index",
     "work": "Work",
     "oss": "Open Source",
-    "terminal": "CLI",
-    "command": "Command",
-    "styleLabel": "Style"
+    "about": "Ethos",
+    "contact": "Contact",
+    "allWork": "All Work",
+    "menu": "Menu",
+    "close": "Close"
   },
-  "styles": {
-    "architect": "01 Architect",
-    "monolith": "02 Monolith",
-    "kinetic": "03 Kinetic"
+  "worlds": {
+    "paper": "01 Editorial Paper",
+    "cinema": "02 Shader Cinema",
+    "playground": "03 Maker Studio"
   },
   "hero": {
-    "status": "Shipping Daily · UTC+8",
-    "role": "AI Native Builder · Open-Source Author",
-    "headlinePrefix": "Building",
-    "headlineAccent": "AI-Native Systems",
-    "headlineSuffix": "& tools that ship.",
-    "summary": "I'm Katon (@hellokaton). Over 13 years I architected million-scale trading systems, tax SaaS for 100k+ merchants, and open-source frameworks with 24,300+ GitHub stars (Blade & Tale). Today I engineer multi-agent harnesses, MCP servers, Agent Skills, and AI-native products at high velocity.",
-    "ctaWork": "Explore All Work",
-    "ctaCopyLlms": "Copy /llms.txt",
-    "ctaCopied": "Copied curl command",
-    "dragHint": "Drag 3D to orbit · Press [W] wireframe",
-    "modeWireframe": "Wireframe",
-    "modeHybrid": "Hybrid",
-    "modePoints": "Points"
-  },
-  "metrics": {
-    "stars": "Cumulative GitHub Stars",
-    "commits": "12-Mo Contributions",
-    "ghFollowers": "GitHub Followers",
-    "xFollowers": "X / Twitter Followers",
-    "years": "Systems → AI Native",
-    "contribHeading": "engineering contributions in the last 12 months",
-    "less": "Less",
-    "more": "More"
+    "manifestoTitle": "Code is infinite now. Taste and imagination are the last moat.",
+    "manifestoCinema": "Software is waking up. I build the tools where humans and agents create together.",
+    "manifestoPlayground": "Past the hand-coded era. One engineer, autonomous fleets, shipping wild ideas in hours.",
+    "intro": "I'm Katon (@hellokaton), an AI Native Builder from China. 24,000+ GitHub stars was the old craft. Today I orchestrate autonomous agents to forge ambitious ideas into tactile, living software — from Artifox's generative visual studio to 2008 Chinese netcafé skins for 2026 coding agents and one-prompt playable games.",
+    "primaryCta": "Explore the Work",
+    "secondaryCta": "Start a Conversation",
+    "chinaOrigin": "China · UTC+8",
+    "starsNote": "24,300+ GitHub Stars",
+    "velocityNote": "34,888 commits in the past year",
+    "audienceNote": "11.9k X · 20k+ YouTube · 14k+ RedNote"
   },
   "sections": {
-    "fig000": "INTERACTIVE 3D GEOMETRY & IDENTITY",
-    "fig001": "LIVE TELEMETRY & CONTRIBUTION MATRIX",
-    "fig002": "SELECTED VISUAL ARTIFACTS & CRAFT",
-    "fig003": "INTERACTIVE GEEK TERMINAL",
-    "fig004": "ENGINEERING EVOLUTION",
-    "fig005": "OPEN-SOURCE LEDGER · 24.3K+ STARS",
-    "fig006": "CONNECT & AGENT ENDPOINTS",
-    "viewAll": "All {count} Artifacts",
-    "live": "Live Demo",
-    "source": "Source",
-    "inspect": "Inspect"
+    "selectedWork": "Selected Artifacts",
+    "selectedWorkSub": "No slide decks. Only real software running in the wild.",
+    "openSource": "Open-Source Lineage",
+    "openSourceSub": "From Blade (5.8k★) and Tale (4.8k★) to MCP servers and Agent Skills — the stack evolved, the obsession with clarity stayed.",
+    "beliefs": "How I Build",
+    "connect": "Let's build what comes next",
+    "connectSub": "Exploring multi-agent engineering, AI-native consumer craft, or an ambitious collaboration? Reach out directly.",
+    "viewAll": "View all {count} artifacts",
+    "openLive": "Open Live",
+    "viewCode": "Source",
+    "agentRead": "For your AI agent: /llms.txt",
+    "copied": "Copied"
   },
+  "beliefs": [
+    {
+      "title": "One-person fleet, zero compromise on taste",
+      "body": "Agents drove the marginal cost of code to zero—and flooded the web with soulless apps. What's scarce now is knowing what deserves to exist, and cutting everything else."
+    },
+    {
+      "title": "Serious systems, mischievous soul",
+      "body": "Battle-tested on million-scale architectures, yet happy to spend a weekend turning 2026 coding agents into a 2008 Chinese netcafé. Great builders shouldn't be boring."
+    },
+    {
+      "title": "Native to humans and agents alike",
+      "body": "The next web has two readers: human eyes and language models. Everything I ship speaks both—from tactile UIs to MCP, Agent Skills, and llms.txt."
+    }
+  ],
   "filters": {
     "all": "All",
     "ai-product": "AI Products",
     "agent-mcp": "Agents & MCP",
     "dev-tool": "Dev Tools",
-    "oss": "OSS Classics"
-  },
-  "terminal": {
-    "welcome": "Type `help` for commands, or click any quick chip below.",
-    "placeholder": "Run command: whoami, ls, blade, agent, wireframe..."
-  },
-  "contact": {
-    "title": "Building something ambitious in AI or developer tools?",
-    "subtitle": "Always open to sharp conversations around multi-agent engineering, open-source craft, and indie AI products.",
-    "emailAction": "Send Email",
-    "xAction": "Follow @hellokaton",
-    "agentCardTitle": "Machine-Readable Agent Surface (llms.txt v2)",
-    "agentCardDesc": "Built for Claude Code, Codex, Cursor, and autonomous agents to ingest my full profile in minimal tokens.",
-    "rights": "Engineered with Next.js 16 · React 19 · Tailwind v4 · Three.js."
+    "oss": "Open Source"
   },
   "projectsPage": {
-    "eyebrow": "COMPLETE ARTIFACT & OSS ARCHIVE",
-    "title": "From AI Agents to 24k+★ Open Source",
-    "subtitle": "A curated ledger of AI products, Agent Skills, MCP servers, browser extensions, and web frameworks shipped over a decade.",
-    "searchPlaceholder": "Search artifacts, stack, or keywords...",
-    "backHome": "Back to Index",
-    "empty": "No matching artifacts. Try clearing your filter or search query."
+    "title": "Complete Artifact & Open-Source Archive",
+    "subtitle": "AI-native products, Agent Skills, MCP servers, browser extensions, and web frameworks shipped over 13 years.",
+    "searchPlaceholder": "Search projects, stack, or keywords...",
+    "backHome": "Back Home",
+    "empty": "No matching artifacts. Try another category or clear search."
   },
   "cmdk": {
-    "placeholder": "Jump to section, switch style, or search work...",
-    "empty": "No matching command found",
-    "groupNav": "Navigation",
-    "groupStyle": "Switch Visual Style (3 Editions)",
-    "groupActions": "Geek Actions",
-    "groupProjects": "Jump to Project",
-    "toggleTheme": "Toggle Dark / Archival Light Mode",
+    "placeholder": "Jump to section, switch visual world, or open work...",
+    "empty": "Nothing matched",
+    "groupWorld": "Switch 3 Visual Worlds",
+    "groupNav": "Navigate",
+    "groupActions": "Actions",
+    "groupProjects": "Artifacts",
     "toggleLang": "Switch to 中文 (/zh)",
-    "toggleSound": "Toggle Tactile Sound FX",
-    "toggleWireframe": "Toggle 3D Wireframe / Hybrid",
     "copyEmail": "Copy Email (hellokaton@gmail.com)",
-    "copyLlms": "Copy `curl https://hellokaton.me/llms.txt`",
-    "openLlms": "Open /llms.txt Raw Markdown"
+    "copyLlms": "Copy curl https://hellokaton.me/llms.txt",
+    "openLlms": "Open /llms.txt"
   }
 }

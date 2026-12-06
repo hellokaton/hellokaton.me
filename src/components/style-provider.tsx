@@ -9,81 +9,61 @@ import {
   useState,
 } from "react";
 
-export type VisualStyle = "architect" | "monolith" | "kinetic";
-export type RenderMode = "hybrid" | "wireframe" | "points";
+export type VisualWorld = "paper" | "cinema" | "playground";
 
-interface StyleContextValue {
-  style: VisualStyle;
-  setStyle: (s: VisualStyle) => void;
-  renderMode: RenderMode;
-  setRenderMode: (m: RenderMode) => void;
-  cycleRenderMode: () => void;
+interface WorldContextValue {
+  world: VisualWorld;
+  setWorld: (w: VisualWorld) => void;
   soundEnabled: boolean;
   setSoundEnabled: (v: boolean) => void;
   cmdkOpen: boolean;
   setCmdkOpen: (v: boolean) => void;
-  terminalOpen: boolean;
-  setTerminalOpen: (v: boolean) => void;
 }
 
-const StyleContext = createContext<StyleContextValue | null>(null);
-
-const VALID_STYLES: VisualStyle[] = ["architect", "monolith", "kinetic"];
+const WorldContext = createContext<WorldContextValue | null>(null);
+const VALID_WORLDS: VisualWorld[] = ["paper", "cinema", "playground"];
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-  const [style, setStyleState] = useState<VisualStyle>("architect");
-  const [renderMode, setRenderMode] = useState<RenderMode>("hybrid");
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [world, setWorldState] = useState<VisualWorld>("paper");
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [cmdkOpen, setCmdkOpen] = useState<boolean>(false);
-  const [terminalOpen, setTerminalOpen] = useState<boolean>(false);
 
-  // Sync ?style= query param or localStorage on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const q = params.get("style") as VisualStyle | null;
-    if (q && VALID_STYLES.includes(q)) {
-      setStyleState(q);
-      document.documentElement.dataset.style = q;
-      localStorage.setItem("hk-style", q);
+    const q = (params.get("world") ||
+      params.get("style")) as VisualWorld | null;
+    if (q && VALID_WORLDS.includes(q)) {
+      setWorldState(q);
+      document.documentElement.dataset.world = q;
+      localStorage.setItem("hk-world", q);
       return;
     }
-    const saved = localStorage.getItem("hk-style") as VisualStyle | null;
-    if (saved && VALID_STYLES.includes(saved)) {
-      setStyleState(saved);
-      document.documentElement.dataset.style = saved;
+    const saved = localStorage.getItem("hk-world") as VisualWorld | null;
+    if (saved && VALID_WORLDS.includes(saved)) {
+      setWorldState(saved);
+      document.documentElement.dataset.world = saved;
     } else {
-      document.documentElement.dataset.style = "architect";
+      document.documentElement.dataset.world = "paper";
     }
   }, []);
 
-  const setStyle = useCallback((next: VisualStyle) => {
-    setStyleState(next);
-    document.documentElement.dataset.style = next;
-    localStorage.setItem("hk-style", next);
+  const setWorld = useCallback((next: VisualWorld) => {
+    setWorldState(next);
+    document.documentElement.dataset.world = next;
+    localStorage.setItem("hk-world", next);
     const url = new URL(window.location.href);
-    url.searchParams.set("style", next);
+    url.searchParams.delete("style");
+    url.searchParams.set("world", next);
     window.history.replaceState({}, "", url.toString());
   }, []);
 
-  const cycleRenderMode = useCallback(() => {
-    setRenderMode((prev) =>
-      prev === "hybrid"
-        ? "wireframe"
-        : prev === "wireframe"
-          ? "points"
-          : "hybrid",
-    );
-  }, []);
-
-  // Global keyboard shortcuts: Cmd/Ctrl+K for Command Palette, W for 3D Wireframe, 1/2/3 for styles
+  // Global keyboard shortcuts: Cmd/Ctrl+K, Escape to close, 1/2/3 to switch worlds
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isInput =
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable);
+      if (e.key === "Escape") {
+        setCmdkOpen(false);
+        return;
+      }
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -91,41 +71,42 @@ export function StyleProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      const target = e.target as HTMLElement | null;
+      const isInput =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable);
       if (isInput || e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.key.toLowerCase() === "w") {
-        cycleRenderMode();
-      }
+      if (e.key === "1") setWorld("paper");
+      else if (e.key === "2") setWorld("cinema");
+      else if (e.key === "3") setWorld("playground");
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [cycleRenderMode]);
+  }, [setWorld]);
 
   return (
-    <StyleContext.Provider
+    <WorldContext.Provider
       value={{
-        style,
-        setStyle,
-        renderMode,
-        setRenderMode,
-        cycleRenderMode,
+        world,
+        setWorld,
         soundEnabled,
         setSoundEnabled,
         cmdkOpen,
         setCmdkOpen,
-        terminalOpen,
-        setTerminalOpen,
       }}
     >
       {children}
-    </StyleContext.Provider>
+    </WorldContext.Provider>
   );
 }
 
-export function useVisualStyle() {
-  const ctx = useContext(StyleContext);
+export function useVisualWorld() {
+  const ctx = useContext(WorldContext);
   if (!ctx) {
-    throw new Error("useVisualStyle must be used inside StyleProvider");
+    throw new Error("useVisualWorld must be used inside StyleProvider");
   }
   return ctx;
 }

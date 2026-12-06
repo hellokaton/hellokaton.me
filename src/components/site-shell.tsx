@@ -1,18 +1,10 @@
 "use client";
 
-import {
-  Command as CommandIcon,
-  Moon,
-  Sun,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { CommandMenu } from "@/components/command-menu";
-import { useVisualStyle, type VisualStyle } from "@/components/style-provider";
+import { useVisualWorld, type VisualWorld } from "@/components/style-provider";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { playChime, playTick } from "@/lib/sound";
 
@@ -21,184 +13,166 @@ interface SiteShellProps {
   children: ReactNode;
 }
 
-const STYLE_KEYS: VisualStyle[] = ["architect", "monolith", "kinetic"];
+const WORLDS: VisualWorld[] = ["paper", "cinema", "playground"];
 
 export function SiteShell({ locale, children }: SiteShellProps) {
   const tNav = useTranslations("nav");
-  const tStyles = useTranslations("styles");
+  const tWorlds = useTranslations("worlds");
   const pathname = usePathname();
   const router = useRouter();
-  const { resolvedTheme, setTheme } = useTheme();
-  const { style, setStyle, soundEnabled, setSoundEnabled, setCmdkOpen } =
-    useVisualStyle();
+  const { world, setWorld, soundEnabled } = useVisualWorld();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
-
-  const containerMax =
-    style === "kinetic"
-      ? "max-w-6xl"
-      : style === "monolith"
-        ? "max-w-5xl"
-        : "max-w-4xl";
+  const toggleLocale = () => {
+    playTick(soundEnabled, 680);
+    router.replace(pathname, { locale: locale === "zh" ? "en" : "zh" });
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
-      {/* Hairline scroll progress rail */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[var(--accent)]"
-      />
+      {/* Quiet, restrained top bar — max 4 clear decisions, >=44px touch targets */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            onClick={() => {
+              playTick(soundEnabled, 740);
+              setMobileMenuOpen(false);
+            }}
+            className="inline-flex items-center gap-2.5 min-h-[44px] text-base font-semibold tracking-tight text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span
+              className={
+                world === "paper"
+                  ? "font-serif text-xl font-normal"
+                  : world === "cinema"
+                    ? "font-display font-bold tracking-wide uppercase text-sm"
+                    : "font-hardware font-bold tracking-tight"
+              }
+            >
+              Katon
+            </span>
+          </Link>
 
-      {/* Sticky Top Architectural Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/82 backdrop-blur-md">
-        <div
-          className={`mx-auto ${containerMax} px-4 sm:px-6 h-14 flex items-center justify-between gap-3 transition-all duration-300`}
-        >
-          {/* Left: Custom Geometric HK Monogram + Primary Links */}
-          <div className="flex items-center gap-5">
+          {/* Desktop Navigation — clean 4 items */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-1 text-sm font-medium text-[var(--fg-muted)]"
+          >
             <Link
-              href="/"
-              onClick={() => playTick(soundEnabled, 760)}
-              className="flex items-center gap-2.5 group"
+              href="/projects"
+              className={`px-3.5 py-2.5 min-h-[44px] inline-flex items-center rounded-lg hover:text-[var(--fg)] transition-colors ${pathname === "/projects" ? "text-[var(--fg)] font-semibold" : ""}`}
             >
-              <span className="inline-flex size-7 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xs font-bold tracking-tighter text-[var(--accent)] group-hover:border-[var(--accent)] transition-colors">
-                HK
-              </span>
-              <span className="font-mono text-xs font-semibold tracking-tight text-[var(--fg)] hidden sm:inline">
-                hellokaton
-              </span>
+              {tNav("work")}
             </Link>
-
-            <nav className="hidden md:flex items-center gap-4 text-xs font-medium text-[var(--fg-muted)]">
-              <Link
-                href="/"
-                className={`hover:text-[var(--fg)] transition-colors ${pathname === "/" ? "text-[var(--fg)]" : ""}`}
-              >
-                {tNav("overview")}
-              </Link>
-              <Link
-                href="/projects"
-                className={`hover:text-[var(--fg)] transition-colors ${pathname === "/projects" ? "text-[var(--fg)]" : ""}`}
-              >
-                {tNav("work")}
-              </Link>
-              <a
-                href={`/${locale}#oss`}
-                className="hover:text-[var(--fg)] transition-colors"
-              >
-                {tNav("oss")}
-              </a>
-              <a
-                href={`/${locale}#terminal`}
-                className="hover:text-[var(--fg)] transition-colors"
-              >
-                {tNav("terminal")}
-              </a>
-            </nav>
-          </div>
-
-          {/* Center/Right: Live 3-Style Preview Switcher */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <div
-              role="tablist"
-              aria-label={tNav("styleLabel")}
-              className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5"
+            <a
+              href={`/${locale}#oss`}
+              className="px-3.5 py-2.5 min-h-[44px] inline-flex items-center rounded-lg hover:text-[var(--fg)] transition-colors"
             >
-              {STYLE_KEYS.map((s) => {
-                const active = style === s;
-                return (
-                  <button
-                    key={s}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      playChime(soundEnabled);
-                      setStyle(s);
-                    }}
-                    className={`relative px-2 sm:px-2.5 py-1 rounded-md font-mono text-[10.5px] transition-colors cursor-pointer whitespace-nowrap ${
-                      active
-                        ? "bg-[var(--surface)] text-[var(--fg)] shadow-xs font-semibold"
-                        : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
-                    }`}
-                  >
-                    {tStyles(s)}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Command Palette trigger */}
+              {tNav("oss")}
+            </a>
+            <a
+              href={`/${locale}#contact`}
+              className="px-3.5 py-2.5 min-h-[44px] inline-flex items-center rounded-lg hover:text-[var(--fg)] transition-colors"
+            >
+              {tNav("contact")}
+            </a>
             <button
               type="button"
-              onClick={() => {
-                playTick(soundEnabled, 820);
-                setCmdkOpen(true);
-              }}
-              aria-label="Open command menu"
-              className="hidden sm:inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 font-mono text-[10.5px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              onClick={toggleLocale}
+              className="ml-2 px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-lg border border-[var(--border)] text-sm font-medium text-[var(--fg)] hover:border-[var(--accent)] transition-colors cursor-pointer"
             >
-              <CommandIcon className="size-3" />
-              <span>K</span>
+              {locale === "zh" ? "English" : "中文"}
             </button>
+          </nav>
 
-            {/* Locale toggle */}
+          {/* Mobile Controls — >=44x44px hit targets */}
+          <div className="flex md:hidden items-center gap-1">
             <button
               type="button"
-              onClick={() => {
-                playTick(soundEnabled, 680);
-                router.replace(pathname, {
-                  locale: locale === "zh" ? "en" : "zh",
-                });
-              }}
-              className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 font-mono text-[10.5px] font-medium text-[var(--fg)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+              onClick={toggleLocale}
+              className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-lg text-sm font-medium text-[var(--fg)] hover:bg-[var(--surface-alt)] transition-colors cursor-pointer"
             >
               {locale === "zh" ? "EN" : "中"}
             </button>
-
-            {/* Sound toggle */}
             <button
               type="button"
-              onClick={() => setSoundEnabled(!soundEnabled)}
-              aria-label="Toggle sound"
-              className="hidden sm:inline-flex size-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? tNav("close") : tNav("menu")}
+              aria-expanded={mobileMenuOpen}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[var(--fg)] hover:bg-[var(--surface-alt)] transition-colors cursor-pointer"
             >
-              {soundEnabled ? (
-                <Volume2 className="size-3.5" />
+              {mobileMenuOpen ? (
+                <X className="size-5" />
               ) : (
-                <VolumeX className="size-3.5" />
-              )}
-            </button>
-
-            {/* Theme toggle */}
-            <button
-              type="button"
-              onClick={() => {
-                playTick(soundEnabled, 620);
-                setTheme(resolvedTheme === "dark" ? "light" : "dark");
-              }}
-              aria-label="Toggle theme"
-              className="inline-flex size-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
-            >
-              {mounted && resolvedTheme === "light" ? (
-                <Moon className="size-3.5" />
-              ) : (
-                <Sun className="size-3.5" />
+                <Menu className="size-5" />
               )}
             </button>
           </div>
         </div>
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile Navigation"
+            className="md:hidden border-t border-[var(--border)] bg-[var(--bg)] px-5 py-3 flex flex-col gap-1"
+          >
+            <Link
+              href="/projects"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--fg)] rounded-lg hover:bg-[var(--surface-alt)]"
+            >
+              {tNav("allWork")}
+            </Link>
+            <a
+              href={`/${locale}#oss`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--fg)] rounded-lg hover:bg-[var(--surface-alt)]"
+            >
+              {tNav("oss")}
+            </a>
+            <a
+              href={`/${locale}#contact`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[44px] px-3 flex items-center text-base font-medium text-[var(--fg)] rounded-lg hover:bg-[var(--surface-alt)]"
+            >
+              {tNav("contact")}
+            </a>
+          </nav>
+        )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 pb-24">{children}</main>
+
+      {/* Floating 3-World Direction Preview Switcher (isolated from main header) */}
+      <div
+        role="tablist"
+        aria-label="Visual World Preview"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md p-1.5 shadow-xl"
+      >
+        {WORLDS.map((w) => {
+          const active = world === w;
+          return (
+            <button
+              key={w}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                playChime(soundEnabled);
+                setWorld(w);
+              }}
+              className={`min-h-[38px] px-3.5 sm:px-4 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                active
+                  ? "bg-[var(--cta-bg)] text-[var(--cta-fg)]"
+                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
+              }`}
+            >
+              {tWorlds(w)}
+            </button>
+          );
+        })}
+      </div>
 
       <CommandMenu locale={locale} />
     </div>

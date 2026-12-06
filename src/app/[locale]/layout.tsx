@@ -1,6 +1,12 @@
-import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  DM_Sans,
+  JetBrains_Mono,
+  Newsreader,
+  Noto_Serif_SC,
+  Syne,
+} from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -9,30 +15,50 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
-import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/site-shell";
 import { StyleProvider } from "@/components/style-provider";
 import { PROFILE } from "@/data/profile";
 import { routing } from "@/i18n/routing";
 
-const geistSans = Geist({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const notoSerifSC = Noto_Serif_SC({
+  weight: ["400", "600"],
+  variable: "--font-noto-serif-sc",
+  display: "swap",
+  preload: false,
+});
+
+const syne = Syne({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -60,13 +86,11 @@ export async function generateMetadata({
       "hellokaton",
       "Katon",
       "AI Native Builder",
-      "Agent Harness",
-      "MCP Server",
       "Agent Skills",
+      "MCP Server",
       "Artifox",
       "Blade Framework",
       "Open Source",
-      "Next.js",
     ],
     authors: [{ name: PROFILE.name, url: PROFILE.url }],
     creator: PROFILE.handle,
@@ -161,8 +185,8 @@ export default async function LocaleLayout({
     <html
       lang={locale === "zh" ? "zh-CN" : "en"}
       suppressHydrationWarning
-      data-style="architect"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      data-world="paper"
+      className={`${dmSans.variable} ${newsreader.variable} ${notoSerifSC.variable} ${syne.variable} ${bricolage.variable} ${jetbrains.variable}`}
     >
       <head>
         <link rel="describedby" href="/llms.txt" />
@@ -181,19 +205,11 @@ export default async function LocaleLayout({
           />
         )}
 
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <NextIntlClientProvider messages={messages}>
-            <StyleProvider>
-              <SiteShell locale={locale}>{children}</SiteShell>
-            </StyleProvider>
-          </NextIntlClientProvider>
-        </ThemeProvider>
-        <Analytics />
+        <NextIntlClientProvider messages={messages}>
+          <StyleProvider>
+            <SiteShell locale={locale}>{children}</SiteShell>
+          </StyleProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

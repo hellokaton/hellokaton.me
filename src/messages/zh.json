@@ -1,102 +1,88 @@
 {
   "meta": {
-    "title": "Katon (@hellokaton) — AI Native Builder & 开源作者",
-    "description": "AI Native Builder 与开源作者（24.3k+ GitHub Stars）。Blade 与 Tale 作者；构建 AI Agent Harness、MCP 服务端、Agent Skills 与 Artifox。",
+    "title": "Katon (@hellokaton) — AI Native Builder",
+    "description": "代码已无限供给，品味与想象力才是护城河。来自中国的 AI Native Builder，24,300+ GitHub Stars 开源作者，打造 Artifox、Agent Skills 与下一代软件。",
     "projectsTitle": "全部作品 — Katon (@hellokaton)",
-    "projectsDescription": "探索 Katon 交付的 AI 原生产品、Agent Skills、MCP 服务端与 24k+★ 开源项目矩阵。"
+    "projectsDescription": "Katon 的 AI 原生产品、Agent Skills、MCP 服务端与 24k+★ 开源项目全集。"
   },
   "nav": {
-    "overview": "概览",
     "work": "作品",
     "oss": "开源",
-    "terminal": "终端",
-    "command": "命令",
-    "styleLabel": "风格预览"
+    "about": "关于",
+    "contact": "联系",
+    "allWork": "全部作品",
+    "menu": "导航菜单",
+    "close": "关闭"
   },
-  "styles": {
-    "architect": "01 建筑精密",
-    "monolith": "02 黑金协议",
-    "kinetic": "03 沉浸画廊"
+  "worlds": {
+    "paper": "01 留白画册",
+    "cinema": "02 暗幕剧场",
+    "playground": "03 未来玩具盒"
   },
   "hero": {
-    "status": "持续交付中 · UTC+8",
-    "role": "AI Native Builder · 开源作者",
-    "headlinePrefix": "构建真正交付的",
-    "headlineAccent": "AI Systems",
-    "headlineSuffix": "与开发者工具。",
-    "summary": "我是 Katon（@hellokaton）。过去十余年从金融交易系统、十万商户财税 SaaS 到写出 24,300+ Stars 的开源框架（Blade / Tale）；如今专注多 Agent 编排、MCP 协议、Agent Skills 与 AI 原生产品，以极高速度从想法直达生产。",
-    "ctaWork": "浏览全部作品",
-    "ctaCopyLlms": "复制 /llms.txt 命令",
-    "ctaCopied": "已复制 curl 命令",
-    "dragHint": "拖拽旋转 3D · 按 [W] 切线框",
-    "modeWireframe": "线框",
-    "modeHybrid": "混合",
-    "modePoints": "点阵"
-  },
-  "metrics": {
-    "stars": "GitHub 累计 Stars",
-    "commits": "近 12 个月工程贡献",
-    "ghFollowers": "GitHub 关注者",
-    "xFollowers": "X / Twitter 关注者",
-    "years": "系统架构 → AI 原生",
-    "contribHeading": "次公开与私仓工程贡献 · 近 12 个月",
-    "less": "低",
-    "more": "高"
+    "manifestoTitle": "代码已无限供给，品味与想象力才是最后的护城河。",
+    "manifestoCinema": "软件正在长出意志。我造人类与 Agent 共创的新物种。",
+    "manifestoPlayground": "告别手写软件的旧时代。一人一队 Agent，把野想法在几小时内变成真的。",
+    "intro": "我是 Katon（@hellokaton），来自中国的 AI Native Builder。曾经写出 24,000+ Stars 的开源框架；如今和一群自主 Agent 一起，以小时级速度把狂想锻造成能玩、能用、有灵魂的软件——从 AI 影像工坊 Artifox，到把 2026 编程工具开回 2008 网吧的皮肤，再到一句话造出完整游戏的 Agent Skill。",
+    "primaryCta": "看我造了什么",
+    "secondaryCta": "直接聊聊",
+    "chinaOrigin": "中国 · UTC+8",
+    "starsNote": "24,300+ GitHub Stars",
+    "velocityNote": "近一年 34,888 次工程提交",
+    "audienceNote": "X 11.9k · YouTube 20k+ · 小红书 14k+"
   },
   "sections": {
-    "fig000": "交互式 3D 拓扑与身份坐标",
-    "fig001": "实时工程遥测与年度活跃矩阵",
-    "fig002": "精选视觉作品与产品工艺",
-    "fig003": "交互式极客终端",
-    "fig004": "工程演进轨迹",
-    "fig005": "开源项目账本 · 24.3K+ STARS",
-    "fig006": "联系与 AI AGENT 接入端点",
-    "viewAll": "全部 {count} 项作品",
-    "live": "线上体验",
-    "source": "查看源码",
-    "inspect": "放大预览"
+    "selectedWork": "近期交付",
+    "selectedWorkSub": "不写 PPT，只看跑在真实世界里的东西。",
+    "openSource": "开源足迹",
+    "openSourceSub": "从十年前的 Blade（5.8k★）与 Tale（4.8k★），到今天的 MCP 与 Agent Skills——工具变了，对简洁和手感的偏执没变。",
+    "beliefs": "构建哲学",
+    "connect": "一起造点有意思的",
+    "connectSub": "如果你也在探索多 Agent 工程、AI 原生产品，或者单纯想聊聊下一个十年的软件形态，随时写信或在 X 上找我。",
+    "viewAll": "浏览全部 {count} 件作品",
+    "openLive": "在线体验",
+    "viewCode": "源码",
+    "agentRead": "给你的 AI Agent 读：/llms.txt",
+    "copied": "已复制"
   },
+  "beliefs": [
+    {
+      "title": "一人成军，但不妥协品味",
+      "body": "Agent 让代码边际成本趋近于零，也让平庸软件泛滥。真正稀缺的，是知道什么值得做、以及删掉多余九成的克制。"
+    },
+    {
+      "title": "严肃的架构，好玩的灵魂",
+      "body": "写过百万级并发系统，也会花周末给 2026 年的 AI 编程工具做一套 2008 年 QQ 空间皮肤。顶级工程师不该无聊。"
+    },
+    {
+      "title": "面向人类，也面向 Agent",
+      "body": "下一代互联网有两类读者：人眼与大模型。我的作品和主页天生自带结构化协议（MCP、Agent Skills、llms.txt）。"
+    }
+  ],
   "filters": {
     "all": "全部",
     "ai-product": "AI 产品",
-    "agent-mcp": "Agent & MCP",
+    "agent-mcp": "Agent 与 MCP",
     "dev-tool": "开发工具",
     "oss": "开源经典"
   },
-  "terminal": {
-    "welcome": "输入 help 查看可用命令，或直接点击下方快捷指令。",
-    "placeholder": "输入命令，如 whoami / ls / blade / agent / wireframe ..."
-  },
-  "contact": {
-    "title": "有硬核想法、开源合作或 AI 产品交流？",
-    "subtitle": "无论是多 Agent 工程实践、独立产品合作，还是面向全球开发者的创意项目，欢迎直接联系。",
-    "emailAction": "发送邮件",
-    "xAction": "关注 @hellokaton",
-    "agentCardTitle": "AI Agent 专用读取端点（llms.txt v2）",
-    "agentCardDesc": "支持 Claude Code、Codex、Cursor 及任意自动化 Agent 以极低 Token 精准读取我的完整技术档案。",
-    "rights": "以 Next.js 16 · React 19 · Tailwind v4 · Three.js 匠心构建。"
-  },
   "projectsPage": {
-    "eyebrow": "完整作品与开源归档",
-    "title": "从 AI Agent 到 24k+★ 开源生态",
-    "subtitle": "过去十余年持续构建并公开交付的产品、Agent Skills、MCP 服务端、浏览器插件与底层框架。",
-    "searchPlaceholder": "搜索项目名、技术栈或关键词...",
+    "title": "全部作品与开源档案",
+    "subtitle": "从 AI 影像工作台、Agent Skills、MCP 服务端，到陪伴数万开发者的经典框架。",
+    "searchPlaceholder": "搜索作品名、技术栈或关键词...",
     "backHome": "返回首页",
-    "empty": "没有匹配的作品，试试切换分类或清空搜索词。"
+    "empty": "没有匹配的作品，试试清空搜索词或切换分类。"
   },
   "cmdk": {
-    "placeholder": "输入命令、跳转页面、切换风格或搜索作品...",
-    "empty": "未找到匹配项",
+    "placeholder": "跳转页面、切换世界风格或直达作品...",
+    "empty": "没有找到匹配项",
+    "groupWorld": "切换 3 套独立视觉世界",
     "groupNav": "页面导航",
-    "groupStyle": "切换 3 套视觉风格",
-    "groupActions": "极客快捷操作",
-    "groupProjects": "直达代表作品",
-    "toggleTheme": "切换暗黑 / 暖纸亮色主题",
+    "groupActions": "快捷操作",
+    "groupProjects": "直达作品",
     "toggleLang": "切换到 English (/en)",
-    "toggleSound": "切换微交互音效",
-    "toggleWireframe": "切换 3D 线框 / 混合模式",
     "copyEmail": "复制邮箱 hellokaton@gmail.com",
     "copyLlms": "复制 curl https://hellokaton.me/llms.txt",
-    "openLlms": "打开 /llms.txt 原文"
+    "openLlms": "查看 /llms.txt 原文"
   }
 }
