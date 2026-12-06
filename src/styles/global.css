@@ -15,111 +15,65 @@
 }
 
 /* =========================================================
-   LIGHT MODE TOKENS (WCAG AA >= 5.0:1)
+   UNIFIED SOLAR OBSIDIAN & AMBER PALETTE — LIGHT MODE
    ========================================================= */
 :root,
 [data-theme="light"] {
-  --bg: #f8f8f9;
-  --surface: #ffffff;
-  --surface-alt: #efeff2;
-  --fg: #0f0f12;
-  --fg-muted: #46464f;
-  --fg-subtle: #575761;
-  --border: rgba(15, 15, 18, 0.1);
-  --border-strong: rgba(15, 15, 18, 0.2);
-  --accent: #0284c7;
-  --accent-soft: rgba(2, 132, 199, 0.1);
-  --cta-bg: #0f0f12;
-  --cta-fg: #f8f8f9;
-  --selection-bg: #0f0f12;
-  --selection-fg: #f8f8f9;
-  --hatch-color: rgba(15, 15, 18, 0.065);
-  --dot-color: rgba(15, 15, 18, 0.14);
-  --grid-line: rgba(15, 15, 18, 0.065);
-  --spotlight: rgba(15, 15, 18, 0.045);
-  --heat-0: #ebedf0;
-  --heat-1: #bae6fd;
-  --heat-2: #38bdf8;
-  --heat-3: #0284c7;
-  --heat-4: #0369a1;
-}
-
-[data-world="studio"][data-theme="light"] {
   --bg: #faf9f7;
+  --surface: #ffffff;
   --surface-alt: #f2efe9;
+  --fg: #141312;
+  --fg-muted: #4b4844;
+  --fg-subtle: #615d57;
+  --border: rgba(20, 19, 18, 0.095);
+  --border-strong: rgba(20, 19, 18, 0.18);
   --accent: #d94300;
   --accent-soft: rgba(217, 67, 0, 0.1);
+  --cta-bg: #141312;
+  --cta-fg: #faf9f7;
+  --selection-bg: #141312;
+  --selection-fg: #faf9f7;
+  --hatch-color: rgba(20, 19, 18, 0.06);
+  --dot-color: rgba(20, 19, 18, 0.14);
+  --grid-line: rgba(20, 19, 18, 0.06);
+  --spotlight: rgba(217, 67, 0, 0.055);
+  --heat-0: #eceae5;
   --heat-1: #fed7aa;
   --heat-2: #fb923c;
   --heat-3: #ea580c;
   --heat-4: #9a3412;
 }
 
-[data-world="terrain"][data-theme="light"] {
-  --bg: #f7faf8;
-  --surface-alt: #ebf2ee;
-  --accent: #059669;
-  --accent-soft: rgba(5, 150, 105, 0.1);
-  --heat-1: #a7f3d0;
-  --heat-2: #34d399;
-  --heat-3: #059669;
-  --heat-4: #065f46;
-}
-
 /* =========================================================
-   DARK MODE TOKENS (WCAG AA >= 5.5:1)
+   UNIFIED SOLAR OBSIDIAN & AMBER PALETTE — DARK MODE
    ========================================================= */
 [data-theme="dark"] {
-  --bg: #08090b;
-  --surface: #0f1014;
-  --surface-alt: #181a20;
-  --fg: #f4f4f6;
-  --fg-muted: #b0b3be;
-  --fg-subtle: #9498a6;
-  --border: rgba(255, 255, 255, 0.095);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.12);
-  --cta-bg: #f4f4f6;
-  --cta-fg: #08090b;
-  --selection-bg: #f4f4f6;
-  --selection-fg: #08090b;
-  --hatch-color: rgba(255, 255, 255, 0.07);
-  --dot-color: rgba(255, 255, 255, 0.15);
-  --grid-line: rgba(255, 255, 255, 0.055);
-  --spotlight: rgba(255, 255, 255, 0.065);
-  --heat-0: #16181e;
-  --heat-1: #0c4a6e;
-  --heat-2: #0284c7;
-  --heat-3: #38bdf8;
-  --heat-4: #bae6fd;
-}
-
-[data-world="studio"][data-theme="dark"] {
-  --bg: #060607;
-  --surface: #0f0e10;
+  --bg: #070607;
+  --surface: #100f11;
   --surface-alt: #19171a;
+  --fg: #f5f4f2;
+  --fg-muted: #b3afa9;
+  --fg-subtle: #96918a;
+  --border: rgba(255, 248, 240, 0.09);
+  --border-strong: rgba(255, 248, 240, 0.18);
   --accent: #f97316;
   --accent-soft: rgba(249, 115, 22, 0.14);
+  --cta-bg: #f5f4f2;
+  --cta-fg: #070607;
+  --selection-bg: #f97316;
+  --selection-fg: #070607;
+  --hatch-color: rgba(255, 248, 240, 0.065);
+  --dot-color: rgba(255, 248, 240, 0.14);
+  --grid-line: rgba(255, 248, 240, 0.05);
+  --spotlight: rgba(249, 115, 22, 0.08);
+  --heat-0: #171518;
   --heat-1: #431407;
   --heat-2: #9a3412;
   --heat-3: #ea580c;
   --heat-4: #fdba74;
 }
 
-[data-world="terrain"][data-theme="dark"] {
-  --bg: #070a09;
-  --surface: #0e1311;
-  --surface-alt: #161e1b;
-  --accent: #10b981;
-  --accent-soft: rgba(16, 185, 129, 0.14);
-  --heat-1: #064e3b;
-  --heat-2: #047857;
-  --heat-3: #10b981;
-  --heat-4: #6ee7b7;
-}
-
-/* Put base rules inside @layer base so Tailwind utilities like focus-visible:outline-none ALWAYS win! */
+/* Base layer so Tailwind utilities ALWAYS win */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -159,7 +113,6 @@
   }
 }
 
-/* Explicit zero-ring rule for cmdk search input */
 [cmdk-input]:focus,
 [cmdk-input]:focus-visible {
   outline: none;
@@ -168,6 +121,15 @@
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Specular subtle glass surface for Gallery & Atelier cards */
+.specular-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -18px rgba(0, 0, 0, 0.35);
 }
 
 .hatched-rail {
@@ -210,7 +172,7 @@
     var(--accent) 340deg,
     transparent 360deg
   );
-  opacity: 0.42;
+  opacity: 0.45;
   animation: border-beam-spin 8s linear infinite;
   pointer-events: none;
 }
@@ -272,4 +234,5 @@
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
+  border-radius: 999px;
 }

@@ -33,7 +33,7 @@ const personJsonLd = {
 <!doctype html>
 <html
   lang={locale === "zh" ? "zh-CN" : "en"}
-  data-world="fleet"
+  data-world="apex"
   data-theme="dark"
 >
   <head>
@@ -75,17 +75,17 @@ const personJsonLd = {
       (() => {
         try {
           const params = new URLSearchParams(window.location.search);
-          const validWorlds = ["fleet", "studio", "terrain"];
+          const validWorlds = ["apex", "gallery", "atelier"];
           const qWorld = params.get("world") || params.get("style");
-          const savedWorld = localStorage.getItem("hk-world-v8");
+          const savedWorld = localStorage.getItem("hk-world-v9");
           const world = validWorlds.includes(qWorld)
             ? qWorld
             : validWorlds.includes(savedWorld)
               ? savedWorld
-              : "fleet";
+              : "apex";
 
           const qTheme = params.get("theme");
-          const savedTheme = localStorage.getItem("hk-theme-v8");
+          const savedTheme = localStorage.getItem("hk-theme-v9");
           const theme =
             qTheme === "dark" || qTheme === "light"
               ? qTheme

@@ -48,9 +48,9 @@ export const PROFILE = {
   url: "https://hellokaton.me",
   avatar: "/hi.webp",
   location: {
-    zh: "中国 · UTC+8",
-    en: "China · UTC+8",
-    coords: "CHINA · UTC+8",
+    zh: "UTC+8",
+    en: "UTC+8",
+    coords: "UTC+8",
     timezone: "Asia/Shanghai",
   },
   fallbackStats: {

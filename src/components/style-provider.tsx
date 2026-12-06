@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-export type VisualWorld = "fleet" | "studio" | "terrain";
+export type VisualWorld = "apex" | "gallery" | "atelier";
 export type ColorTheme = "light" | "dark";
 
 interface WorldContextValue {
@@ -27,10 +27,10 @@ interface WorldContextValue {
 }
 
 const WorldContext = createContext<WorldContextValue | null>(null);
-const VALID_WORLDS: VisualWorld[] = ["fleet", "studio", "terrain"];
+const VALID_WORLDS: VisualWorld[] = ["apex", "gallery", "atelier"];
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-  const [world, setWorldState] = useState<VisualWorld>("fleet");
+  const [world, setWorldState] = useState<VisualWorld>("apex");
   const [theme, setThemeState] = useState<ColorTheme>("dark");
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [agentMode, setAgentMode] = useState(false);
@@ -60,7 +60,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
   const setTheme = useCallback((next: ColorTheme) => {
     setThemeState(next);
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("hk-theme-v8", next);
+    localStorage.setItem("hk-theme-v9", next);
     const url = new URL(window.location.href);
     url.searchParams.set("theme", next);
     window.history.replaceState({}, "", url.toString());
@@ -70,7 +70,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => {
       const next: ColorTheme = prev === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      localStorage.setItem("hk-theme-v8", next);
+      localStorage.setItem("hk-theme-v9", next);
       const url = new URL(window.location.href);
       url.searchParams.set("theme", next);
       window.history.replaceState({}, "", url.toString());
@@ -86,7 +86,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     setWorldState(next);
     setAgentMode(false);
     document.documentElement.dataset.world = next;
-    localStorage.setItem("hk-world-v8", next);
+    localStorage.setItem("hk-world-v9", next);
 
     const url = new URL(window.location.href);
     url.searchParams.delete("style");
@@ -118,9 +118,9 @@ export function StyleProvider({ children }: { children: ReactNode }) {
           target.isContentEditable);
       if (isInput || e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.key === "1") setWorld("fleet");
-      else if (e.key === "2") setWorld("studio");
-      else if (e.key === "3") setWorld("terrain");
+      if (e.key === "1") setWorld("apex");
+      else if (e.key === "2") setWorld("gallery");
+      else if (e.key === "3") setWorld("atelier");
       else if (e.key.toLowerCase() === "d") toggleTheme();
       else if (e.key.toLowerCase() === "m") toggleAgentMode();
     };

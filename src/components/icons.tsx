@@ -1,5 +1,6 @@
 "use client";
 
+/** Crisp flat Simple-Icons-style brand & tech SVGs */
 export function GitHubIcon({ className = "size-4" }: { className?: string }) {
   return (
     <svg
@@ -35,6 +36,84 @@ export function YouTubeIcon({ className = "size-4" }: { className?: string }) {
       className={className}
     >
       <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+}
+
+export function AstroIcon({ className = "size-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M8.3 20.4c-1-.9-1.3-2.9-.9-4.3.7.9 1.7 1.2 2.8 1.3 1.6.2 3.2.1 4.7-.6.2-.1.3-.2.5-.3.4 1.1.3 2.2-.3 3.1-.7.9-1.8 1.5-2.8 2.1-.6.3-1.2.7-1.6 1.3-.8-1-1.6-1.8-2.4-2.6zm-4.1-3.8L9.1 2.7c.2-.5.6-.7 1.1-.7h3.6c.5 0 .9.2 1.1.7l4.9 13.9c-1.8-1-3.8-1.6-5.9-1.9l-1.7-5.6c-.1-.2-.3-.2-.4 0l-1.7 5.6c-2.1.3-4.1.9-5.9 1.9z" />
+    </svg>
+  );
+}
+
+export function TypeScriptIcon({
+  className = "size-3.5",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M2 2h20v20H2V2zm10.8 10.6h2.7v-1.7H8.4v1.7h2.7v7.5h1.7v-7.5zm6.5 4.8c0-1.6-1-2.3-2.6-2.9l-.6-.2c-.8-.3-1.2-.6-1.2-1.1 0-.6.5-1 1.3-1 .8 0 1.3.3 1.7 1l1.3-.9c-.6-1.1-1.6-1.7-3-1.7-1.8 0-3 1.1-3 2.7 0 1.4.8 2.2 2.5 2.8l.6.2c.9.3 1.3.7 1.3 1.3 0 .7-.6 1.1-1.5 1.1-1 0-1.6-.4-2-1.2l-1.4.8c.6 1.3 1.7 2 3.4 2 2 0 3.2-1.1 3.2-2.8z" />
+    </svg>
+  );
+}
+
+export function ThreeIcon({ className = "size-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M4 4l16 4.5L8.5 20 4 4z" />
+      <path d="M12 6.2L6.3 12l5.8 1.6L12 6.2z" />
+    </svg>
+  );
+}
+
+export function ClaudeIcon({ className = "size-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 2l1.8 6.9L20.5 6l-4.9 5.2L22 14l-7 1.2 2.1 6.8L12 17.1 6.9 22 9 15.2 2 14l6.4-2.8L3.5 6l6.7 2.9L12 2z" />
+    </svg>
+  );
+}
+
+export function McpIcon({ className = "size-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M4 14l6-6a3 3 0 0 1 4.2 4.2L9 17.5" />
+      <path d="M9 19l6.5-6.5a3 3 0 0 1 4.2 4.2L14 22" />
+      <path d="M14 4l6 6" />
     </svg>
   );
 }

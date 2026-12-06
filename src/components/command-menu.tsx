@@ -83,27 +83,27 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
     key: string;
   }[] = [
     {
-      id: "fleet",
-      label: zh ? "舰队中枢 (Fleet)" : "Fleet Command",
+      id: "apex",
+      label: zh ? "曜琥珀 (Apex)" : "Apex",
       desc: zh
-        ? "动态网格 · 3D Agent 星图 · 冰蓝光束"
-        : "Animated grid · 3D Agent Constellation · Ice cyan",
+        ? "左文右 3D 真机屏 · 动态网格 · 交互检查器"
+        : "Split 3D Hardware Display · Animated Grid · Inspector",
       key: "1",
     },
     {
-      id: "studio",
-      label: zh ? "视觉展厅 (Studio)" : "Visual Studio",
+      id: "gallery",
+      label: zh ? "光幕台 (Gallery)" : "Gallery",
       desc: zh
-        ? "电影大字 · 3D 真机产品展台 · 暖琥珀"
-        : "Cinema type · 3D Hardware Product Display · Amber",
+        ? "宽幅 3D 居中展台 · 玻璃 Bento 卡片 · 暖琥珀"
+        : "Wide 3D Stage · Specular Bento Cards · Solar Amber",
       key: "2",
     },
     {
-      id: "terrain",
-      label: zh ? "数据地形 (Terrain)" : "Commit Terrain",
+      id: "atelier",
+      label: zh ? "暖砂金 (Atelier)" : "Atelier",
       desc: zh
-        ? "斜线导轨 · 3D 真实提交地形 · 翠绿"
-        : "Hatched rails · 3D GitHub Commit Relief · Emerald",
+        ? "45° 斜线建筑轨 · 衬线斜体点缀 · 3D 真机屏"
+        : "Hatched Rails · Editorial Serif Accent · 3D Display",
       key: "3",
     },
   ];
@@ -123,7 +123,7 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
       onClick={close}
     >
       <div
-        className="w-full max-w-[580px] overflow-hidden rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.7)]"
+        className="w-full max-w-[640px] overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.7)]"
         onClick={(e) => e.stopPropagation()}
       >
         <Command label="Command Menu" className="w-full">

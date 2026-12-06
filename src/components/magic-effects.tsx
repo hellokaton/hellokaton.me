@@ -1,6 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
+import {
+  AstroIcon,
+  ClaudeIcon,
+  GitHubIcon,
+  McpIcon,
+  ThreeIcon,
+  TypeScriptIcon,
+} from "@/components/icons";
 
 const HIGHLIGHT_CELLS = [
   { x: 2, y: 1, d: 0 },
@@ -15,18 +23,14 @@ const HIGHLIGHT_CELLS = [
   { x: 15, y: 6, d: 1.3 },
 ];
 
-export function AnimatedGridBackdrop({
-  edition = "fleet",
-}: {
-  edition?: "fleet" | "studio" | "terrain";
-}) {
+export function AnimatedGridBackdrop({ id = "apex" }: { id?: string }) {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <div
-        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px]"
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[920px] h-[440px]"
         style={{
           background:
             "radial-gradient(ellipse 62% 55% at 50% 0%, var(--accent-soft), transparent 72%)",
@@ -42,7 +46,7 @@ export function AnimatedGridBackdrop({
       >
         <defs>
           <pattern
-            id={`hk-grid-${edition}`}
+            id={`hk-grid-${id}`}
             width="44"
             height="44"
             patternUnits="userSpaceOnUse"
@@ -55,7 +59,7 @@ export function AnimatedGridBackdrop({
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill={`url(#hk-grid-${edition})`} />
+        <rect width="100%" height="100%" fill={`url(#hk-grid-${id})`} />
 
         {HIGHLIGHT_CELLS.map((cell) => (
           <motion.rect
@@ -82,18 +86,14 @@ export function AnimatedGridBackdrop({
 }
 
 const STACK_ITEMS = [
-  "Astro 7",
-  "TypeScript",
-  "Three.js PBR",
-  "Claude Code",
-  "Codex",
-  "Agent Skills",
-  "MCP Protocol",
-  "Next.js",
-  "Go CLI",
-  "Java · Netty",
-  "Tailwind v4",
-  "Playwright Verify",
+  { label: "Astro 7", icon: AstroIcon },
+  { label: "TypeScript", icon: TypeScriptIcon },
+  { label: "Three.js PBR", icon: ThreeIcon },
+  { label: "Claude Code", icon: ClaudeIcon },
+  { label: "MCP Protocol", icon: McpIcon },
+  { label: "Open Source 24k★", icon: GitHubIcon },
+  { label: "Agent Skills", icon: ClaudeIcon },
+  { label: "Tailwind v4", icon: AstroIcon },
 ];
 
 export function StackMarquee() {
@@ -106,16 +106,19 @@ export function StackMarquee() {
           "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
       }}
     >
-      <div className="flex w-max animate-marquee gap-8 font-mono text-xs text-[var(--fg-subtle)]">
-        {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => (
-          <span
-            key={`${item}-${idx}`}
-            className="inline-flex items-center gap-3 shrink-0"
-          >
-            <span className="size-1 rounded-full bg-[var(--accent)] opacity-75" />
-            <span>{item}</span>
-          </span>
-        ))}
+      <div className="flex w-max animate-marquee gap-8 font-mono text-xs text-[var(--fg-muted)]">
+        {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => {
+          const Icon = item.icon;
+          return (
+            <span
+              key={`${item.label}-${idx}`}
+              className="inline-flex items-center gap-2 shrink-0"
+            >
+              <Icon className="size-3.5 text-[var(--accent)] opacity-85" />
+              <span>{item.label}</span>
+            </span>
+          );
+        })}
       </div>
     </section>
   );
