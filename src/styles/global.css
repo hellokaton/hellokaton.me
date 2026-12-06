@@ -15,76 +15,108 @@
 }
 
 /* =========================================================
-   LIGHT MODE TOKENS (WCAG AA >= 5.0:1 across all surfaces)
+   LIGHT MODE TOKENS (WCAG AA >= 5.0:1 across all editions)
    ========================================================= */
 :root,
 [data-theme="light"] {
-  --bg: #fafaf9;
+  --bg: #f8f8f9;
   --surface: #ffffff;
-  --surface-alt: #f3f3f0;
-  --fg: #111113;
-  --fg-muted: #4a4a52;
-  --fg-subtle: #595962;
-  --border: rgba(17, 17, 19, 0.1);
-  --border-strong: rgba(17, 17, 19, 0.2);
+  --surface-alt: #efeff2;
+  --fg: #0f0f12;
+  --fg-muted: #46464f;
+  --fg-subtle: #575761;
+  --border: rgba(15, 15, 18, 0.1);
+  --border-strong: rgba(15, 15, 18, 0.2);
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --cta-bg: #0f0f12;
+  --cta-fg: #f8f8f9;
+  --selection-bg: #0f0f12;
+  --selection-fg: #f8f8f9;
+  --hatch-color: rgba(15, 15, 18, 0.065);
+  --dot-color: rgba(15, 15, 18, 0.14);
+  --grid-line: rgba(15, 15, 18, 0.065);
+  --spotlight: rgba(15, 15, 18, 0.045);
+  --heat-0: #ebedf0;
+  --heat-1: #bae6fd;
+  --heat-2: #38bdf8;
+  --heat-3: #0284c7;
+  --heat-4: #0369a1;
+}
+
+[data-world="solaris"][data-theme="light"] {
+  --bg: #faf9f7;
+  --surface-alt: #f2efe9;
   --accent: #d94300;
-  --cta-bg: #111113;
-  --cta-fg: #fafaf9;
-  --selection-bg: #111113;
-  --selection-fg: #fafaf9;
-  --hatch-color: rgba(17, 17, 19, 0.065);
-  --dot-color: rgba(17, 17, 19, 0.14);
-  --spotlight: rgba(17, 17, 19, 0.045);
+  --accent-soft: rgba(217, 67, 0, 0.1);
+  --heat-1: #fed7aa;
+  --heat-2: #fb923c;
+  --heat-3: #ea580c;
+  --heat-4: #9a3412;
 }
 
-[data-world="framed"][data-theme="light"] {
-  --bg: #f9f9fa;
-  --surface: #ffffff;
-  --surface-alt: #f1f1f3;
-  --accent: #111113;
-}
-
-[data-world="devtool"][data-theme="light"] {
-  --bg: #f7f7f8;
-  --surface: #ffffff;
-  --surface-alt: #ededf0;
-  --accent: #0369a1;
+[data-world="blueprint"][data-theme="light"] {
+  --bg: #f8faf9;
+  --surface-alt: #edf2f0;
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --heat-1: #a7f3d0;
+  --heat-2: #34d399;
+  --heat-3: #059669;
+  --heat-4: #065f46;
 }
 
 /* =========================================================
-   DARK MODE TOKENS (WCAG AA >= 5.5:1 across all surfaces)
+   DARK MODE TOKENS (WCAG AA >= 5.5:1 across all editions)
    ========================================================= */
 [data-theme="dark"] {
-  --bg: #09090b;
-  --surface: #101014;
-  --surface-alt: #18181d;
+  --bg: #08090b;
+  --surface: #0f1014;
+  --surface-alt: #181a20;
   --fg: #f4f4f6;
-  --fg-muted: #b0b0ba;
-  --fg-subtle: #9494a0;
+  --fg-muted: #b0b3be;
+  --fg-subtle: #9498a6;
   --border: rgba(255, 255, 255, 0.095);
   --border-strong: rgba(255, 255, 255, 0.2);
   --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
   --cta-bg: #f4f4f6;
-  --cta-fg: #09090b;
+  --cta-fg: #08090b;
   --selection-bg: #f4f4f6;
-  --selection-fg: #09090b;
+  --selection-fg: #08090b;
   --hatch-color: rgba(255, 255, 255, 0.07);
   --dot-color: rgba(255, 255, 255, 0.15);
+  --grid-line: rgba(255, 255, 255, 0.055);
   --spotlight: rgba(255, 255, 255, 0.065);
+  --heat-0: #16181e;
+  --heat-1: #0c4a6e;
+  --heat-2: #0284c7;
+  --heat-3: #38bdf8;
+  --heat-4: #bae6fd;
 }
 
-[data-world="minimalist"][data-theme="dark"] {
-  --bg: #0c0c0d;
-  --surface: #131316;
-  --surface-alt: #1c1c20;
-  --accent: #ff6328;
+[data-world="solaris"][data-theme="dark"] {
+  --bg: #070607;
+  --surface: #100e10;
+  --surface-alt: #1a1618;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.14);
+  --heat-1: #431407;
+  --heat-2: #9a3412;
+  --heat-3: #ea580c;
+  --heat-4: #fdba74;
 }
 
-[data-world="framed"][data-theme="dark"] {
-  --bg: #08080a;
-  --surface: #0e0e11;
-  --surface-alt: #17171c;
-  --accent: #f4f4f6;
+[data-world="blueprint"][data-theme="dark"] {
+  --bg: #080a0a;
+  --surface: #0e1212;
+  --surface-alt: #161c1b;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --heat-1: #064e3b;
+  --heat-2: #047857;
+  --heat-3: #10b981;
+  --heat-4: #6ee7b7;
 }
 
 html {
@@ -110,7 +142,7 @@ body {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--fg);
+  outline: 1.5px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -128,7 +160,6 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* 45-degree diagonal architectural hatched gutter */
 .hatched-rail {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -139,10 +170,90 @@ p {
   );
 }
 
-/* Dot-matrix halftone section divider band */
 .dot-matrix-band {
   background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 9px 9px;
+}
+
+/* MagicUI-inspired Border Beam optical trace */
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.border-beam-ring {
+  position: relative;
+  overflow: hidden;
+}
+
+.border-beam-ring::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 305deg,
+    var(--accent) 340deg,
+    transparent 360deg
+  );
+  opacity: 0.42;
+  animation: border-beam-spin 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Smooth infinite marquee for tech stack strip */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle shiny kicker gradient */
+@keyframes shiny-sweep {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+.shiny-text {
+  background: linear-gradient(
+    110deg,
+    var(--fg-muted) 35%,
+    var(--fg) 50%,
+    var(--fg-muted) 65%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-ring::before,
+  .animate-marquee,
+  .shiny-text {
+    animation: none;
+  }
 }
 
 ::-webkit-scrollbar {

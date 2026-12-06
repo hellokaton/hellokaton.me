@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-export type VisualWorld = "minimalist" | "framed" | "devtool";
+export type VisualWorld = "obsidian" | "solaris" | "blueprint";
 export type ColorTheme = "light" | "dark";
 
 interface WorldContextValue {
@@ -27,10 +27,10 @@ interface WorldContextValue {
 }
 
 const WorldContext = createContext<WorldContextValue | null>(null);
-const VALID_WORLDS: VisualWorld[] = ["minimalist", "framed", "devtool"];
+const VALID_WORLDS: VisualWorld[] = ["obsidian", "solaris", "blueprint"];
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-  const [world, setWorldState] = useState<VisualWorld>("devtool");
+  const [world, setWorldState] = useState<VisualWorld>("obsidian");
   const [theme, setThemeState] = useState<ColorTheme>("dark");
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [agentMode, setAgentMode] = useState(false);
@@ -50,14 +50,17 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     if (htmlTheme === "dark" || htmlTheme === "light") {
       setThemeState(htmlTheme);
     }
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("cmdk") === "1") {
+      setCmdkOpen(true);
+    }
     setHydrated(true);
   }, []);
 
   const setTheme = useCallback((next: ColorTheme) => {
     setThemeState(next);
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("hk-theme-v6", next);
-    localStorage.setItem("hk-theme-pinned", "1");
+    localStorage.setItem("hk-theme-v7", next);
     const url = new URL(window.location.href);
     url.searchParams.set("theme", next);
     window.history.replaceState({}, "", url.toString());
@@ -67,8 +70,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => {
       const next: ColorTheme = prev === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      localStorage.setItem("hk-theme-v6", next);
-      localStorage.setItem("hk-theme-pinned", "1");
+      localStorage.setItem("hk-theme-v7", next);
       const url = new URL(window.location.href);
       url.searchParams.set("theme", next);
       window.history.replaceState({}, "", url.toString());
@@ -84,19 +86,11 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     setWorldState(next);
     setAgentMode(false);
     document.documentElement.dataset.world = next;
-    localStorage.setItem("hk-world-v6", next);
+    localStorage.setItem("hk-world-v7", next);
 
     const url = new URL(window.location.href);
     url.searchParams.delete("style");
     url.searchParams.set("world", next);
-
-    const pinned = localStorage.getItem("hk-theme-pinned") === "1";
-    if (!url.searchParams.get("theme") && !pinned) {
-      const natural: ColorTheme = next === "devtool" ? "dark" : "light";
-      setThemeState(natural);
-      document.documentElement.dataset.theme = natural;
-      localStorage.setItem("hk-theme-v6", natural);
-    }
     window.history.replaceState({}, "", url.toString());
   }, []);
 
@@ -114,7 +108,6 @@ export function StyleProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      // Guard bare shortcuts when overlays or inputs are active
       if (cmdkOpen) return;
 
       const target = e.target as HTMLElement | null;
@@ -125,9 +118,9 @@ export function StyleProvider({ children }: { children: ReactNode }) {
           target.isContentEditable);
       if (isInput || e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.key === "1") setWorld("minimalist");
-      else if (e.key === "2") setWorld("framed");
-      else if (e.key === "3") setWorld("devtool");
+      if (e.key === "1") setWorld("obsidian");
+      else if (e.key === "2") setWorld("solaris");
+      else if (e.key === "3") setWorld("blueprint");
       else if (e.key.toLowerCase() === "d") toggleTheme();
       else if (e.key.toLowerCase() === "m") toggleAgentMode();
     };

@@ -1,18 +1,17 @@
 "use client";
 
-import { Command, Moon, Sun, Terminal } from "lucide-react";
+import { Moon, Search, Sun, Terminal } from "lucide-react";
 import { motion } from "motion/react";
 import { useVisualWorld, type VisualWorld } from "@/components/style-provider";
 
 const WORLDS: { id: VisualWorld; zh: string; en: string }[] = [
-  { id: "minimalist", zh: "极简志", en: "Minimalist" },
-  { id: "framed", zh: "建筑线框", en: "Framed" },
-  { id: "devtool", zh: "工程台", en: "DevTool" },
+  { id: "obsidian", zh: "黑曜网格", en: "Obsidian" },
+  { id: "solaris", zh: "星际光束", en: "Solaris" },
+  { id: "blueprint", zh: "建筑蓝图", en: "Blueprint" },
 ];
 
 /**
- * Single source of truth for Style / Theme / Agent-View / ⌘K switching.
- * Zero duplicate controls in top headers, 36px touch targets, safe-area aware.
+ * Single unified bottom preview dock for the 3 DevTool Editions + Light/Dark + Agent Markdown + ⌘K.
  */
 export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
   const {
@@ -27,10 +26,10 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
 
   return (
     <div className="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      <div className="flex items-center gap-1 p-1 border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md rounded-[4px] shadow-[0_8px_28px_-8px_rgba(0,0,0,0.32)]">
+      <div className="flex items-center gap-1 p-1 border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md rounded-[4px] shadow-[0_12px_36px_-10px_rgba(0,0,0,0.45)]">
         <div
           role="tablist"
-          aria-label="Preview Style Switcher"
+          aria-label="Design Edition Switcher"
           className="flex items-center"
         >
           {WORLDS.map((w) => {
@@ -107,11 +106,12 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
         <button
           type="button"
           onClick={() => setCmdkOpen(true)}
-          aria-label="Command Menu (⌘K)"
+          aria-label="Search & Command Menu (⌘K)"
           title="⌘K"
-          className="hidden sm:inline-flex size-8 items-center justify-center rounded-[2px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+          className="h-9 sm:h-8 px-2 inline-flex items-center gap-1 rounded-[2px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
         >
-          <Command className="size-3.5" strokeWidth={1.7} />
+          <Search className="size-3.5" strokeWidth={1.7} />
+          <span className="hidden sm:inline font-mono text-xs">⌘K</span>
         </button>
       </div>
     </div>

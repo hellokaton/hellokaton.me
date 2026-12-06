@@ -7,7 +7,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { ColorTheme } from "@/components/style-provider";
 
 interface ThreeStudioProps {
-  variant: "cubes" | "monolith";
+  variant: "cubes" | "gyro" | "monolith";
   theme: ColorTheme;
   accentHex?: number;
   className?: string;
@@ -35,9 +35,10 @@ function createBrushedTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Studio-lit PBR 3D hardware sculptures using PMREM RoomEnvironment,
- * chamfered RoundedBoxGeometry, real pointer drag-to-orbit with inertia,
- * and IntersectionObserver offscreen pause.
+ * Studio-lit PBR 3D sculptures for all 3 DevTool Editions:
+ * - cubes (Obsidian Grid): 7 chamfered brushed-titanium cubes + refractive glass hero cube
+ * - gyro (Solaris): concentric brushed-titanium orbital rings + glowing amber-copper core
+ * - monolith (Blueprint): architectural titanium & smoked glass slabs + emerald/terracotta axis
  */
 export function ThreeStudio({
   variant,
@@ -51,7 +52,6 @@ export function ThreeStudio({
     rim?: THREE.PointLight;
   }>({});
 
-  // Smoothly update optical glass accent when Inspector tab switches (zero WebGL re-init!)
   useEffect(() => {
     if (accentRef.current.glass) {
       accentRef.current.glass.color.setHex(accentHex);
@@ -78,8 +78,8 @@ export function ThreeStudio({
     }
 
     const isDark = theme === "dark";
-    const width = container.clientWidth || 340;
-    const height = container.clientHeight || 300;
+    const width = container.clientWidth || 360;
+    const height = container.clientHeight || 310;
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
@@ -97,7 +97,11 @@ export function ThreeStudio({
     pmrem.dispose();
 
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
-    camera.position.set(0, 0, variant === "monolith" ? 6.4 : 7.3);
+    camera.position.set(
+      0,
+      0,
+      variant === "monolith" ? 6.4 : variant === "gyro" ? 6.6 : 7.3,
+    );
 
     const keyLight = new THREE.DirectionalLight(0xffffff, isDark ? 2.8 : 2.1);
     keyLight.position.set(5, 6, 6);
@@ -107,7 +111,11 @@ export function ThreeStudio({
     rimA.position.set(-4, -2.5, 4);
     scene.add(rimA);
 
-    const rimB = new THREE.PointLight(0xf59e0b, isDark ? 10 : 5, 16);
+    const rimB = new THREE.PointLight(
+      variant === "gyro" ? 0xf97316 : 0xf59e0b,
+      isDark ? 11 : 5,
+      16,
+    );
     rimB.position.set(4.5, 3.5, 2.5);
     scene.add(rimB);
 
@@ -121,6 +129,7 @@ export function ThreeStudio({
       baseY: number;
       phase: number;
       amp: number;
+      spin?: [number, number, number];
     }[] = [];
 
     if (variant === "cubes") {
@@ -187,8 +196,70 @@ export function ThreeStudio({
       });
 
       root.rotation.set(0.42, -0.58, 0.16);
+    } else if (variant === "gyro") {
+      // Solaris — precision brushed-titanium orbital gyro rings + floating amber solar core
+      const outerRingGeo = new THREE.TorusGeometry(1.55, 0.065, 28, 96);
+      const midRingGeo = new THREE.TorusGeometry(1.12, 0.055, 24, 84);
+      const innerRingGeo = new THREE.TorusGeometry(0.76, 0.04, 20, 72);
+      const coreGeo = new RoundedBoxGeometry(0.68, 0.68, 0.68, 5, 0.1);
+      disposables.push(outerRingGeo, midRingGeo, innerRingGeo, coreGeo);
+
+      const titaniumMat = new THREE.MeshPhysicalMaterial({
+        color: isDark ? 0x3b3840 : 0x262429,
+        metalness: 0.94,
+        roughness: 0.18,
+        roughnessMap: brushedTex,
+        clearcoat: 0.9,
+        envMapIntensity: 1.9,
+      });
+
+      const copperMat = new THREE.MeshPhysicalMaterial({
+        color: isDark ? 0xd4d0cc : 0x9ca3af,
+        metalness: 0.92,
+        roughness: 0.14,
+        clearcoat: 1.0,
+        envMapIntensity: 2.0,
+      });
+
+      const solarCoreMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf97316,
+        metalness: 0.25,
+        roughness: 0.1,
+        transmission: 0.42,
+        thickness: 0.9,
+        clearcoat: 1.0,
+        emissive: 0xea580c,
+        emissiveIntensity: isDark ? 0.55 : 0.22,
+      });
+
+      accentRef.current = { glass: solarCoreMat, rim: rimA };
+      disposables.push(titaniumMat, copperMat, solarCoreMat);
+
+      const r1 = new THREE.Mesh(outerRingGeo, titaniumMat);
+      r1.rotation.set(0.7, 0.3, 0);
+      const r2 = new THREE.Mesh(midRingGeo, copperMat);
+      r2.rotation.set(-0.6, 0.8, 0.3);
+      const r3 = new THREE.Mesh(innerRingGeo, titaniumMat);
+      r3.rotation.set(0.9, -0.4, 0.5);
+      const core = new THREE.Mesh(coreGeo, solarCoreMat);
+
+      root.add(r1, r2, r3, core);
+      animParts.push(
+        { obj: r1, baseY: 0, phase: 0, amp: 0, spin: [0.16, 0.24, 0.08] },
+        { obj: r2, baseY: 0, phase: 1, amp: 0, spin: [-0.28, 0.18, -0.1] },
+        { obj: r3, baseY: 0, phase: 2, amp: 0, spin: [0.22, -0.32, 0.14] },
+        {
+          obj: core,
+          baseY: 0,
+          phase: 0.5,
+          amp: 0.06,
+          spin: [0.35, 0.45, 0.12],
+        },
+      );
+
+      root.rotation.set(0.24, -0.42, 0.08);
     } else {
-      // Architectural Monolith — high-contrast anodized titanium + smoked optical slate + terracotta beam
+      // Blueprint — architectural titanium + smoked optical glass + emerald laser axis
       const slabWide = new RoundedBoxGeometry(2.35, 0.22, 1.5, 4, 0.035);
       const slabTall = new RoundedBoxGeometry(0.95, 1.85, 0.24, 4, 0.035);
       const glassPane = new RoundedBoxGeometry(1.45, 1.15, 0.12, 4, 0.025);
@@ -224,13 +295,14 @@ export function ThreeStudio({
       });
 
       const barMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe04600,
+        color: 0x10b981,
         metalness: 0.35,
-        roughness: 0.25,
-        emissive: 0xb83800,
-        emissiveIntensity: isDark ? 0.5 : 0.22,
+        roughness: 0.2,
+        emissive: 0x059669,
+        emissiveIntensity: isDark ? 0.55 : 0.24,
       });
 
+      accentRef.current = { glass: barMat, rim: rimA };
       disposables.push(titaniumMat, obsidianMat, frostedGlass, barMat);
 
       const m1 = new THREE.Mesh(slabWide, titaniumMat);
@@ -253,7 +325,6 @@ export function ThreeStudio({
       root.rotation.set(0.32, -0.62, 0.06);
     }
 
-    // Real drag-to-orbit + subtle hover parallax with spring inertia
     const drag = {
       active: false,
       lastX: 0,
@@ -308,8 +379,8 @@ export function ThreeStudio({
     container.addEventListener("pointerleave", onPointerLeave);
 
     const ro = new ResizeObserver(() => {
-      const w = container.clientWidth || 340;
-      const h = container.clientHeight || 300;
+      const w = container.clientWidth || 360;
+      const h = container.clientHeight || 310;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -349,11 +420,18 @@ export function ThreeStudio({
       }
 
       if (!reducedMotion) {
-        root.rotation.y = baseRotY + t * 0.22 + drag.rotY + drag.hoverX * 0.28;
+        root.rotation.y = baseRotY + t * 0.2 + drag.rotY + drag.hoverX * 0.26;
         root.rotation.x =
-          baseRotX + Math.sin(t * 0.5) * 0.06 + drag.rotX + drag.hoverY * 0.22;
+          baseRotX + Math.sin(t * 0.5) * 0.06 + drag.rotX + drag.hoverY * 0.2;
         for (const p of animParts) {
-          p.obj.position.y = p.baseY + Math.sin(t * 1.1 + p.phase) * p.amp;
+          if (p.amp > 0) {
+            p.obj.position.y = p.baseY + Math.sin(t * 1.1 + p.phase) * p.amp;
+          }
+          if (p.spin) {
+            p.obj.rotation.x = p.spin[0] * t + p.phase;
+            p.obj.rotation.y = p.spin[1] * t + p.phase;
+            p.obj.rotation.z = p.spin[2] * t;
+          }
         }
       }
 

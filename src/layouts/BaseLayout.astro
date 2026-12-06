@@ -11,7 +11,7 @@ interface Props {
 
 const { locale, title, description, path = "" } = Astro.props;
 const canonical = `${PROFILE.url}/${locale}${path}`;
-const ogImage = `${PROFILE.url}/images/y2k_themes_hero.webp`;
+const ogImage = `${PROFILE.url}/images/artifox_hero.png`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -33,7 +33,7 @@ const personJsonLd = {
 <!doctype html>
 <html
   lang={locale === "zh" ? "zh-CN" : "en"}
-  data-world="devtool"
+  data-world="obsidian"
   data-theme="dark"
 >
   <head>
@@ -71,30 +71,28 @@ const personJsonLd = {
       rel="stylesheet"
     />
 
-    <!-- Zero-flash initial world + theme hydration before first paint -->
+    <!-- Zero-flash initial edition + theme hydration -->
     <script is:inline>
       (() => {
         try {
           const params = new URLSearchParams(window.location.search);
-          const validWorlds = ["minimalist", "framed", "devtool"];
+          const validWorlds = ["obsidian", "solaris", "blueprint"];
           const qWorld = params.get("world") || params.get("style");
-          const savedWorld = localStorage.getItem("hk-world-v6");
+          const savedWorld = localStorage.getItem("hk-world-v7");
           const world = validWorlds.includes(qWorld)
             ? qWorld
             : validWorlds.includes(savedWorld)
               ? savedWorld
-              : "devtool";
+              : "obsidian";
 
           const qTheme = params.get("theme");
-          const savedTheme = localStorage.getItem("hk-theme-v6");
-          let theme;
-          if (qTheme === "dark" || qTheme === "light") {
-            theme = qTheme;
-          } else if (savedTheme === "dark" || savedTheme === "light") {
-            theme = savedTheme;
-          } else {
-            theme = world === "devtool" ? "dark" : "light";
-          }
+          const savedTheme = localStorage.getItem("hk-theme-v7");
+          const theme =
+            qTheme === "dark" || qTheme === "light"
+              ? qTheme
+              : savedTheme === "dark" || savedTheme === "light"
+                ? savedTheme
+                : "dark";
 
           document.documentElement.dataset.world = world;
           document.documentElement.dataset.theme = theme;
