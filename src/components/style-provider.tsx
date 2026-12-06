@@ -9,12 +9,9 @@ import {
   useState,
 } from "react";
 
-export type VisualWorld = "champagne" | "jade" | "cobalt";
 export type ColorTheme = "light" | "dark";
 
-interface WorldContextValue {
-  world: VisualWorld;
-  setWorld: (w: VisualWorld) => void;
+interface ThemeContextValue {
   theme: ColorTheme;
   setTheme: (t: ColorTheme) => void;
   toggleTheme: () => void;
@@ -23,30 +20,19 @@ interface WorldContextValue {
   agentMode: boolean;
   setAgentMode: (v: boolean) => void;
   toggleAgentMode: () => void;
-  hydrated: boolean;
 }
 
-const WorldContext = createContext<WorldContextValue | null>(null);
-const VALID_WORLDS: VisualWorld[] = ["champagne", "jade", "cobalt"];
+const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-  const [world, setWorldState] = useState<VisualWorld>("champagne");
   const [theme, setThemeState] = useState<ColorTheme>("dark");
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [agentMode, setAgentMode] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const htmlWorld = document.documentElement.dataset.world as
-      | VisualWorld
-      | undefined;
     const htmlTheme = document.documentElement.dataset.theme as
       | ColorTheme
       | undefined;
-
-    if (htmlWorld && VALID_WORLDS.includes(htmlWorld)) {
-      setWorldState(htmlWorld);
-    }
     if (htmlTheme === "dark" || htmlTheme === "light") {
       setThemeState(htmlTheme);
     }
@@ -54,13 +40,14 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     if (params.get("cmdk") === "1") {
       setCmdkOpen(true);
     }
-    setHydrated(true);
   }, []);
 
   const setTheme = useCallback((next: ColorTheme) => {
     setThemeState(next);
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("hk-theme-v11", next);
+    try {
+      localStorage.setItem("hk-theme-v12", next);
+    } catch {}
     const url = new URL(window.location.href);
     url.searchParams.set("theme", next);
     window.history.replaceState({}, "", url.toString());
@@ -70,7 +57,9 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => {
       const next: ColorTheme = prev === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      localStorage.setItem("hk-theme-v11", next);
+      try {
+        localStorage.setItem("hk-theme-v12", next);
+      } catch {}
       const url = new URL(window.location.href);
       url.searchParams.set("theme", next);
       window.history.replaceState({}, "", url.toString());
@@ -80,18 +69,6 @@ export function StyleProvider({ children }: { children: ReactNode }) {
 
   const toggleAgentMode = useCallback(() => {
     setAgentMode((v) => !v);
-  }, []);
-
-  const setWorld = useCallback((next: VisualWorld) => {
-    setWorldState(next);
-    setAgentMode(false);
-    document.documentElement.dataset.world = next;
-    localStorage.setItem("hk-world-v11", next);
-
-    const url = new URL(window.location.href);
-    url.searchParams.delete("style");
-    url.searchParams.set("world", next);
-    window.history.replaceState({}, "", url.toString());
   }, []);
 
   useEffect(() => {
@@ -118,21 +95,16 @@ export function StyleProvider({ children }: { children: ReactNode }) {
           target.isContentEditable);
       if (isInput || e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.key === "1") setWorld("champagne");
-      else if (e.key === "2") setWorld("jade");
-      else if (e.key === "3") setWorld("cobalt");
-      else if (e.key.toLowerCase() === "d") toggleTheme();
+      if (e.key.toLowerCase() === "d") toggleTheme();
       else if (e.key.toLowerCase() === "m") toggleAgentMode();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [cmdkOpen, setWorld, toggleTheme, toggleAgentMode]);
+  }, [cmdkOpen, toggleTheme, toggleAgentMode]);
 
   return (
-    <WorldContext.Provider
+    <ThemeContext.Provider
       value={{
-        world,
-        setWorld,
         theme,
         setTheme,
         toggleTheme,
@@ -141,16 +113,15 @@ export function StyleProvider({ children }: { children: ReactNode }) {
         agentMode,
         setAgentMode,
         toggleAgentMode,
-        hydrated,
       }}
     >
       {children}
-    </WorldContext.Provider>
+    </ThemeContext.Provider>
   );
 }
 
 export function useVisualWorld() {
-  const ctx = useContext(WorldContext);
+  const ctx = useContext(ThemeContext);
   if (!ctx) {
     throw new Error("useVisualWorld must be used inside StyleProvider");
   }

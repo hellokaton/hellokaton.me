@@ -12,30 +12,32 @@ interface SiteChromeProps {
 }
 
 /**
- * Unified Header shared across Homepage (all 3 editions) and /projects.
- * Features: wide balanced Search trigger (196px), crisp segmented 中/EN toggle, and live llms.txt button.
+ * Unified Header shared across Homepage and /projects.
+ * Desktop: wide 200px Search trigger, llms.txt button, segmented 中/EN toggle.
+ * Mobile: compact icon buttons with >= 32px targets and zero horizontal overflow.
  */
 export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
-  const { world, theme, setCmdkOpen, setAgentMode } = useVisualWorld();
+  const { theme, setCmdkOpen, setAgentMode } = useVisualWorld();
   const zh = locale === "zh";
 
-  const homeHref = `/${locale}/?world=${world}&theme=${theme}`;
-  const projectsHref = `/${locale}/projects/?world=${world}&theme=${theme}`;
+  const themeSuffix = theme === "light" ? "?theme=light" : "";
+  const homeHref = `/${locale}/${themeSuffix}`;
+  const projectsHref = `/${locale}/projects/${themeSuffix}`;
   const zhHref =
     currentPath === "projects"
-      ? `/zh/projects/?world=${world}&theme=${theme}`
-      : `/zh/?world=${world}&theme=${theme}`;
+      ? `/zh/projects/${themeSuffix}`
+      : `/zh/${themeSuffix}`;
   const enHref =
     currentPath === "projects"
-      ? `/en/projects/?world=${world}&theme=${theme}`
-      : `/en/?world=${world}&theme=${theme}`;
+      ? `/en/projects/${themeSuffix}`
+      : `/en/${themeSuffix}`;
 
   return (
-    <header className="h-14 px-5 sm:px-9 border-b border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--bg)]/88 backdrop-blur-md">
-      <div className="flex items-center gap-5">
+    <header className="h-14 px-4 sm:px-9 border-b border-[var(--border)] flex items-center justify-between gap-2 bg-[var(--bg)]/88 backdrop-blur-md">
+      <div className="flex items-center gap-4 sm:gap-5 min-w-0">
         <a
           href={homeHref}
-          className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-tight text-[var(--fg)]"
+          className="inline-flex items-center gap-2 text-xs font-semibold tracking-tight text-[var(--fg)] shrink-0"
         >
           <img
             src={PROFILE.avatar}
@@ -78,8 +80,21 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
         </nav>
       </div>
 
-      <div className="flex items-center gap-2">
-        {/* Generous, balanced Search trigger (Vercel / Linear proportion) */}
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Mobile compact Search trigger */}
+        <button
+          type="button"
+          onClick={() => {
+            playTick("tap");
+            setCmdkOpen(true);
+          }}
+          aria-label={zh ? "搜索" : "Search"}
+          className="sm:hidden size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] active:scale-[0.97] cursor-pointer"
+        >
+          <Search className="size-3.5" strokeWidth={1.7} />
+        </button>
+
+        {/* Desktop generous Search trigger */}
         <button
           type="button"
           onClick={() => {
@@ -102,12 +117,15 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
             playTick("switch");
             setAgentMode(true);
           }}
+          aria-label={
+            zh ? "切换 Agent Markdown 视图" : "Switch to Agent Markdown view"
+          }
           title={
             zh
               ? "切换 Agent Markdown / llms.txt 视图 (M)"
               : "Agent Markdown / llms.txt (M)"
           }
-          className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--accent)] active:scale-[0.97] transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--accent)] active:scale-[0.97] transition-all cursor-pointer"
         >
           <Terminal
             className="size-3.5 text-[var(--accent)]"
@@ -149,7 +167,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
   );
 }
 
-/** Unified Footer shared across Homepage (all 3 editions) and /projects */
+/** Unified Footer shared across Homepage and /projects */
 export function SiteFooter({ locale }: { locale: "zh" | "en" }) {
   const { setAgentMode } = useVisualWorld();
   const zh = locale === "zh";
@@ -157,7 +175,7 @@ export function SiteFooter({ locale }: { locale: "zh" | "en" }) {
   return (
     <footer
       id="contact"
-      className="px-5 sm:px-9 py-8 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 bg-[var(--bg)]"
+      className="px-4 sm:px-9 py-8 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--bg)]"
     >
       <div className="flex items-center gap-2">
         {[
@@ -196,7 +214,7 @@ export function SiteFooter({ locale }: { locale: "zh" | "en" }) {
         ))}
       </div>
 
-      <div className="flex items-center gap-4 font-mono text-xs text-[var(--fg-subtle)]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[var(--fg-subtle)]">
         <button
           type="button"
           onClick={() => {

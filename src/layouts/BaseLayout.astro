@@ -31,16 +31,13 @@ const personJsonLd = {
 ---
 
 <!doctype html>
-<html
-  lang={locale === "zh" ? "zh-CN" : "en"}
-  data-world="champagne"
-  data-theme="dark"
->
+<html lang={locale === "zh" ? "zh-CN" : "en"} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#090807" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh" href={`${PROFILE.url}/zh${path}`} />
     <link rel="alternate" hreflang="en" href={`${PROFILE.url}/en${path}`} />
@@ -75,25 +72,14 @@ const personJsonLd = {
       (() => {
         try {
           const params = new URLSearchParams(window.location.search);
-          const validWorlds = ["champagne", "jade", "cobalt"];
-          const qWorld = params.get("world") || params.get("style");
-          const savedWorld = localStorage.getItem("hk-world-v11");
-          const world = validWorlds.includes(qWorld)
-            ? qWorld
-            : validWorlds.includes(savedWorld)
-              ? savedWorld
-              : "champagne";
-
           const qTheme = params.get("theme");
-          const savedTheme = localStorage.getItem("hk-theme-v11");
+          const savedTheme = localStorage.getItem("hk-theme-v12");
           const theme =
             qTheme === "dark" || qTheme === "light"
               ? qTheme
               : savedTheme === "dark" || savedTheme === "light"
                 ? savedTheme
                 : "dark";
-
-          document.documentElement.dataset.world = world;
           document.documentElement.dataset.theme = theme;
         } catch {}
       })();
@@ -101,7 +87,7 @@ const personJsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
-  <body class="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
+  <body class="antialiased min-h-dvh">
     <slot />
   </body>
 </html>

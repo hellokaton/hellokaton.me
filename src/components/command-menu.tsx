@@ -11,7 +11,6 @@ import {
   FolderKanban,
   Home,
   Languages,
-  Layers,
   Mail,
   Moon,
   Search,
@@ -22,7 +21,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { copyToClipboard } from "@/components/motion-primitives";
-import { useVisualWorld, type VisualWorld } from "@/components/style-provider";
+import { useVisualWorld } from "@/components/style-provider";
 import { OSS_LEDGER, PROFILE, PROJECTS } from "@/data/profile";
 
 /**
@@ -33,15 +32,8 @@ import { OSS_LEDGER, PROFILE, PROJECTS } from "@/data/profile";
  * - Bottom keyboard legend bar & body scroll lock
  */
 export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
-  const {
-    cmdkOpen,
-    setCmdkOpen,
-    world,
-    setWorld,
-    theme,
-    toggleTheme,
-    toggleAgentMode,
-  } = useVisualWorld();
+  const { cmdkOpen, setCmdkOpen, theme, toggleTheme, toggleAgentMode } =
+    useVisualWorld();
   const [search, setSearch] = useState("");
   const [copiedMsg, setCopiedMsg] = useState<string | null>(null);
 
@@ -70,43 +62,6 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
       }, 650);
     }
   };
-
-  const switchWorld = (next: VisualWorld) => {
-    setWorld(next);
-    close();
-  };
-
-  const editions: {
-    id: VisualWorld;
-    label: string;
-    desc: string;
-    key: string;
-  }[] = [
-    {
-      id: "champagne",
-      label: zh ? "流光香槟 (Champagne)" : "Champagne Obsidian",
-      desc: zh
-        ? "暖黑炭墨 · 拉丝香槟金点缀 · 温润高级"
-        : "Warm Charcoal · Brushed Champagne Gold · Editorial",
-      key: "1",
-    },
-    {
-      id: "jade",
-      label: zh ? "青瓷墨玉 (Celadon)" : "Celadon Ink",
-      desc: zh
-        ? "冷感墨玉 · 建筑青瓷翠点缀 · 沉静克制"
-        : "Obsidian Slate · Architectural Celadon Jade · Calm",
-      key: "2",
-    },
-    {
-      id: "cobalt",
-      label: zh ? "冰川钴蓝 (Cobalt)" : "Glacier Cobalt",
-      desc: zh
-        ? "深海石板 · 瑞士冰川钴蓝点缀 · 精密锐利"
-        : "Midnight Slate · Swiss Glacier Cobalt · Precision",
-      key: "3",
-    },
-  ];
 
   const itemClass =
     "relative group flex items-center justify-between gap-3 rounded-[3px] px-3 py-2.5 text-sm text-[var(--fg-muted)] cursor-pointer select-none transition-colors data-[selected=true]:bg-[var(--surface-alt)] data-[selected=true]:text-[var(--fg)] before:content-[''] before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[2px] before:bg-transparent data-[selected=true]:before:bg-[var(--accent)]";
@@ -139,8 +94,8 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
               onValueChange={setSearch}
               placeholder={
                 zh
-                  ? "搜索 14 件作品、开源仓、切换风格或执行操作..."
-                  : "Search 14 artifacts, repos, editions, or actions..."
+                  ? "搜索 14 件作品、开源仓或执行快捷操作..."
+                  : "Search 14 artifacts, repos, or actions..."
               }
               className="h-full w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none focus-visible:outline-none"
             />
@@ -180,47 +135,6 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
                   : "Try searching Artifox, Y2K, Blade, or MCP"}
               </p>
             </Command.Empty>
-
-            <Command.Group
-              heading={zh ? "设计风格 · EDITIONS" : "EDITIONS"}
-              className={groupClass}
-            >
-              {editions.map((ed) => (
-                <Command.Item
-                  key={ed.id}
-                  value={`edition ${ed.id} ${ed.label} ${ed.desc}`}
-                  onSelect={() => switchWorld(ed.id)}
-                  className={itemClass}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="size-7 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] inline-flex items-center justify-center shrink-0">
-                      <Layers
-                        className="size-3.5 text-[var(--accent)]"
-                        strokeWidth={1.7}
-                      />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-[var(--fg)] truncate">
-                        {ed.label}
-                      </div>
-                      <div className="text-xs text-[var(--fg-subtle)] truncate">
-                        {ed.desc}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {world === ed.id && (
-                      <span className="px-1.5 py-0.5 rounded-[2px] bg-[var(--accent-soft)] font-mono text-xs text-[var(--accent)]">
-                        {zh ? "当前" : "Active"}
-                      </span>
-                    )}
-                    <kbd className="h-6 min-w-6 px-1.5 inline-flex items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] font-mono text-xs text-[var(--fg-subtle)]">
-                      {ed.key}
-                    </kbd>
-                  </div>
-                </Command.Item>
-              ))}
-            </Command.Group>
 
             <Command.Group
               heading={zh ? "快捷操作 · ACTIONS" : "ACTIONS"}

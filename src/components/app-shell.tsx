@@ -13,12 +13,8 @@ interface AppShellProps {
   telemetry: GithubTelemetry;
 }
 
-function ActiveWorld({ locale, telemetry }: AppShellProps) {
-  const { agentMode, hydrated } = useVisualWorld();
-
-  if (!hydrated) {
-    return <div className="min-h-dvh bg-[var(--bg)]" />;
-  }
+function ActiveView({ locale, telemetry }: AppShellProps) {
+  const { agentMode } = useVisualWorld();
 
   if (agentMode) {
     return <AgentMarkdownView locale={locale} />;
@@ -32,7 +28,7 @@ export function HomeApp({ locale, telemetry }: AppShellProps) {
     <MotionProvider>
       <StyleProvider>
         <main>
-          <ActiveWorld locale={locale} telemetry={telemetry} />
+          <ActiveView locale={locale} telemetry={telemetry} />
         </main>
         <FloatingDock locale={locale} />
         <CommandMenu locale={locale} />
