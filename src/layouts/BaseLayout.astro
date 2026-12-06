@@ -12,6 +12,14 @@ interface Props {
 const { locale, title, description, path = "" } = Astro.props;
 const canonical = `${PROFILE.url}/${locale}${path}`;
 const ogImage = `${PROFILE.url}/images/artifox_hero.png`;
+const umamiWebsiteId =
+  process.env.PUBLIC_UMAMI_WEBSITE_ID ||
+  process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+const umamiHost =
+  process.env.PUBLIC_UMAMI_HOST ||
+  process.env.NEXT_PUBLIC_UMAMI_HOST ||
+  "https://umami.hellokaton.me";
+const umamiScriptSrc = `${umamiHost.replace(/\/$/, "")}/script.js`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -86,6 +94,11 @@ const personJsonLd = {
     </script>
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    {
+      umamiWebsiteId && (
+        <script defer src={umamiScriptSrc} data-website-id={umamiWebsiteId} />
+      )
+    }
   </head>
   <body class="antialiased min-h-dvh">
     <slot />
