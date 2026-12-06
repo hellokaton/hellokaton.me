@@ -41,7 +41,7 @@ export function GithubHeatmap({ locale, telemetry }: GithubHeatmapProps) {
     return cols;
   }, [telemetry.days]);
 
-  const starsK = `${(telemetry.totalStars / 1000).toFixed(1)}K+`;
+  const starsK = `${Math.floor(telemetry.totalStars / 1000)}K+`;
   const commitsFull = telemetry.contributions12m.toLocaleString();
 
   return (

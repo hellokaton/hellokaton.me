@@ -70,7 +70,7 @@ export const PROFILE = {
       id: "github",
       label: "GitHub",
       handle: "@hellokaton",
-      metric: "5.1k · 24.3k★",
+      metric: "5.1k · 24k★",
       url: "https://github.com/hellokaton",
     },
     {

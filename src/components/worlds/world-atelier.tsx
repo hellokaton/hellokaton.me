@@ -165,8 +165,8 @@ export function WorldAtelier({ locale, telemetry }: WorldProps) {
               <BlurFade delay={0.1} yOffset={8}>
                 <p className="text-sm sm:text-[15px] leading-[1.76] text-[var(--fg-muted)] max-w-[46ch]">
                   {zh
-                    ? "我是 Katon。24,300+ GitHub Stars 开源作者，正用多 Agent 编排持续交付有品味的 AI 产品、Skills 与开源基础设施。"
-                    : "I'm Katon—24,300+ GitHub stars in open source, now orchestrating autonomous agents to ship opinionated AI products, Skills, and developer tools."}
+                    ? "我是 Katon。24k+ GitHub Stars 开源作者，正用多 Agent 编排持续交付有品味的 AI 产品、Skills 与开源基础设施。"
+                    : "I'm Katon—24k+ GitHub stars in open source, now orchestrating autonomous agents to ship opinionated AI products, Skills, and developer tools."}
                 </p>
               </BlurFade>
 
@@ -337,7 +337,7 @@ export function WorldAtelier({ locale, telemetry }: WorldProps) {
             <div className="px-4 sm:px-9 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-mono text-xs tracking-wider text-[var(--fg-subtle)]">
-                  OPEN SOURCE · 24.3K+ STARS
+                  OPEN SOURCE · 24K+ STARS
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--fg-muted)]">
                   {zh
