@@ -46,18 +46,18 @@ const ATELIER_SCREENS = [
     image: "/images/y2k_themes_hero.webp",
   },
   {
-    id: "game-copycat",
-    label: "game-copycat",
-    image: "/images/game_copycat_pourlab.webp",
+    id: "china-ranking",
+    label: "China Ranking",
+    image: "/images/ranking_hero.webp",
   },
 ] as const;
 
 const SELECTED_IDS = [
   "artifox",
   "y2k-agent-themes",
-  "game-copycat",
   "china-ranking",
   "namesage",
+  "bioify",
   "yingshu",
 ] as const;
 
