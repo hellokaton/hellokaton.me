@@ -15,62 +15,180 @@
 }
 
 /* =========================================================
-   UNIFIED SOLAR OBSIDIAN & AMBER PALETTE — LIGHT MODE
+   PALETTE 1 · 流光香槟 (Champagne Obsidian) — Default
+   Warm Leica Charcoal + Brushed Champagne Gold
    ========================================================= */
 :root,
-[data-theme="light"] {
-  --bg: #faf9f7;
+[data-theme="dark"],
+[data-world="champagne"][data-theme="dark"] {
+  --bg: #090807;
+  --surface: #12100e;
+  --surface-alt: #1b1815;
+  --fg: #f5efe6;
+  --fg-muted: #b5aca0;
+  --fg-subtle: #968d80;
+  --border: rgba(245, 235, 220, 0.09);
+  --border-strong: rgba(245, 235, 220, 0.18);
+  --accent: #d4a359;
+  --accent-soft: rgba(212, 163, 89, 0.12);
+  --accent-border: rgba(212, 163, 89, 0.28);
+  --cta-bg: #f5efe6;
+  --cta-fg: #090807;
+  --selection-bg: #d4a359;
+  --selection-fg: #090807;
+  --hatch-color: rgba(245, 235, 220, 0.065);
+  --dot-color: rgba(245, 235, 220, 0.14);
+  --grid-line: rgba(245, 235, 220, 0.05);
+  --spotlight: rgba(212, 163, 89, 0.085);
+  --heat-0: #171513;
+  --heat-1: #3f2f17;
+  --heat-2: #785826;
+  --heat-3: #b5843b;
+  --heat-4: #e6be7a;
+}
+
+[data-theme="light"],
+[data-world="champagne"][data-theme="light"] {
+  --bg: #f8f5ef;
   --surface: #ffffff;
-  --surface-alt: #f2efe9;
-  --fg: #141312;
-  --fg-muted: #4b4844;
-  --fg-subtle: #615d57;
-  --border: rgba(20, 19, 18, 0.095);
-  --border-strong: rgba(20, 19, 18, 0.18);
-  --accent: #d94300;
-  --accent-soft: rgba(217, 67, 0, 0.1);
-  --cta-bg: #141312;
-  --cta-fg: #faf9f7;
-  --selection-bg: #141312;
-  --selection-fg: #faf9f7;
-  --hatch-color: rgba(20, 19, 18, 0.06);
-  --dot-color: rgba(20, 19, 18, 0.14);
-  --grid-line: rgba(20, 19, 18, 0.06);
-  --spotlight: rgba(217, 67, 0, 0.055);
-  --heat-0: #eceae5;
-  --heat-1: #fed7aa;
-  --heat-2: #fb923c;
-  --heat-3: #ea580c;
-  --heat-4: #9a3412;
+  --surface-alt: #efeae0;
+  --fg: #171410;
+  --fg-muted: #4e473d;
+  --fg-subtle: #665e52;
+  --border: rgba(23, 20, 16, 0.095);
+  --border-strong: rgba(23, 20, 16, 0.19);
+  --accent: #9c681c;
+  --accent-soft: rgba(156, 104, 28, 0.1);
+  --accent-border: rgba(156, 104, 28, 0.26);
+  --cta-bg: #171410;
+  --cta-fg: #f8f5ef;
+  --selection-bg: #171410;
+  --selection-fg: #f8f5ef;
+  --hatch-color: rgba(23, 20, 16, 0.065);
+  --dot-color: rgba(23, 20, 16, 0.14);
+  --grid-line: rgba(23, 20, 16, 0.06);
+  --spotlight: rgba(156, 104, 28, 0.06);
+  --heat-0: #ebe5da;
+  --heat-1: #ebd7b2;
+  --heat-2: #d6ad69;
+  --heat-3: #b28034;
+  --heat-4: #7c5214;
 }
 
 /* =========================================================
-   UNIFIED SOLAR OBSIDIAN & AMBER PALETTE — DARK MODE
+   PALETTE 2 · 青瓷墨玉 (Celadon Ink)
+   Cool Obsidian-Slate + Architectural Celadon Jade
    ========================================================= */
-[data-theme="dark"] {
-  --bg: #070607;
-  --surface: #100f11;
-  --surface-alt: #19171a;
-  --fg: #f5f4f2;
-  --fg-muted: #b3afa9;
-  --fg-subtle: #96918a;
-  --border: rgba(255, 248, 240, 0.09);
-  --border-strong: rgba(255, 248, 240, 0.18);
-  --accent: #f97316;
-  --accent-soft: rgba(249, 115, 22, 0.14);
-  --cta-bg: #f5f4f2;
-  --cta-fg: #070607;
-  --selection-bg: #f97316;
-  --selection-fg: #070607;
-  --hatch-color: rgba(255, 248, 240, 0.065);
-  --dot-color: rgba(255, 248, 240, 0.14);
-  --grid-line: rgba(255, 248, 240, 0.05);
-  --spotlight: rgba(249, 115, 22, 0.08);
-  --heat-0: #171518;
-  --heat-1: #431407;
-  --heat-2: #9a3412;
-  --heat-3: #ea580c;
-  --heat-4: #fdba74;
+[data-world="jade"][data-theme="dark"] {
+  --bg: #060a09;
+  --surface: #0d1311;
+  --surface-alt: #151e1b;
+  --fg: #edf3f0;
+  --fg-muted: #a3b3ac;
+  --fg-subtle: #82948c;
+  --border: rgba(220, 245, 236, 0.09);
+  --border-strong: rgba(220, 245, 236, 0.18);
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.11);
+  --accent-border: rgba(52, 211, 153, 0.26);
+  --cta-bg: #edf3f0;
+  --cta-fg: #060a09;
+  --selection-bg: #34d399;
+  --selection-fg: #060a09;
+  --hatch-color: rgba(220, 245, 236, 0.065);
+  --dot-color: rgba(220, 245, 236, 0.14);
+  --grid-line: rgba(220, 245, 236, 0.05);
+  --spotlight: rgba(52, 211, 153, 0.08);
+  --heat-0: #111816;
+  --heat-1: #0d3a2c;
+  --heat-2: #146c51;
+  --heat-3: #1fa67a;
+  --heat-4: #6ee7b7;
+}
+
+[data-world="jade"][data-theme="light"] {
+  --bg: #f4f8f6;
+  --surface: #ffffff;
+  --surface-alt: #e7f0ec;
+  --fg: #0e1714;
+  --fg-muted: #3d524a;
+  --fg-subtle: #556b62;
+  --border: rgba(14, 23, 20, 0.095);
+  --border-strong: rgba(14, 23, 20, 0.19);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-border: rgba(15, 118, 110, 0.25);
+  --cta-bg: #0e1714;
+  --cta-fg: #f4f8f6;
+  --selection-bg: #0e1714;
+  --selection-fg: #f4f8f6;
+  --hatch-color: rgba(14, 23, 20, 0.065);
+  --dot-color: rgba(14, 23, 20, 0.14);
+  --grid-line: rgba(14, 23, 20, 0.06);
+  --spotlight: rgba(15, 118, 110, 0.06);
+  --heat-0: #e3ece8;
+  --heat-1: #a7e3cf;
+  --heat-2: #4cc49e;
+  --heat-3: #148c6b;
+  --heat-4: #0b5a46;
+}
+
+/* =========================================================
+   PALETTE 3 · 冰川钴蓝 (Glacier Cobalt)
+   Deep Midnight Slate + Swiss Glacier Cobalt
+   ========================================================= */
+[data-world="cobalt"][data-theme="dark"] {
+  --bg: #060910;
+  --surface: #0d121c;
+  --surface-alt: #151d2c;
+  --fg: #eef2f9;
+  --fg-muted: #a3afc2;
+  --fg-subtle: #8290a6;
+  --border: rgba(220, 232, 255, 0.095);
+  --border-strong: rgba(220, 232, 255, 0.19);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-border: rgba(96, 165, 250, 0.28);
+  --cta-bg: #eef2f9;
+  --cta-fg: #060910;
+  --selection-bg: #60a5fa;
+  --selection-fg: #060910;
+  --hatch-color: rgba(220, 232, 255, 0.065);
+  --dot-color: rgba(220, 232, 255, 0.14);
+  --grid-line: rgba(220, 232, 255, 0.05);
+  --spotlight: rgba(96, 165, 250, 0.085);
+  --heat-0: #101622;
+  --heat-1: #172d54;
+  --heat-2: #1f4c94;
+  --heat-3: #3b82f6;
+  --heat-4: #93c5fd;
+}
+
+[data-world="cobalt"][data-theme="light"] {
+  --bg: #f5f8fc;
+  --surface: #ffffff;
+  --surface-alt: #e8eef7;
+  --fg: #0f172a;
+  --fg-muted: #425066;
+  --fg-subtle: #596982;
+  --border: rgba(15, 23, 42, 0.095);
+  --border-strong: rgba(15, 23, 42, 0.19);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-border: rgba(37, 99, 235, 0.24);
+  --cta-bg: #0f172a;
+  --cta-fg: #f5f8fc;
+  --selection-bg: #0f172a;
+  --selection-fg: #f5f8fc;
+  --hatch-color: rgba(15, 23, 42, 0.065);
+  --dot-color: rgba(15, 23, 42, 0.14);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --spotlight: rgba(37, 99, 235, 0.06);
+  --heat-0: #e4eaf4;
+  --heat-1: #bfd7fe;
+  --heat-2: #60a5fa;
+  --heat-3: #2563eb;
+  --heat-4: #1e3a8a;
 }
 
 /* Base layer so Tailwind utilities ALWAYS win */
@@ -123,12 +241,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Specular subtle glass surface for Gallery & Atelier cards */
+/* Specular subtle glass surface for Atelier cards */
 .specular-card {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
     0 12px 32px -18px rgba(0, 0, 0, 0.35);
 }
 
@@ -147,92 +265,27 @@
   background-size: 9px 9px;
 }
 
-@keyframes border-beam-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.border-beam-ring {
-  position: relative;
-  overflow: hidden;
-}
-
-.border-beam-ring::before {
-  content: "";
-  position: absolute;
-  inset: -120%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 305deg,
-    var(--accent) 340deg,
-    transparent 360deg
-  );
-  opacity: 0.45;
-  animation: border-beam-spin 8s linear infinite;
-  pointer-events: none;
-}
-
 @keyframes marquee-scroll {
-  from {
+  0% {
     transform: translateX(0);
   }
-  to {
+  100% {
     transform: translateX(-50%);
   }
 }
 
 .animate-marquee {
-  animation: marquee-scroll 28s linear infinite;
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-@keyframes shiny-sweep {
-  0% {
-    background-position: -180% 0;
-  }
-  100% {
-    background-position: 180% 0;
-  }
-}
-
-.shiny-text {
-  background: linear-gradient(
-    110deg,
-    var(--fg-muted) 35%,
-    var(--fg) 50%,
-    var(--fg-muted) 65%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shiny-sweep 4.5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .border-beam-ring::before,
-  .animate-marquee,
-  .shiny-text {
+  .animate-marquee {
     animation: none;
   }
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
 }

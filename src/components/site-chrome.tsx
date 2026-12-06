@@ -42,7 +42,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
             alt={PROFILE.name}
             width={24}
             height={24}
-            className="size-6 rounded-[6px] object-cover border border-[var(--border-strong)]"
+            className="size-6 rounded-[4px] object-cover border border-[var(--border-strong)]"
           />
           <span className="font-mono tracking-tight">hellokaton</span>
         </a>
@@ -86,7 +86,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
             playTick("tap");
             setCmdkOpen(true);
           }}
-          className="hidden sm:inline-flex items-center justify-between w-[200px] h-8 px-3 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] active:scale-[0.98] transition-all cursor-pointer"
+          className="hidden sm:inline-flex items-center justify-between w-[200px] h-8 px-3 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] active:scale-[0.98] transition-all cursor-pointer"
         >
           <span className="inline-flex items-center gap-2">
             <Search className="size-3.5" strokeWidth={1.7} />
@@ -107,7 +107,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
               ? "切换 Agent Markdown / llms.txt 视图 (M)"
               : "Agent Markdown / llms.txt (M)"
           }
-          className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--accent)] active:scale-[0.97] transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--accent)] active:scale-[0.97] transition-all cursor-pointer"
         >
           <Terminal
             className="size-3.5 text-[var(--accent)]"
@@ -119,12 +119,12 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
         {/* Segmented Bilingual Switcher (中 / EN) */}
         <nav
           aria-label="Language"
-          className="inline-flex items-center p-0.5 h-8 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs"
+          className="inline-flex items-center p-0.5 h-8 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs"
         >
           <a
             href={zhHref}
             aria-current={zh ? "page" : undefined}
-            className={`px-2 h-full inline-flex items-center rounded-[4px] transition-colors ${
+            className={`px-2 h-full inline-flex items-center rounded-[3px] transition-colors ${
               zh
                 ? "bg-[var(--surface-alt)] text-[var(--fg)] font-semibold"
                 : "text-[var(--fg-subtle)] hover:text-[var(--fg)]"
@@ -135,7 +135,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
           <a
             href={enHref}
             aria-current={!zh ? "page" : undefined}
-            className={`px-2 h-full inline-flex items-center rounded-[4px] transition-colors ${
+            className={`px-2 h-full inline-flex items-center rounded-[3px] transition-colors ${
               !zh
                 ? "bg-[var(--surface-alt)] text-[var(--fg)] font-semibold"
                 : "text-[var(--fg-subtle)] hover:text-[var(--fg)]"
@@ -189,7 +189,7 @@ export function SiteFooter({ locale }: { locale: "zh" | "en" }) {
             rel="noopener noreferrer"
             aria-label={s.label}
             title={s.label}
-            className="size-9 inline-flex items-center justify-center rounded-[6px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+            className="size-9 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
           >
             {s.icon}
           </a>

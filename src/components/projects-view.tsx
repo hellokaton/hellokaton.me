@@ -106,7 +106,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                         key={cat}
                         type="button"
                         onClick={() => setCategory(cat)}
-                        className={`h-9 px-3.5 shrink-0 rounded-[6px] text-xs font-medium border active:scale-[0.97] transition-colors cursor-pointer ${
+                        className={`h-9 px-3.5 shrink-0 rounded-[4px] text-xs font-medium border active:scale-[0.97] transition-colors cursor-pointer ${
                           active
                             ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] border-transparent"
                             : "bg-[var(--surface)] text-[var(--fg-muted)] border-[var(--border-strong)] hover:text-[var(--fg)]"
@@ -129,7 +129,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                     placeholder={
                       zh ? "搜索作品或技术栈..." : "Search artifacts..."
                     }
-                    className="w-full h-9 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] pl-8 pr-8 text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)]"
+                    className="w-full h-9 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] pl-8 pr-8 text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)]"
                   />
                   {query && (
                     <button
@@ -159,7 +159,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                   setCategory("all");
                   setQuery("");
                 }}
-                className="h-9 px-4 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-fg)] text-xs font-medium hover:opacity-90 active:scale-[0.97] cursor-pointer"
+                className="h-9 px-4 rounded-[4px] bg-[var(--cta-bg)] text-[var(--cta-fg)] text-xs font-medium hover:opacity-90 active:scale-[0.97] cursor-pointer"
               >
                 {zh ? "重置筛选" : "Reset Filters"}
               </button>
@@ -176,7 +176,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                     delay: Math.min(idx * 0.025, 0.18),
                     ease: EASE_OUT,
                   }}
-                  className="group specular-card rounded-[10px] p-4 flex flex-col justify-between space-y-4 hover:border-[var(--border-strong)] transition-colors"
+                  className="group specular-card rounded-[6px] p-4 flex flex-col justify-between space-y-4 hover:border-[var(--border-strong)] transition-colors"
                 >
                   <div className="space-y-3">
                     {project.image && project.id !== "unsplash-mcp-server" ? (
@@ -184,7 +184,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                         href={project.liveUrl || project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[var(--border)] bg-zinc-950"
+                        className="block aspect-[16/10] w-full overflow-hidden rounded-[3px] border border-[var(--border)] bg-zinc-950"
                       >
                         <img
                           src={project.image}
@@ -194,7 +194,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                         />
                       </a>
                     ) : project.video ? (
-                      <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[var(--border)] bg-black">
+                      <div className="aspect-[16/10] w-full overflow-hidden rounded-[3px] border border-[var(--border)] bg-black">
                         <video
                           src={project.video}
                           autoPlay
@@ -209,7 +209,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                         href={project.liveUrl || project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="aspect-[16/10] w-full rounded-[6px] border border-[var(--border)] bg-[var(--surface-alt)] p-4 flex flex-col justify-between"
+                        className="aspect-[16/10] w-full rounded-[3px] border border-[var(--border)] bg-[var(--surface-alt)] p-4 flex flex-col justify-between"
                       >
                         <span className="font-mono text-xs text-[var(--fg-subtle)]">
                           {project.year}
@@ -229,7 +229,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                           {project.title}
                         </h2>
                         <span
-                          className={`px-2 py-0.5 rounded-[5px] border font-mono text-xs shrink-0 ${CATEGORY_BADGE[project.category]}`}
+                          className={`px-2 py-0.5 rounded-[3px] border font-mono text-xs shrink-0 ${CATEGORY_BADGE[project.category]}`}
                         >
                           {labels[project.category]}
                         </span>
@@ -252,7 +252,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                           rel="noopener noreferrer"
                           aria-label="Open Live"
                           title="Live"
-                          className="size-8 inline-flex items-center justify-center rounded-[6px] border border-[var(--border-strong)] text-[var(--fg)] hover:bg-[var(--surface-alt)]"
+                          className="size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border-strong)] text-[var(--fg)] hover:bg-[var(--surface-alt)]"
                         >
                           <ArrowUpRight
                             className="size-3.5"
@@ -267,7 +267,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                           rel="noopener noreferrer"
                           aria-label="GitHub Repo"
                           title="GitHub"
-                          className="size-8 inline-flex items-center justify-center rounded-[6px] border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                          className="size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
                         >
                           <GitHubIcon className="size-3.5" />
                         </a>

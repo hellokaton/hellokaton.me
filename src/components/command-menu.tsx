@@ -83,27 +83,27 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
     key: string;
   }[] = [
     {
-      id: "apex",
-      label: zh ? "曜琥珀 (Apex)" : "Apex",
+      id: "champagne",
+      label: zh ? "流光香槟 (Champagne)" : "Champagne Obsidian",
       desc: zh
-        ? "左文右 3D 真机屏 · 动态网格 · 交互检查器"
-        : "Split 3D Hardware Display · Animated Grid · Inspector",
+        ? "暖黑炭墨 · 拉丝香槟金点缀 · 温润高级"
+        : "Warm Charcoal · Brushed Champagne Gold · Editorial",
       key: "1",
     },
     {
-      id: "gallery",
-      label: zh ? "光幕台 (Gallery)" : "Gallery",
+      id: "jade",
+      label: zh ? "青瓷墨玉 (Celadon)" : "Celadon Ink",
       desc: zh
-        ? "宽幅 3D 居中展台 · 玻璃 Bento 卡片 · 暖琥珀"
-        : "Wide 3D Stage · Specular Bento Cards · Solar Amber",
+        ? "冷感墨玉 · 建筑青瓷翠点缀 · 沉静克制"
+        : "Obsidian Slate · Architectural Celadon Jade · Calm",
       key: "2",
     },
     {
-      id: "atelier",
-      label: zh ? "暖砂金 (Atelier)" : "Atelier",
+      id: "cobalt",
+      label: zh ? "冰川钴蓝 (Cobalt)" : "Glacier Cobalt",
       desc: zh
-        ? "45° 斜线建筑轨 · 衬线斜体点缀 · 3D 真机屏"
-        : "Hatched Rails · Editorial Serif Accent · 3D Display",
+        ? "深海石板 · 瑞士冰川钴蓝点缀 · 精密锐利"
+        : "Midnight Slate · Swiss Glacier Cobalt · Precision",
       key: "3",
     },
   ];
@@ -123,7 +123,7 @@ export function CommandMenu({ locale }: { locale: "en" | "zh" }) {
       onClick={close}
     >
       <div
-        className="w-full max-w-[640px] overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.7)]"
+        className="w-full max-w-[640px] overflow-hidden rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.7)]"
         onClick={(e) => e.stopPropagation()}
       >
         <Command label="Command Menu" className="w-full">

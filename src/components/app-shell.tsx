@@ -5,9 +5,7 @@ import { CommandMenu } from "@/components/command-menu";
 import { FloatingDock } from "@/components/floating-dock";
 import { MotionProvider } from "@/components/motion-primitives";
 import { StyleProvider, useVisualWorld } from "@/components/style-provider";
-import { WorldApex } from "@/components/worlds/world-apex";
 import { WorldAtelier } from "@/components/worlds/world-atelier";
-import { WorldGallery } from "@/components/worlds/world-gallery";
 import type { GithubTelemetry } from "@/lib/github";
 
 interface AppShellProps {
@@ -16,7 +14,7 @@ interface AppShellProps {
 }
 
 function ActiveWorld({ locale, telemetry }: AppShellProps) {
-  const { world, agentMode, hydrated } = useVisualWorld();
+  const { agentMode, hydrated } = useVisualWorld();
 
   if (!hydrated) {
     return <div className="min-h-dvh bg-[var(--bg)]" />;
@@ -26,15 +24,7 @@ function ActiveWorld({ locale, telemetry }: AppShellProps) {
     return <AgentMarkdownView locale={locale} />;
   }
 
-  if (world === "gallery") {
-    return <WorldGallery locale={locale} telemetry={telemetry} />;
-  }
-
-  if (world === "atelier") {
-    return <WorldAtelier locale={locale} telemetry={telemetry} />;
-  }
-
-  return <WorldApex locale={locale} telemetry={telemetry} />;
+  return <WorldAtelier locale={locale} telemetry={telemetry} />;
 }
 
 export function HomeApp({ locale, telemetry }: AppShellProps) {

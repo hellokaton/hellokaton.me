@@ -5,11 +5,12 @@ import { motion } from "motion/react";
 import { playTick, useTactileSound } from "@/components/motion-primitives";
 import { useVisualWorld, type VisualWorld } from "@/components/style-provider";
 
-const WORLDS: { id: VisualWorld; zh: string; en: string }[] = [
-  { id: "apex", zh: "曜琥珀", en: "Apex" },
-  { id: "gallery", zh: "光幕台", en: "Gallery" },
-  { id: "atelier", zh: "暖砂金", en: "Atelier" },
-];
+const PALETTES: { id: VisualWorld; zh: string; en: string; swatch: string }[] =
+  [
+    { id: "champagne", zh: "流光香槟", en: "Champagne", swatch: "#d4a359" },
+    { id: "jade", zh: "青瓷墨玉", en: "Celadon", swatch: "#34d399" },
+    { id: "cobalt", zh: "冰川钴蓝", en: "Cobalt", swatch: "#60a5fa" },
+  ];
 
 export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
   const {
@@ -25,25 +26,25 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
 
   return (
     <div className="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      <div className="flex items-center gap-1 p-1.5 border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md rounded-[10px] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.48)]">
+      <div className="flex items-center gap-1 p-1 border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md rounded-[6px] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.48)]">
         <div
           role="tablist"
-          aria-label="Design Edition Switcher"
+          aria-label="Color Palette Switcher"
           className="flex items-center"
         >
-          {WORLDS.map((w) => {
-            const active = !agentMode && world === w.id;
+          {PALETTES.map((p) => {
+            const active = !agentMode && world === p.id;
             return (
               <button
-                key={w.id}
+                key={p.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
                 onClick={() => {
                   playTick("switch");
-                  setWorld(w.id);
+                  setWorld(p.id);
                 }}
-                className={`relative h-9 sm:h-8 px-3 text-xs font-medium rounded-[6px] active:scale-[0.97] transition-colors cursor-pointer ${
+                className={`relative h-9 sm:h-8 px-2.5 text-xs font-medium rounded-[4px] active:scale-[0.97] transition-colors cursor-pointer ${
                   active
                     ? "text-[var(--cta-fg)]"
                     : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
@@ -53,11 +54,16 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
                   <motion.span
                     layoutId="dock-active-world"
                     transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                    className="absolute inset-0 rounded-[6px] bg-[var(--cta-bg)]"
+                    className="absolute inset-0 rounded-[4px] bg-[var(--cta-bg)]"
                   />
                 )}
-                <span className="relative z-10 whitespace-nowrap">
-                  {locale === "zh" ? w.zh : w.en}
+                <span className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full shrink-0"
+                    style={{ backgroundColor: p.swatch }}
+                  />
+                  <span>{locale === "zh" ? p.zh : p.en}</span>
                 </span>
               </button>
             );
@@ -79,7 +85,7 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
             theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
           }
           title={theme === "dark" ? "Light (D)" : "Dark (D)"}
-          className="size-9 sm:size-8 inline-flex items-center justify-center rounded-[6px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+          className="size-9 sm:size-8 inline-flex items-center justify-center rounded-[4px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
         >
           {theme === "dark" ? (
             <Sun className="size-3.5" strokeWidth={1.7} />
@@ -110,7 +116,7 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
                 ? "Tactile sound: On"
                 : "Tactile sound: Off"
           }
-          className={`size-9 sm:size-8 inline-flex items-center justify-center rounded-[6px] active:scale-[0.96] transition-colors cursor-pointer ${
+          className={`size-9 sm:size-8 inline-flex items-center justify-center rounded-[4px] active:scale-[0.96] transition-colors cursor-pointer ${
             sound.enabled
               ? "text-[var(--accent)] bg-[var(--accent-soft)]"
               : "text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)]"
@@ -136,7 +142,7 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
               ? "切换 Agent Markdown 视图 (M)"
               : "Agent Markdown View (M)"
           }
-          className={`h-9 sm:h-8 px-2.5 inline-flex items-center gap-1 rounded-[6px] font-mono text-xs active:scale-[0.96] transition-colors cursor-pointer ${
+          className={`h-9 sm:h-8 px-2.5 inline-flex items-center gap-1 rounded-[4px] font-mono text-xs active:scale-[0.96] transition-colors cursor-pointer ${
             agentMode
               ? "bg-[var(--cta-bg)] text-[var(--cta-fg)]"
               : "text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)]"
@@ -151,7 +157,7 @@ export function FloatingDock({ locale }: { locale: "zh" | "en" }) {
           onClick={() => setCmdkOpen(true)}
           aria-label="Search & Command Menu (⌘K)"
           title="⌘K"
-          className="h-9 sm:h-8 px-2 inline-flex items-center gap-1 rounded-[6px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+          className="h-9 sm:h-8 px-2 inline-flex items-center gap-1 rounded-[4px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
         >
           <Search className="size-3.5" strokeWidth={1.7} />
           <span className="hidden sm:inline font-mono text-xs">⌘K</span>
