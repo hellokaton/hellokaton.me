@@ -10,50 +10,81 @@ import {
 } from "react";
 
 export type VisualWorld = "minimalist" | "framed" | "devtool";
+export type ColorTheme = "light" | "dark";
 
 interface WorldContextValue {
   world: VisualWorld;
   setWorld: (w: VisualWorld) => void;
-  soundEnabled: boolean;
-  setSoundEnabled: (v: boolean) => void;
+  theme: ColorTheme;
+  setTheme: (t: ColorTheme) => void;
+  toggleTheme: () => void;
   cmdkOpen: boolean;
   setCmdkOpen: (v: boolean) => void;
+  agentCardOpen: boolean;
+  setAgentCardOpen: (v: boolean) => void;
 }
 
 const WorldContext = createContext<WorldContextValue | null>(null);
 const VALID_WORLDS: VisualWorld[] = ["minimalist", "framed", "devtool"];
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-  const [world, setWorldState] = useState<VisualWorld>("minimalist");
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
-  const [cmdkOpen, setCmdkOpen] = useState<boolean>(false);
+  const [world, setWorldState] = useState<VisualWorld>("devtool");
+  const [theme, setThemeState] = useState<ColorTheme>("dark");
+  const [cmdkOpen, setCmdkOpen] = useState(false);
+  const [agentCardOpen, setAgentCardOpen] = useState(false);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const q = (params.get("world") ||
-      params.get("style")) as VisualWorld | null;
-    if (q && VALID_WORLDS.includes(q)) {
-      setWorldState(q);
-      document.documentElement.dataset.world = q;
-      localStorage.setItem("hk-world-v5", q);
-      return;
+    const htmlWorld = document.documentElement.dataset.world as
+      | VisualWorld
+      | undefined;
+    const htmlTheme = document.documentElement.dataset.theme as
+      | ColorTheme
+      | undefined;
+
+    if (htmlWorld && VALID_WORLDS.includes(htmlWorld)) {
+      setWorldState(htmlWorld);
     }
-    const saved = localStorage.getItem("hk-world-v5") as VisualWorld | null;
-    if (saved && VALID_WORLDS.includes(saved)) {
-      setWorldState(saved);
-      document.documentElement.dataset.world = saved;
-    } else {
-      document.documentElement.dataset.world = "minimalist";
+    if (htmlTheme === "dark" || htmlTheme === "light") {
+      setThemeState(htmlTheme);
     }
+  }, []);
+
+  const setTheme = useCallback((next: ColorTheme) => {
+    setThemeState(next);
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("hk-theme-v6", next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("theme", next);
+    window.history.replaceState({}, "", url.toString());
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next: ColorTheme = prev === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("hk-theme-v6", next);
+      const url = new URL(window.location.href);
+      url.searchParams.set("theme", next);
+      window.history.replaceState({}, "", url.toString());
+      return next;
+    });
   }, []);
 
   const setWorld = useCallback((next: VisualWorld) => {
     setWorldState(next);
     document.documentElement.dataset.world = next;
-    localStorage.setItem("hk-world-v5", next);
+    localStorage.setItem("hk-world-v6", next);
+
+    // If user hasn't pinned a theme explicitly via query, match world's signature polarity
     const url = new URL(window.location.href);
     url.searchParams.delete("style");
     url.searchParams.set("world", next);
+    if (!url.searchParams.get("theme")) {
+      const natural: ColorTheme = next === "devtool" ? "dark" : "light";
+      setThemeState(natural);
+      document.documentElement.dataset.theme = natural;
+      localStorage.setItem("hk-theme-v6", natural);
+    }
     window.history.replaceState({}, "", url.toString());
   }, []);
 
@@ -61,6 +92,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setCmdkOpen(false);
+        setAgentCardOpen(false);
         return;
       }
 
@@ -81,20 +113,24 @@ export function StyleProvider({ children }: { children: ReactNode }) {
       if (e.key === "1") setWorld("minimalist");
       else if (e.key === "2") setWorld("framed");
       else if (e.key === "3") setWorld("devtool");
+      else if (e.key.toLowerCase() === "d") toggleTheme();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [setWorld]);
+  }, [setWorld, toggleTheme]);
 
   return (
     <WorldContext.Provider
       value={{
         world,
         setWorld,
-        soundEnabled,
-        setSoundEnabled,
+        theme,
+        setTheme,
+        toggleTheme,
         cmdkOpen,
         setCmdkOpen,
+        agentCardOpen,
+        setAgentCardOpen,
       }}
     >
       {children}

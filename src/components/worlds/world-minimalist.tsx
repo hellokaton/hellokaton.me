@@ -2,30 +2,31 @@
 
 import {
   ArrowUpRight,
-  Check,
   ChevronDown,
   Code2,
-  Copy,
   Gamepad2,
   Globe,
   Image as ImageIcon,
   Layers,
+  Mail,
+  Moon,
   Palette,
   Sparkles,
+  Sun,
   Terminal,
   Trophy,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { GitHubIcon, XIcon, YouTubeIcon } from "@/components/icons";
 import {
   BlurFade,
   CountUpNumber,
   EASE_EXPO,
 } from "@/components/motion-primitives";
+import { useVisualWorld } from "@/components/style-provider";
+import { ThreeStudio } from "@/components/three-studio";
 import { OSS_LEDGER, PROFILE, PROJECTS } from "@/data/profile";
-import { Link } from "@/i18n/navigation";
 import type { GithubTelemetry } from "@/lib/github";
 
 interface WorldProps {
@@ -37,7 +38,7 @@ const BUILD_ITEMS = [
   {
     id: "artifox",
     icon: Sparkles,
-    badgeBg: "bg-zinc-900 text-white",
+    badgeBg: "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950",
     images: [
       "/images/justicon_camera.png",
       "/images/justicon_lens.png",
@@ -86,313 +87,260 @@ const BUILD_ITEMS = [
 const GALLERY_IDS = ["y2k-agent-themes", "game-copycat", "namesage"] as const;
 
 export function WorldMinimalist({ locale, telemetry }: WorldProps) {
-  const tSec = useTranslations("sections");
-  const tBeliefs = useTranslations("beliefs");
-
+  const { theme, toggleTheme, setAgentCardOpen } = useVisualWorld();
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const zh = locale === "zh";
 
   const gallery = GALLERY_IDS.map(
     (id) => PROJECTS.find((p) => p.id === id) ?? PROJECTS[0],
   );
 
-  const beliefs = [0, 1, 2].map((i) => ({
-    title: tBeliefs(`${i}.title`),
-    body: tBeliefs(`${i}.body`),
-  }));
-
-  const copyLlms = () => {
-    navigator.clipboard
-      ?.writeText(`curl -s ${PROFILE.url}/llms.txt`)
-      .catch(() => {});
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
-
   const starsK = Number((telemetry.totalStars / 1000).toFixed(1));
   const commitsK = Number((telemetry.contributions12m / 1000).toFixed(1));
 
+  const switchLangHref = `/${zh ? "en" : "zh"}?world=minimalist&theme=${theme}`;
+
   return (
-    <div className="mx-auto max-w-[740px] px-5 sm:px-6 pt-12 sm:pt-16 pb-24">
-      {/* Personal Editorial Identity Block */}
+    <div className="mx-auto max-w-[680px] px-5 sm:px-6 pt-12 sm:pt-16 pb-28">
+      {/* Native Weightless Header — No Heavy Sticky Bar Above! */}
       <section className="space-y-6">
-        <BlurFade delay={0.02} yOffset={8}>
+        <BlurFade delay={0.02} yOffset={6}>
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <motion.div
-                whileHover={{ scale: 1.06, rotate: -2 }}
-                transition={{ type: "spring", stiffness: 420, damping: 24 }}
-              >
-                <Image
-                  src={PROFILE.avatar}
-                  alt={PROFILE.name}
-                  width={36}
-                  height={36}
-                  priority
-                  className="size-9 rounded-full object-cover ring-1 ring-black/10"
-                />
-              </motion.div>
-              <h1 className="text-lg sm:text-[19px] font-semibold tracking-tight text-[var(--fg)]">
-                {PROFILE.name}{" "}
-                <span className="font-normal text-[var(--fg-subtle)] text-base">
-                  aka{" "}
-                </span>
-                <span className="font-serif italic font-normal text-[20px] text-[var(--fg)]">
-                  hellokaton
-                </span>
-              </h1>
+              <img
+                src={PROFILE.avatar}
+                alt={PROFILE.name}
+                width={38}
+                height={38}
+                className="size-9 rounded-[4px] object-cover border border-[var(--border-strong)]"
+              />
+              <div>
+                <h1 className="text-lg font-semibold tracking-[-0.02em] leading-none text-[var(--fg)]">
+                  {PROFILE.name}{" "}
+                  <span className="font-normal text-[var(--fg-subtle)] text-sm">
+                    aka{" "}
+                  </span>
+                  <span className="font-serif italic font-normal text-[22px] text-[var(--fg)]">
+                    hellokaton
+                  </span>
+                </h1>
+                <p className="mt-1 font-mono text-[11px] text-[var(--fg-subtle)]">
+                  {zh ? "中国 · UTC+8" : "China · UTC+8"}
+                </p>
+              </div>
             </div>
-            <span className="font-mono text-xs text-[var(--fg-subtle)]">
-              {locale === "zh" ? "中国 · UTC+8" : "China · UTC+8"}
-            </span>
+
+            {/* Compact Icon-First Controls */}
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setAgentCardOpen(true)}
+                aria-label="Agent Protocol /llms.txt"
+                title="/llms.txt"
+                className="size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              >
+                <Terminal className="size-3.5" strokeWidth={1.65} />
+              </button>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Toggle theme"
+                title="Theme (D)"
+                className="size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              >
+                {theme === "dark" ? (
+                  <Sun className="size-3.5" strokeWidth={1.65} />
+                ) : (
+                  <Moon className="size-3.5" strokeWidth={1.65} />
+                )}
+              </button>
+              <a
+                href={switchLangHref}
+                aria-label={zh ? "Switch to English" : "切换到中文"}
+                className="h-8 px-2 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-[11px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+              >
+                {zh ? "EN" : "中"}
+              </a>
+            </div>
           </div>
         </BlurFade>
 
+        {/* Inline Nav + Real 3D Hardware Totem Side-by-Side */}
         <BlurFade delay={0.08} yOffset={8}>
-          <nav
-            aria-label="Quick Links"
-            className="flex items-center gap-5 text-sm text-[var(--fg-muted)]"
-          >
-            <span className="text-[var(--fg)] font-medium underline decoration-[var(--fg)]/35 underline-offset-[6px]">
-              {locale === "zh" ? "首页" : "Home"}
-            </span>
-            <Link
-              href="/projects"
-              className="hover:text-[var(--fg)] transition-colors"
-            >
-              {locale === "zh" ? "全部作品" : "Artifacts"}
-            </Link>
-            <a href="#oss" className="hover:text-[var(--fg)] transition-colors">
-              {locale === "zh" ? "开源谱系" : "Open Source"}
-            </a>
-            <a
-              href="/llms.txt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs hover:text-[var(--fg)] transition-colors"
-            >
-              /llms.txt
-            </a>
-          </nav>
-        </BlurFade>
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_116px] gap-6 items-center">
+            <div className="space-y-4">
+              <nav
+                aria-label="Primary"
+                className="flex items-center gap-5 text-[13px] text-[var(--fg-muted)]"
+              >
+                <span className="text-[var(--fg)] font-medium underline decoration-[var(--fg)]/40 underline-offset-[5px]">
+                  {zh ? "首页" : "Home"}
+                </span>
+                <a
+                  href={`/${locale}/projects`}
+                  className="hover:text-[var(--fg)] transition-colors"
+                >
+                  {zh ? "作品" : "Work"}
+                </a>
+                <a
+                  href="#oss"
+                  className="hover:text-[var(--fg)] transition-colors"
+                >
+                  {zh ? "开源" : "OSS"}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setAgentCardOpen(true)}
+                  className="font-mono text-[12px] hover:text-[var(--fg)] transition-colors cursor-pointer"
+                >
+                  /llms.txt
+                </button>
+              </nav>
 
-        <BlurFade delay={0.14} yOffset={10}>
-          <div className="space-y-4 text-[15.5px] leading-[1.72] text-[var(--fg-muted)]">
-            {locale === "zh" ? (
-              <>
-                <p>
-                  来自中国的{" "}
-                  <strong className="font-medium text-[var(--fg)]">
-                    AI Native Builder
-                  </strong>
-                  。过去写过 24,300+ Stars 的开源基础设施（
-                  <a
-                    href="https://github.com/lets-blade/blade"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Blade
-                  </a>
-                  、
-                  <a
-                    href="https://github.com/otale/tale"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Tale
-                  </a>
-                  ），现在用多 Agent 编排打造下一代有品味的软件——从 AI
-                  视觉工作台{" "}
-                  <a
-                    href="https://artifox.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Artifox
-                  </a>
-                  ，到把 2026 编程 Agent 开回 2008 网吧的{" "}
-                  <a
-                    href="https://y2k-agent-themes.hellokaton.me"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Y2K Agent Themes
-                  </a>
-                  ，再到一句 Prompt 端到端交付可玩游戏的{" "}
-                  <a
-                    href="https://github.com/hellokaton/game-copycat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    game-copycat
-                  </a>
-                  。
-                </p>
-                <p>
-                  当代码边际成本趋近于零，真正稀缺的只剩品味、判断力与不无聊的灵魂。有疯狂想法或深度合作？随时{" "}
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    直接发邮件
-                  </a>{" "}
-                  或在{" "}
-                  <a
-                    href="https://x.com/hellokaton"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    X (@hellokaton)
-                  </a>{" "}
-                  聊。
-                </p>
-              </>
-            ) : (
-              <>
-                <p>
-                  <strong className="font-medium text-[var(--fg)]">
-                    AI Native Builder
-                  </strong>{" "}
-                  from China. After authoring 24,300+ GitHub stars of
-                  open-source infrastructure (
-                  <a
-                    href="https://github.com/lets-blade/blade"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Blade
-                  </a>
-                  ,{" "}
-                  <a
-                    href="https://github.com/otale/tale"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Tale
-                  </a>
-                  ), I now orchestrate autonomous agents to craft opinionated
-                  software—from{" "}
-                  <a
-                    href="https://artifox.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Artifox
-                  </a>
-                  , to{" "}
-                  <a
-                    href="https://y2k-agent-themes.hellokaton.me"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Y2K Agent Themes
-                  </a>{" "}
-                  (2008 netcafé skins for 2026 coding agents), to{" "}
-                  <a
-                    href="https://github.com/hellokaton/game-copycat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    game-copycat
-                  </a>
-                  .
-                </p>
-                <p>
-                  When the marginal cost of code hits zero, taste and
-                  imagination are the only moat left. Building something
-                  ambitious?{" "}
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    Send an email
-                  </a>{" "}
-                  or DM me on{" "}
-                  <a
-                    href="https://x.com/hellokaton"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[var(--fg)] underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors"
-                  >
-                    X (@hellokaton)
-                  </a>
-                  .
-                </p>
-              </>
-            )}
+              <div className="space-y-3 text-[15px] leading-[1.72] text-[var(--fg-muted)]">
+                {zh ? (
+                  <>
+                    <p>
+                      写过{" "}
+                      <strong className="font-medium text-[var(--fg)]">
+                        24k★ 开源
+                      </strong>
+                      ，现在带一支 Agent
+                      舰队造东西。手写代码已经免费了，贵的是品味、审美和把野想法变成真产品的手速。
+                    </p>
+                    <p>
+                      最近在打磨{" "}
+                      <a
+                        href="https://artifox.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--fg)] transition-colors"
+                      >
+                        Artifox
+                      </a>
+                      ，顺手把 2026 编程 Agent 开回了 2008 网吧（
+                      <a
+                        href="https://y2k-agent-themes.hellokaton.me"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--fg)] transition-colors"
+                      >
+                        Y2K Themes
+                      </a>
+                      ），也写了能一句 Prompt 吐出完整可玩游戏的{" "}
+                      <a
+                        href="https://github.com/hellokaton/game-copycat"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--fg)] transition-colors"
+                      >
+                        game-copycat
+                      </a>
+                      。
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong className="font-medium text-[var(--fg)]">
+                        24k★ in open source.
+                      </strong>{" "}
+                      Now shipping with a fleet of autonomous agents. Code is
+                      free now—taste, craft, and shipping speed aren&apos;t.
+                    </p>
+                    <p>
+                      Building{" "}
+                      <a
+                        href="https://artifox.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--fg)] transition-colors"
+                      >
+                        Artifox
+                      </a>
+                      , driving 2026 coding agents back into a 2008 netcafé (
+                      <a
+                        href="https://y2k-agent-themes.hellokaton.me"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--fg)] transition-colors"
+                      >
+                        Y2K Themes
+                      </a>
+                      ), and authoring{" "}
+                      <a
+                        href="https://github.com/hellokaton/game-copycat"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--fg)] transition-colors"
+                      >
+                        game-copycat
+                      </a>
+                      .
+                    </p>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Studio-Lit PBR 3D Crystal-Terracotta Totem */}
+            <div className="hidden sm:block border border-[var(--border)] bg-[var(--surface)] rounded-[4px] overflow-hidden">
+              <ThreeStudio
+                variant="totem"
+                theme={theme}
+                className="w-[114px] h-[114px]"
+              />
+            </div>
           </div>
         </BlurFade>
       </section>
 
-      {/* REACH / SIGNAL — 3 Tactile Metric Cards (Ref 3 Signature) */}
-      <section className="mt-12 pt-10 border-t border-dashed border-[var(--border-strong)]">
-        <BlurFade delay={0.18} yOffset={8}>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
-              {locale === "zh" ? "真实信号 · REACH" : "REACH & VELOCITY"}
+      {/* 01 · REACH — Sharp 4px Tactile Metric Tiles */}
+      <section className="mt-10 pt-9 border-t border-dotted border-[var(--border-strong)]">
+        <BlurFade delay={0.14} yOffset={8}>
+          <div className="flex items-center justify-between mb-3.5">
+            <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
+              REACH
             </h2>
-            <span className="font-mono text-[11px] text-[var(--fg-subtle)]">
-              {locale === "zh" ? "实时同步" : "Live Telemetry"}
+            <span className="font-mono text-[10.5px] text-[var(--fg-subtle)]">
+              LIVE · 2026
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               {
                 label: "GitHub",
                 handle: "@hellokaton",
                 href: "https://github.com/hellokaton",
-                badgeBg: "bg-zinc-900 text-white",
-                glyph: "GH",
+                icon: <GitHubIcon className="size-3.5" />,
                 value: starsK,
                 decimals: 1,
                 suffix: "K+",
-                unit: locale === "zh" ? "开源 Stars" : "open-source stars",
-                foot:
-                  locale === "zh"
-                    ? "81 个原创仓 · 5.1k 关注"
-                    : "81 repos · 5.1k followers",
+                unit: zh ? "开源 Stars" : "stars",
+                foot: zh ? "81 原创仓 · 5.1k 关注" : "81 repos · 5.1k",
               },
               {
-                label: locale === "zh" ? "工程密度" : "Velocity",
-                handle: "12-Month Pulse",
+                label: zh ? "年度脉冲" : "Velocity",
+                handle: "12m commits",
                 href: "https://github.com/hellokaton",
-                badgeBg: "bg-[#e04600] text-white",
-                glyph: "⚡",
+                icon: <Terminal className="size-3.5" strokeWidth={1.7} />,
                 value: commitsK,
                 decimals: 1,
                 suffix: "K",
-                unit: locale === "zh" ? "近一年提交" : "commits / 12m",
-                foot:
-                  locale === "zh"
-                    ? "多 Agent 编排实战交付"
-                    : "Multi-agent shipping pace",
+                unit: zh ? "工程提交" : "contributions",
+                foot: zh ? "Agent 编排交付" : "Agentic velocity",
               },
               {
-                label: "X & YouTube",
-                handle: "@hellokaton",
+                label: "Social",
+                handle: "X · YT · XHS",
                 href: "https://x.com/hellokaton",
-                badgeBg: "bg-neutral-900 text-white",
-                glyph: "𝕏",
+                icon: <XIcon className="size-3" />,
                 value: 46,
                 decimals: 0,
                 suffix: "K+",
-                unit: locale === "zh" ? "全网关注者" : "builders following",
-                foot:
-                  locale === "zh"
-                    ? "X 11.9k · YT 20k+ · 小红书 14k+"
-                    : "X 11.9k · YT 20k+ · XHS 14k+",
+                unit: zh ? "全网订阅" : "audience",
+                foot: "11.9k · 20k+ · 14k+",
               },
             ].map((card) => (
               <a
@@ -400,41 +348,42 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
                 href={card.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group tactile-card rounded-2xl p-4 flex flex-col justify-between min-h-[154px]"
+                className="group tactile-tile rounded-[4px] p-3.5 flex flex-col justify-between min-h-[140px]"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`inline-flex size-7 items-center justify-center rounded-lg text-[11px] font-mono font-semibold ${card.badgeBg}`}
-                    >
-                      {card.glyph}
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex size-6 items-center justify-center rounded-[3px] bg-[var(--cta-bg)] text-[var(--cta-fg)]">
+                      {card.icon}
                     </span>
                     <div className="leading-tight">
-                      <div className="text-xs font-semibold text-[var(--fg)]">
+                      <div className="text-xs font-medium text-[var(--fg)]">
                         {card.label}
                       </div>
-                      <div className="text-[11px] text-[var(--fg-subtle)]">
+                      <div className="font-mono text-[10px] text-[var(--fg-subtle)]">
                         {card.handle}
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="size-3.5 text-[var(--fg-subtle)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg)]" />
+                  <ArrowUpRight
+                    className="size-3.5 text-[var(--fg-subtle)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg)]"
+                    strokeWidth={1.65}
+                  />
                 </div>
 
-                <div className="my-3.5">
-                  <div className="font-mono text-[28px] font-semibold tracking-tight leading-none text-[var(--fg)]">
+                <div className="my-3">
+                  <div className="font-mono text-[26px] font-semibold tracking-tight leading-none text-[var(--fg)]">
                     <CountUpNumber
                       value={card.value}
                       decimals={card.decimals}
                       suffix={card.suffix}
                     />
                   </div>
-                  <div className="mt-1 text-xs text-[var(--fg-subtle)]">
+                  <div className="mt-1 text-[11px] text-[var(--fg-subtle)]">
                     {card.unit}
                   </div>
                 </div>
 
-                <div className="pt-2.5 border-t border-[var(--border)] text-[11px] text-[var(--fg-muted)]">
+                <div className="pt-2 border-t border-[var(--border)] font-mono text-[10.5px] text-[var(--fg-muted)]">
                   {card.foot}
                 </div>
               </a>
@@ -443,21 +392,19 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
         </BlurFade>
       </section>
 
-      {/* THINGS I BUILD — Interactive Spring Accordion with Inline Visual Reveal (Ref 3 Signature) */}
-      <section className="mt-12 pt-10 border-t border-dashed border-[var(--border-strong)]">
+      {/* 02 · THINGS I BUILD — Interactive Spring Accordion */}
+      <section className="mt-10 pt-9 border-t border-dotted border-[var(--border-strong)]">
         <BlurFade inView>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
-              {locale === "zh"
-                ? "我在造什么 · THINGS I BUILD"
-                : "THINGS I BUILD"}
+          <div className="flex items-center justify-between mb-3.5">
+            <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
+              THINGS I BUILD
             </h2>
-            <span className="text-[11px] text-[var(--fg-subtle)]">
-              {locale === "zh" ? "点击展开实机预览" : "Click to inspect"}
+            <span className="font-mono text-[10.5px] text-[var(--fg-subtle)]">
+              {zh ? "点击展开" : "CLICK TO EXPAND"}
             </span>
           </div>
 
-          <div className="space-y-1">
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {BUILD_ITEMS.map((entry) => {
               const project =
                 PROJECTS.find((p) => p.id === entry.id) ?? PROJECTS[0];
@@ -465,27 +412,20 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
               const Icon = entry.icon;
 
               return (
-                <div
-                  key={entry.id}
-                  className={`rounded-xl transition-colors ${
-                    isOpen
-                      ? "bg-[var(--surface)] ring-1 ring-[var(--border)]"
-                      : ""
-                  }`}
-                >
+                <div key={entry.id}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setExpandedId(isOpen ? null : entry.id)}
-                    className="group w-full min-h-[50px] px-2.5 py-2.5 flex items-center justify-between gap-3 text-left rounded-xl hover:bg-[var(--surface-alt)]/80 transition-colors cursor-pointer"
+                    className="group w-full min-h-[46px] px-2 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[var(--surface-alt)]/70 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg shadow-xs transition-transform duration-200 group-hover:scale-105 ${entry.badgeBg}`}
+                        className={`inline-flex size-6 shrink-0 items-center justify-center rounded-[3px] transition-transform duration-200 group-hover:scale-105 ${entry.badgeBg}`}
                       >
-                        <Icon className="size-3.5" />
+                        <Icon className="size-3.5" strokeWidth={1.7} />
                       </span>
-                      <div className="truncate text-sm">
+                      <div className="truncate text-[13.5px]">
                         <span className="font-medium text-[var(--fg)]">
                           {project.title}
                         </span>
@@ -501,7 +441,7 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
                       transition={{ duration: 0.22, ease: EASE_EXPO }}
                       className="text-[var(--fg-subtle)] group-hover:text-[var(--fg)] shrink-0"
                     >
-                      <ChevronDown className="size-4" />
+                      <ChevronDown className="size-3.5" strokeWidth={1.7} />
                     </motion.span>
                   </button>
 
@@ -512,27 +452,26 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.32, ease: EASE_EXPO }}
+                        transition={{ duration: 0.28, ease: EASE_EXPO }}
                         className="overflow-hidden"
                       >
-                        <div className="px-3.5 pb-4 pt-1 space-y-3.5">
-                          <p className="text-sm leading-relaxed text-[var(--fg-muted)]">
+                        <div className="px-2 pb-4 pt-1 space-y-3">
+                          <p className="text-[13px] leading-relaxed text-[var(--fg-muted)]">
                             {project.description[locale]}
                           </p>
 
                           {"images" in entry && entry.images && (
-                            <div className="grid grid-cols-3 gap-2.5">
+                            <div className="grid grid-cols-3 gap-2">
                               {entry.images.map((src) => (
                                 <div
                                   key={src}
-                                  className="relative aspect-square rounded-lg overflow-hidden border border-[var(--border)] bg-zinc-950"
+                                  className="aspect-square rounded-[3px] overflow-hidden border border-[var(--border)] bg-zinc-950"
                                 >
-                                  <Image
+                                  <img
                                     src={src}
                                     alt={project.title}
-                                    fill
-                                    sizes="220px"
-                                    className="object-cover"
+                                    loading="lazy"
+                                    className="size-full object-cover"
                                   />
                                 </div>
                               ))}
@@ -540,37 +479,40 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
                           )}
 
                           {"image" in entry && entry.image && (
-                            <div className="relative aspect-[16/9.5] w-full rounded-xl overflow-hidden border border-[var(--border)] bg-zinc-950">
-                              <Image
+                            <div className="aspect-[16/9.5] w-full rounded-[3px] overflow-hidden border border-[var(--border)] bg-zinc-950">
+                              <img
                                 src={entry.image}
                                 alt={project.title}
-                                fill
-                                sizes="(max-width: 760px) 100vw, 700px"
-                                className="object-cover"
+                                loading="lazy"
+                                className="size-full object-cover"
                               />
                             </div>
                           )}
 
                           {"codeSnippet" in entry && entry.codeSnippet && (
-                            <pre className="rounded-xl bg-zinc-950 text-zinc-200 p-4 text-xs font-mono overflow-x-auto leading-relaxed border border-zinc-800">
+                            <pre className="rounded-[3px] bg-zinc-950 text-zinc-200 p-3.5 text-xs font-mono overflow-x-auto leading-relaxed border border-zinc-800">
                               <code>{entry.codeSnippet}</code>
                             </pre>
                           )}
 
-                          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <span className="font-mono text-xs text-[var(--fg-subtle)] tabular">
+                          <div className="flex items-center justify-between pt-1">
+                            <span className="font-mono text-[11px] text-[var(--fg-subtle)] tabular">
                               {project.year} · {project.metric}
                             </span>
-                            <div className="flex items-center gap-4 text-xs font-medium">
+                            <div className="flex items-center gap-2">
                               {project.liveUrl && (
                                 <a
                                   href={project.liveUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[var(--fg)] hover:underline underline-offset-4"
+                                  aria-label="Open Live"
+                                  title="Live"
+                                  className="size-7 inline-flex items-center justify-center rounded-[3px] border border-[var(--border-strong)] text-[var(--fg)] hover:bg-[var(--surface-alt)]"
                                 >
-                                  {tSec("openLive")}{" "}
-                                  <ArrowUpRight className="size-3.5" />
+                                  <ArrowUpRight
+                                    className="size-3.5"
+                                    strokeWidth={1.7}
+                                  />
                                 </a>
                               )}
                               {project.repoUrl && (
@@ -578,9 +520,11 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
                                   href={project.repoUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                                  aria-label="GitHub Repo"
+                                  title="GitHub"
+                                  className="size-7 inline-flex items-center justify-center rounded-[3px] border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)]"
                                 >
-                                  GitHub <ArrowUpRight className="size-3.5" />
+                                  <GitHubIcon className="size-3.5" />
                                 </a>
                               )}
                             </div>
@@ -596,51 +540,48 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
         </BlurFade>
       </section>
 
-      {/* VISUAL ARTIFACTS — 3-Up Compact Gallery Strip (Ref 3 Signature) */}
-      <section className="mt-12 pt-10 border-t border-dashed border-[var(--border-strong)]">
+      {/* 03 · SELECTED VISUALS — 3-Up Sharp Gallery */}
+      <section className="mt-10 pt-9 border-t border-dotted border-[var(--border-strong)]">
         <BlurFade inView>
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
-              {locale === "zh"
-                ? "精选实机画面 · ARTIFACTS"
-                : "SELECTED VISUALS"}
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
+              ARTIFACTS
             </h2>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+            <a
+              href={`/${locale}/projects`}
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
             >
-              {tSec("viewAll", { count: PROJECTS.length })}{" "}
-              <ArrowUpRight className="size-3.5" />
-            </Link>
+              {PROJECTS.length}{" "}
+              <ArrowUpRight className="size-3" strokeWidth={1.7} />
+            </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             {gallery.map((item) => (
               <motion.a
                 key={item.id}
                 href={item.liveUrl || item.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.22, ease: EASE_EXPO }}
-                className="group block space-y-2.5"
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.2, ease: EASE_EXPO }}
+                className="group block space-y-2"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-zinc-950 shadow-xs">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[var(--border)] bg-zinc-950">
                   {item.image && (
-                    <Image
+                    <img
                       src={item.image}
                       alt={item.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 230px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   )}
                 </div>
-                <div className="space-y-0.5">
-                  <div className="text-[13.5px] font-medium text-[var(--fg)] group-hover:underline underline-offset-4 leading-snug">
+                <div>
+                  <div className="text-[13px] font-medium text-[var(--fg)] group-hover:underline underline-offset-4">
                     {item.title}
                   </div>
-                  <div className="font-mono text-[11px] text-[var(--fg-subtle)] tabular">
+                  <div className="font-mono text-[10.5px] text-[var(--fg-subtle)] tabular">
                     {item.year} · {item.metric}
                   </div>
                 </div>
@@ -650,51 +591,49 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
         </BlurFade>
       </section>
 
-      {/* OPEN SOURCE LINEAGE — Clean 2-Column Icon Grid (Ref 3 Signature) */}
+      {/* 04 · OPEN SOURCE LINEAGE — Crisp 2-Column Grid */}
       <section
         id="oss"
-        className="mt-12 pt-10 border-t border-dashed border-[var(--border-strong)]"
+        className="mt-10 pt-9 border-t border-dotted border-[var(--border-strong)]"
       >
         <BlurFade inView>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
-              {locale === "zh"
-                ? "开源谱系 · OPEN SOURCE"
-                : "OPEN-SOURCE LINEAGE"}
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
+              OPEN SOURCE
             </h2>
-            <span className="font-mono text-[11px] text-[var(--fg-subtle)] tabular">
+            <span className="font-mono text-[10.5px] text-[var(--fg-subtle)] tabular">
               {telemetry.totalStars.toLocaleString()}+ ★
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
             {OSS_LEDGER.slice(0, 6).map((repo, idx) => (
               <a
                 key={repo.fullName}
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-3 rounded-xl p-2 -m-2 hover:bg-[var(--surface-alt)]/80 transition-colors"
+                className="group flex items-start gap-2.5 p-2 -m-2 rounded-[4px] hover:bg-[var(--surface-alt)] transition-colors"
               >
-                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)] mt-0.5">
+                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-[3px] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)] mt-0.5">
                   {idx % 3 === 0 ? (
-                    <Code2 className="size-3.5" />
+                    <Code2 className="size-3" strokeWidth={1.7} />
                   ) : idx % 3 === 1 ? (
-                    <Layers className="size-3.5" />
+                    <Layers className="size-3" strokeWidth={1.7} />
                   ) : (
-                    <Globe className="size-3.5" />
+                    <Globe className="size-3" strokeWidth={1.7} />
                   )}
                 </span>
-                <div className="min-w-0 space-y-1">
+                <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[13.5px] font-medium text-[var(--fg)] truncate group-hover:underline underline-offset-4">
+                    <span className="text-[13px] font-medium text-[var(--fg)] truncate group-hover:underline underline-offset-4">
                       {repo.fullName.split("/")[1]}
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--fg-subtle)] tabular shrink-0">
+                    <span className="font-mono text-[10.5px] text-[var(--fg-subtle)] tabular shrink-0">
                       ★ {repo.stars.toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-[var(--fg-muted)] line-clamp-2">
+                  <p className="text-[12px] leading-relaxed text-[var(--fg-muted)] line-clamp-1">
                     {repo.summary[locale]}
                   </p>
                 </div>
@@ -704,91 +643,51 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
         </BlurFade>
       </section>
 
-      {/* PRINCIPLES — Concise Editorial Notes */}
-      <section className="mt-12 pt-10 border-t border-dashed border-[var(--border-strong)]">
-        <BlurFade inView>
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)] mb-5">
-            {locale === "zh" ? "构建原则 · PRINCIPLES" : "PRINCIPLES"}
-          </h2>
-
-          <div className="space-y-4">
-            {beliefs.map((b, i) => (
-              <div
-                key={b.title}
-                className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6"
-              >
-                <div className="space-y-0.5">
-                  <h3 className="text-sm font-medium text-[var(--fg)]">
-                    {b.title}
-                  </h3>
-                  <p className="text-[13.5px] leading-relaxed text-[var(--fg-muted)]">
-                    {b.body}
-                  </p>
-                </div>
-                <span className="font-mono text-[11px] text-[var(--fg-subtle)] shrink-0">
-                  0{i + 1}
-                </span>
-              </div>
-            ))}
-          </div>
-        </BlurFade>
-      </section>
-
-      {/* Minimal Personal Footer */}
+      {/* 05 · Icon-First Minimal Footer */}
       <footer
         id="contact"
-        className="mt-14 pt-10 border-t border-dashed border-[var(--border-strong)] text-center space-y-5"
+        className="mt-12 pt-8 border-t border-dotted border-[var(--border-strong)] flex items-center justify-between gap-4"
       >
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[var(--fg-muted)]">
-          <a
-            href="https://x.com/hellokaton"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[var(--fg)] transition-colors"
-          >
-            X (@hellokaton)
-          </a>
-          <a
-            href="https://github.com/hellokaton"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[var(--fg)] transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://youtube.com/@hellokaton"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[var(--fg)] transition-colors"
-          >
-            YouTube
-          </a>
-          <a
-            href={`mailto:${PROFILE.email}`}
-            className="hover:text-[var(--fg)] transition-colors"
-          >
-            {PROFILE.email}
-          </a>
-          <button
-            type="button"
-            onClick={copyLlms}
-            className="inline-flex items-center gap-1 font-mono hover:text-[var(--fg)] transition-colors cursor-pointer"
-          >
-            {copied ? (
-              <Check className="size-3 text-emerald-600" />
-            ) : (
-              <Copy className="size-3" />
-            )}
-            {copied ? tSec("copied") : "curl /llms.txt"}
-          </button>
+        <div className="flex items-center gap-1.5">
+          {[
+            {
+              href: "https://github.com/hellokaton",
+              label: "GitHub",
+              icon: <GitHubIcon className="size-3.5" />,
+            },
+            {
+              href: "https://x.com/hellokaton",
+              label: "X",
+              icon: <XIcon className="size-3" />,
+            },
+            {
+              href: "https://youtube.com/@hellokaton",
+              label: "YouTube",
+              icon: <YouTubeIcon className="size-3.5" />,
+            },
+            {
+              href: `mailto:${PROFILE.email}`,
+              label: "Email",
+              icon: <Mail className="size-3.5" strokeWidth={1.65} />,
+            },
+          ].map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target={s.href.startsWith("mailto") ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              title={s.label}
+              className="size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              {s.icon}
+            </a>
+          ))}
         </div>
 
-        <p className="text-xs text-[var(--fg-subtle)]">
-          {locale === "zh"
-            ? "由 Katon 在中国与自主 Agent 共同打磨 · 按 1 / 2 / 3 切换三种设计风格 · ⌘K 快速跳转"
-            : "Crafted by Katon in China with autonomous agents · Press 1 / 2 / 3 to switch styles · ⌘K"}
-        </p>
+        <span className="font-mono text-[11px] text-[var(--fg-subtle)]">
+          © 2026 Katon · Astro
+        </span>
       </footer>
     </div>
   );

@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["src/**", "next.config.ts", "postcss.config.mjs"]
+    "includes": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.css", "astro.config.mjs"]
   },
   "css": {
     "parser": {

@@ -64,13 +64,11 @@ export async function getGithubTelemetry(): Promise<GithubTelemetry> {
           Accept: "application/vnd.github+json",
           "User-Agent": "hellokaton.me",
         },
-        next: { revalidate: 3600 },
         signal: AbortSignal.timeout(3500),
       }),
       fetch(
         "https://github-contributions-api.jogruber.de/v4/hellokaton?y=last",
         {
-          next: { revalidate: 3600 },
           signal: AbortSignal.timeout(3500),
         },
       ),

@@ -1,0 +1,13 @@
+---
+import { ProjectsApp } from "@/components/projects-view";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  title="Artifacts — Katon (@hellokaton)"
+  description="AI-native products, Agent Skills, MCP servers, and 24k+★ open-source systems built by Katon."
+  path="/projects"
+>
+  <ProjectsApp client:load locale="en" />
+</BaseLayout>

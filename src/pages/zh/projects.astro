@@ -1,0 +1,13 @@
+---
+import { ProjectsApp } from "@/components/projects-view";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="zh"
+  title="全部作品 — Katon (@hellokaton)"
+  description="Katon 的 AI 原生产品、Agent Skills、MCP 服务端与 24k+★ 开源项目全集。"
+  path="/projects"
+>
+  <ProjectsApp client:load locale="zh" />
+</BaseLayout>

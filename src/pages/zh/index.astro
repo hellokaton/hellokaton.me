@@ -1,0 +1,15 @@
+---
+import { HomeApp } from "@/components/app-shell";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getGithubTelemetry } from "@/lib/github";
+
+const telemetry = await getGithubTelemetry();
+---
+
+<BaseLayout
+  locale="zh"
+  title="Katon (@hellokaton) — AI Native Builder"
+  description="写过 24k★ 开源，现在带 Agent 舰队造东西。来自中国的 AI Native Builder，打造 Artifox、Y2K Agent Themes 与 game-copycat。"
+>
+  <HomeApp client:load locale="zh" telemetry={telemetry} />
+</BaseLayout>

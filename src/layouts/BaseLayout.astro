@@ -1,0 +1,108 @@
+---
+import { PROFILE } from "@/data/profile";
+import "@/styles/global.css";
+
+interface Props {
+  locale: "zh" | "en";
+  title: string;
+  description: string;
+  path?: string;
+}
+
+const { locale, title, description, path = "" } = Astro.props;
+const canonical = `${PROFILE.url}/${locale}${path}`;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.name,
+  alternateName: [PROFILE.handle, PROFILE.formerly],
+  url: `${PROFILE.url}/${locale}`,
+  image: `${PROFILE.url}${PROFILE.avatar}`,
+  jobTitle: "AI Native Builder & Open-Source Author",
+  sameAs: [
+    "https://github.com/hellokaton",
+    "https://x.com/hellokaton",
+    "https://youtube.com/@hellokaton",
+    "https://www.zhihu.com/people/hellokaton",
+  ],
+};
+---
+
+<!doctype html>
+<html
+  lang={locale === "zh" ? "zh-CN" : "en"}
+  data-world="devtool"
+  data-theme="dark"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="zh" href={`${PROFILE.url}/zh${path}`} />
+    <link rel="alternate" hreflang="en" href={`${PROFILE.url}/en${path}`} />
+    <link rel="alternate" hreflang="x-default" href={`${PROFILE.url}/en${path}`} />
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="alternate" type="text/markdown" href={`/${locale}.md`} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="hellokaton.me" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@hellokaton" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-icon-180x180.png" />
+
+    <!-- Geist + Geist Mono + Instrument Serif + Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-flash initial world + theme hydration before first paint -->
+    <script is:inline>
+      (() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const validWorlds = ["minimalist", "framed", "devtool"];
+          const qWorld = params.get("world") || params.get("style");
+          const savedWorld = localStorage.getItem("hk-world-v6");
+          const world = validWorlds.includes(qWorld)
+            ? qWorld
+            : validWorlds.includes(savedWorld)
+              ? savedWorld
+              : "devtool";
+
+          const qTheme = params.get("theme");
+          const savedTheme = localStorage.getItem("hk-theme-v6");
+          let theme;
+          if (qTheme === "dark" || qTheme === "light") {
+            theme = qTheme;
+          } else if (savedTheme === "dark" || savedTheme === "light") {
+            theme = savedTheme;
+          } else {
+            theme = world === "devtool" ? "dark" : "light";
+          }
+
+          document.documentElement.dataset.world = world;
+          document.documentElement.dataset.theme = theme;
+        } catch {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  </head>
+  <body class="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
+    <slot />
+  </body>
+</html>
