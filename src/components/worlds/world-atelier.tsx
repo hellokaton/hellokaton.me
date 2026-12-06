@@ -15,7 +15,6 @@ import { StackMarquee } from "@/components/magic-effects";
 import {
   copyToClipboard,
   Magnetic,
-  playTick,
   SpotlightCard,
   TextScramble,
 } from "@/components/motion-primitives";
@@ -121,7 +120,6 @@ export function WorldAtelier({ locale, telemetry }: WorldProps) {
   ).filter((r): r is NonNullable<typeof r> => Boolean(r));
 
   const handleCopyClone = async (fullName: string) => {
-    playTick("tap");
     const ok = await copyToClipboard(
       `git clone https://github.com/${fullName}.git`,
     );
@@ -277,10 +275,7 @@ export function WorldAtelier({ locale, telemetry }: WorldProps) {
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => {
-                      playTick("switch");
-                      setScreenIdx(idx);
-                    }}
+                    onClick={() => setScreenIdx(idx)}
                     className={`h-7 px-3 rounded-[4px] font-mono text-xs border active:scale-[0.97] transition-colors cursor-pointer ${
                       screenIdx === idx
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"

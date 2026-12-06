@@ -2,7 +2,7 @@
 
 import { Mail, Search, Terminal } from "lucide-react";
 import { GitHubIcon, XIcon, YouTubeIcon } from "@/components/icons";
-import { LiveUtc8Clock, playTick } from "@/components/motion-primitives";
+import { LiveUtc8Clock } from "@/components/motion-primitives";
 import { useVisualWorld } from "@/components/style-provider";
 import { PROFILE } from "@/data/profile";
 
@@ -84,10 +84,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
         {/* Mobile compact Search trigger */}
         <button
           type="button"
-          onClick={() => {
-            playTick("tap");
-            setCmdkOpen(true);
-          }}
+          onClick={() => setCmdkOpen(true)}
           aria-label={zh ? "搜索" : "Search"}
           className="sm:hidden size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] active:scale-[0.97] cursor-pointer"
         >
@@ -97,10 +94,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
         {/* Desktop generous Search trigger */}
         <button
           type="button"
-          onClick={() => {
-            playTick("tap");
-            setCmdkOpen(true);
-          }}
+          onClick={() => setCmdkOpen(true)}
           className="hidden sm:inline-flex items-center justify-between w-[200px] h-8 px-3 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] active:scale-[0.98] transition-all cursor-pointer"
         >
           <span className="inline-flex items-center gap-2">
@@ -113,10 +107,7 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
         {/* Direct Agent / LLM Native Entry */}
         <button
           type="button"
-          onClick={() => {
-            playTick("switch");
-            setAgentMode(true);
-          }}
+          onClick={() => setAgentMode(true)}
           aria-label={
             zh ? "切换 Agent Markdown 视图" : "Switch to Agent Markdown view"
           }
@@ -217,10 +208,7 @@ export function SiteFooter({ locale }: { locale: "zh" | "en" }) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[var(--fg-subtle)]">
         <button
           type="button"
-          onClick={() => {
-            playTick("switch");
-            setAgentMode(true);
-          }}
+          onClick={() => setAgentMode(true)}
           className="inline-flex items-center gap-1.5 hover:text-[var(--fg)] transition-colors cursor-pointer"
         >
           <Terminal

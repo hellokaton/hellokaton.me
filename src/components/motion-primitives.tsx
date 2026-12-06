@@ -18,68 +18,6 @@ import {
 
 export const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-// ---------------------------------------------------------------------------
-// Tactile Web Audio Micro-Tick (muted by default; pure synthesis, zero assets)
-// Inspired by Rauno Freiberg's Devouring Details / Linear mechanical switches.
-// ---------------------------------------------------------------------------
-let audioCtx: AudioContext | null = null;
-let soundEnabled = false;
-const soundListeners = new Set<(enabled: boolean) => void>();
-
-export function isTactileSoundEnabled() {
-  return soundEnabled;
-}
-
-export function toggleTactileSound(): boolean {
-  soundEnabled = !soundEnabled;
-  for (const fn of soundListeners) fn(soundEnabled);
-  if (soundEnabled) playTick("switch");
-  return soundEnabled;
-}
-
-export function useTactileSound() {
-  const [enabled, setEnabled] = useState(soundEnabled);
-  useEffect(() => {
-    const listener = (val: boolean) => setEnabled(val);
-    soundListeners.add(listener);
-    return () => {
-      soundListeners.delete(listener);
-    };
-  }, []);
-  return { enabled, toggle: toggleTactileSound };
-}
-
-export function playTick(kind: "tap" | "switch" = "tap") {
-  if (!soundEnabled || typeof window === "undefined") return;
-  try {
-    const Ctx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
-    if (!Ctx) return;
-    if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === "suspended") {
-      void audioCtx.resume();
-    }
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    const startFreq = kind === "switch" ? 680 : 520;
-    const endFreq = kind === "switch" ? 210 : 180;
-    osc.frequency.setValueAtTime(startFreq, now);
-    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.022);
-    gain.gain.setValueAtTime(0.032, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.03);
-  } catch {
-    // Ignore audio context restrictions
-  }
-}
-
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

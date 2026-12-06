@@ -19,7 +19,7 @@
 - **Champagne Obsidian Atelier Design System** — Architectural `45°` diagonal hatched rails, `Instrument Serif` editorial accent, precision `3px / 4px / 6px` micro-chamfer radii, and full Light / Dark mode support (`D`).
 - **Interactive PBR 3D Hardware Display** — Lazy-loaded Three.js brushed-titanium monitor rendering live product screens (`Artifox`, `Y2K Themes`, `China Ranking`) with pointer drag-to-orbit inertia and `IntersectionObserver` offscreen pausing.
 - **Agent-Native by Default** — Static [`/llms.txt`](https://hellokaton.me/llms.txt), [`/llms-full.txt`](https://hellokaton.me/llms-full.txt), [`/zh.md`](https://hellokaton.me/zh.md), and [`/en.md`](https://hellokaton.me/en.md) endpoints, plus an instant Human ↔ Agent Markdown view toggle (`M`).
-- **Command Palette & Tactile Micro-Interactions** — Zero-latency `⌘K` search across all projects, open-source repositories, and actions; spring-physics magnetic CTAs, 3D tilt cards, optional Web Audio tactile micro-ticks (muted by default), and a 52-week interactive GitHub contribution heatmap.
+- **Command Palette & Tactile Micro-Interactions** — Zero-latency `⌘K` search across all projects, open-source repositories, and actions; spring-physics magnetic CTAs, 3D tilt cards, and a 52-week interactive GitHub contribution heatmap.
 - **Bilingual & Performance-First** — Full Chinese (`/zh`) and English (`/en`) routes with automatic language routing, 0ms static SSR HTML, async-split Three.js chunk, and WebP-optimized media.
 
 ## Tech Stack

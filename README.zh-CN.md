@@ -19,7 +19,7 @@
 - **流光香槟视觉系统**：`45°` 斜线建筑导轨边框、`Instrument Serif` 斜体主字点缀、`3px / 4px / 6px` 工业微倒角，完整支持深色 / 浅色模式切换（快捷键 `D`）。
 - **可交互 PBR 3D 硬件屏**：异步分包加载的 Three.js 拉丝钛金属显示器，实时展示 `Artifox`、`Y2K Themes`、`China Ranking` 画面，支持拖拽惯性旋转与离屏自动暂停渲染。
 - **Agent-Native 原生支持**：内置静态 [`/llms.txt`](https://hellokaton.me/llms.txt)、[`/llms-full.txt`](https://hellokaton.me/llms-full.txt)、[`/zh.md`](https://hellokaton.me/zh.md)、[`/en.md`](https://hellokaton.me/en.md) 端点，并支持人类视图 ↔ Agent Markdown 视图一键实时切换（快捷键 `M`）。
-- **命令面板与克制微交互**：零延迟 `⌘K` 全站检索（作品、开源仓、快捷操作）；弹簧磁吸主按钮、3D 倾角高光卡片、可选纯 Web Audio 机械微触音效（默认静音），以及 52 周 GitHub 热力图「高产爆发日」筛选。
+- **命令面板与克制微交互**：零延迟 `⌘K` 全站检索（作品、开源仓、快捷操作）；弹簧磁吸主按钮、3D 倾角高光卡片，以及 52 周 GitHub 热力图「高产爆发日」筛选。
 - **中英双语与性能优先**：完整支持 `/zh` 与 `/en` 双语路由及访问语言自动分流，静态 HTML 首字节直出、Three.js 异步拆包与全量 WebP 图片优化。
 
 ## 技术栈
