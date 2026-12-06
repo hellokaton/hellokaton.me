@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { GitHubIcon, XIcon, YouTubeIcon } from "@/components/icons";
-import { BlurFade, EASE_OUT } from "@/components/motion-primitives";
+import { BlurFade } from "@/components/motion-primitives";
 import { useVisualWorld } from "@/components/style-provider";
 import { ThreeStudio } from "@/components/three-studio";
 import { OSS_LEDGER, PROFILE, PROJECTS } from "@/data/profile";
@@ -36,7 +36,7 @@ export function WorldFramed({ locale, telemetry }: WorldProps) {
   const switchLangHref = `/${zh ? "en" : "zh"}/?world=framed&theme=${theme}`;
 
   return (
-    <div className="mx-auto max-w-[940px] px-0 sm:px-6 min-h-dvh">
+    <div className="mx-auto max-w-[1060px] px-0 sm:px-6 min-h-dvh">
       {/* Continuous 45° Diagonal Hatched Architectural Sheet from y=0 to Bottom */}
       <div className="grid grid-cols-1 sm:grid-cols-[30px_1fr_30px] bg-[var(--surface)] sm:border-x border-[var(--border)] min-h-dvh">
         <div
@@ -350,26 +350,20 @@ export function WorldFramed({ locale, telemetry }: WorldProps) {
                     </a>
                   </div>
                 </div>
-                <div className="md:col-span-7 grid grid-cols-3 gap-3">
-                  {[
-                    "/images/justicon_camera.png",
-                    "/images/justicon_lens.png",
-                    "/images/justicon_wave.png",
-                  ].map((src) => (
-                    <motion.div
-                      key={src}
-                      whileHover={{ y: -4, scale: 1.03 }}
-                      transition={{ duration: 0.2, ease: EASE_OUT }}
-                      className="aspect-square rounded-[4px] overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-alt)] shadow-xs"
-                    >
-                      <img
-                        src={src}
-                        alt="Generative icon"
-                        loading="lazy"
-                        className="size-full object-cover"
-                      />
-                    </motion.div>
-                  ))}
+                <div className="md:col-span-7 space-y-3">
+                  <a
+                    href="https://artifox.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block aspect-[16/10] w-full rounded-[4px] overflow-hidden border border-[var(--border-strong)] bg-zinc-950"
+                  >
+                    <img
+                      src="/images/artifox_hero.png"
+                      alt="Artifox Studio — Make your taste productive"
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                    />
+                  </a>
                 </div>
               </div>
             </BlurFade>

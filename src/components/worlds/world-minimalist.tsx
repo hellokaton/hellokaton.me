@@ -32,11 +32,7 @@ const BUILD_ITEMS = [
     id: "artifox",
     icon: Sparkles,
     badgeClass: "bg-[var(--cta-bg)] text-[var(--cta-fg)]",
-    images: [
-      "/images/justicon_camera.png",
-      "/images/justicon_lens.png",
-      "/images/justicon_wave.png",
-    ],
+    image: "/images/artifox_hero.png",
   },
   {
     id: "y2k-agent-themes",
@@ -77,7 +73,7 @@ const BUILD_ITEMS = [
   },
 ] as const;
 
-const GALLERY_IDS = ["y2k-agent-themes", "game-copycat", "namesage"] as const;
+const GALLERY_IDS = ["artifox", "y2k-agent-themes", "game-copycat"] as const;
 
 export function WorldMinimalist({ locale, telemetry }: WorldProps) {
   const { theme, setAgentMode } = useVisualWorld();
@@ -91,7 +87,7 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
   const switchLangHref = `/${zh ? "en" : "zh"}/?world=minimalist&theme=${theme}`;
 
   return (
-    <div className="mx-auto max-w-[680px] px-5 sm:px-6 pt-12 sm:pt-16 pb-28 min-h-dvh">
+    <div className="mx-auto max-w-[820px] px-5 sm:px-6 pt-12 sm:pt-16 pb-28 min-h-dvh">
       {/* Ultra-Pure Editorial Opening — Zero Clutter, Zero Duplicate Chrome */}
       <section className="space-y-6">
         <BlurFade delay={0.02} yOffset={6}>
@@ -341,24 +337,6 @@ export function WorldMinimalist({ locale, telemetry }: WorldProps) {
                         <p className="text-xs sm:text-[13px] leading-relaxed text-[var(--fg-muted)]">
                           {project.description[locale]}
                         </p>
-
-                        {"images" in entry && entry.images && (
-                          <div className="grid grid-cols-3 gap-2.5">
-                            {entry.images.map((src) => (
-                              <div
-                                key={src}
-                                className="aspect-square rounded-[4px] overflow-hidden border border-[var(--border)] bg-[var(--surface-alt)]"
-                              >
-                                <img
-                                  src={src}
-                                  alt={project.title}
-                                  loading="lazy"
-                                  className="size-full object-cover"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        )}
 
                         {"image" in entry && entry.image && (
                           <div className="aspect-[16/9.5] w-full rounded-[4px] overflow-hidden border border-[var(--border)] bg-zinc-950">

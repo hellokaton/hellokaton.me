@@ -56,16 +56,12 @@ const INSPECTOR_TABS = [
   {
     id: "artifox",
     accentHex: 0xf59e0b,
-    title: { zh: "Artifox & just-icon", en: "Artifox & just-icon" },
+    title: { zh: "Artifox Studio", en: "Artifox Studio" },
     desc: {
-      zh: "创作者 AI 图像视频工作台，与 144★ Go 单文件图标生成 CLI。",
-      en: "Creator AI visual studio paired with the 144★ single-binary Go icon CLI.",
+      zh: "Make your taste productive — 面向创作者的 AI 图像与视频视觉工作台。",
+      en: "Make your taste productive — AI image & video visual workspace for creators.",
     },
-    gallery: [
-      "/images/justicon_camera.png",
-      "/images/justicon_lens.png",
-      "/images/justicon_wave.png",
-    ],
+    image: "/images/artifox_hero.png",
   },
   {
     id: "agent-protocol",
@@ -364,25 +360,6 @@ export function WorldDevTool({ locale, telemetry }: WorldProps) {
                       alt={currentTab.title[locale]}
                       className="size-full object-cover"
                     />
-                  </div>
-                )}
-
-                {"gallery" in currentTab && currentTab.gallery && (
-                  <div className="grid grid-cols-3 gap-3 my-auto py-3">
-                    {currentTab.gallery.map((src) => (
-                      <motion.div
-                        key={src}
-                        whileHover={{ y: -3 }}
-                        transition={{ duration: 0.2, ease: EASE_OUT }}
-                        className="aspect-square rounded-[2px] overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-alt)]"
-                      >
-                        <img
-                          src={src}
-                          alt="Generative asset"
-                          className="size-full object-cover"
-                        />
-                      </motion.div>
-                    ))}
                   </div>
                 )}
 

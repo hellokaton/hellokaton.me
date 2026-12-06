@@ -173,6 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     year: "2025–2026",
     metric: "Production SaaS",
     featured: true,
+    image: "/images/artifox_hero.png",
     visualType: "artifox",
     liveUrl: "https://artifox.app",
     stack: ["Next.js", "PostgreSQL 18", "Redis 8", "AI Media Workers"],
