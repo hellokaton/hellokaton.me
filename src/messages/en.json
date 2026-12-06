@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "Katon (@hellokaton) — AI Native Builder & Open-Source Author",
+    "description": "AI Native Builder & open-source author (24.3k+ GitHub stars). Creator of Blade & Tale. Building AI agent harnesses, MCP servers, Agent Skills & Artifox.",
+    "projectsTitle": "Selected Work — Katon (@hellokaton)",
+    "projectsDescription": "Explore AI-native products, Agent Skills, MCP servers, and 24k+★ open-source systems built by Katon."
+  },
+  "nav": {
+    "overview": "Index",
+    "work": "Work",
+    "oss": "Open Source",
+    "terminal": "CLI",
+    "command": "Command",
+    "styleLabel": "Style"
+  },
+  "styles": {
+    "architect": "01 Architect",
+    "monolith": "02 Monolith",
+    "kinetic": "03 Kinetic"
+  },
+  "hero": {
+    "status": "Shipping Daily · UTC+8",
+    "role": "AI Native Builder · Open-Source Author",
+    "headlinePrefix": "Building",
+    "headlineAccent": "AI-Native Systems",
+    "headlineSuffix": "& tools that ship.",
+    "summary": "I'm Katon (@hellokaton). Over 13 years I architected million-scale trading systems, tax SaaS for 100k+ merchants, and open-source frameworks with 24,300+ GitHub stars (Blade & Tale). Today I engineer multi-agent harnesses, MCP servers, Agent Skills, and AI-native products at high velocity.",
+    "ctaWork": "Explore All Work",
+    "ctaCopyLlms": "Copy /llms.txt",
+    "ctaCopied": "Copied curl command",
+    "dragHint": "Drag 3D to orbit · Press [W] wireframe",
+    "modeWireframe": "Wireframe",
+    "modeHybrid": "Hybrid",
+    "modePoints": "Points"
+  },
+  "metrics": {
+    "stars": "Cumulative GitHub Stars",
+    "commits": "12-Mo Contributions",
+    "ghFollowers": "GitHub Followers",
+    "xFollowers": "X / Twitter Followers",
+    "years": "Systems → AI Native",
+    "contribHeading": "engineering contributions in the last 12 months",
+    "less": "Less",
+    "more": "More"
+  },
+  "sections": {
+    "fig000": "INTERACTIVE 3D GEOMETRY & IDENTITY",
+    "fig001": "LIVE TELEMETRY & CONTRIBUTION MATRIX",
+    "fig002": "SELECTED VISUAL ARTIFACTS & CRAFT",
+    "fig003": "INTERACTIVE GEEK TERMINAL",
+    "fig004": "ENGINEERING EVOLUTION",
+    "fig005": "OPEN-SOURCE LEDGER · 24.3K+ STARS",
+    "fig006": "CONNECT & AGENT ENDPOINTS",
+    "viewAll": "All {count} Artifacts",
+    "live": "Live Demo",
+    "source": "Source",
+    "inspect": "Inspect"
+  },
+  "filters": {
+    "all": "All",
+    "ai-product": "AI Products",
+    "agent-mcp": "Agents & MCP",
+    "dev-tool": "Dev Tools",
+    "oss": "OSS Classics"
+  },
+  "terminal": {
+    "welcome": "Type `help` for commands, or click any quick chip below.",
+    "placeholder": "Run command: whoami, ls, blade, agent, wireframe..."
+  },
+  "contact": {
+    "title": "Building something ambitious in AI or developer tools?",
+    "subtitle": "Always open to sharp conversations around multi-agent engineering, open-source craft, and indie AI products.",
+    "emailAction": "Send Email",
+    "xAction": "Follow @hellokaton",
+    "agentCardTitle": "Machine-Readable Agent Surface (llms.txt v2)",
+    "agentCardDesc": "Built for Claude Code, Codex, Cursor, and autonomous agents to ingest my full profile in minimal tokens.",
+    "rights": "Engineered with Next.js 16 · React 19 · Tailwind v4 · Three.js."
+  },
+  "projectsPage": {
+    "eyebrow": "COMPLETE ARTIFACT & OSS ARCHIVE",
+    "title": "From AI Agents to 24k+★ Open Source",
+    "subtitle": "A curated ledger of AI products, Agent Skills, MCP servers, browser extensions, and web frameworks shipped over a decade.",
+    "searchPlaceholder": "Search artifacts, stack, or keywords...",
+    "backHome": "Back to Index",
+    "empty": "No matching artifacts. Try clearing your filter or search query."
+  },
+  "cmdk": {
+    "placeholder": "Jump to section, switch style, or search work...",
+    "empty": "No matching command found",
+    "groupNav": "Navigation",
+    "groupStyle": "Switch Visual Style (3 Editions)",
+    "groupActions": "Geek Actions",
+    "groupProjects": "Jump to Project",
+    "toggleTheme": "Toggle Dark / Archival Light Mode",
+    "toggleLang": "Switch to 中文 (/zh)",
+    "toggleSound": "Toggle Tactile Sound FX",
+    "toggleWireframe": "Toggle 3D Wireframe / Hybrid",
+    "copyEmail": "Copy Email (hellokaton@gmail.com)",
+    "copyLlms": "Copy `curl https://hellokaton.me/llms.txt`",
+    "openLlms": "Open /llms.txt Raw Markdown"
+  }
+}

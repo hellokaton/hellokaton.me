@@ -1,0 +1,583 @@
+export type ProjectCategory = "ai-product" | "agent-mcp" | "dev-tool" | "oss";
+
+export interface LocalizedText {
+  zh: string;
+  en: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle: LocalizedText;
+  description: LocalizedText;
+  category: ProjectCategory;
+  year: string;
+  metric: string;
+  featured: boolean;
+  image?: string;
+  video?: string;
+  visualType?: "artifox" | "mcp" | "cli" | "blade";
+  liveUrl?: string;
+  repoUrl?: string;
+  stack: string[];
+}
+
+export interface OssRepoItem {
+  fullName: string;
+  url: string;
+  stars: number;
+  forks: number;
+  summary: LocalizedText;
+  languages: { name: string; pct: number; color: string }[];
+  era: string;
+}
+
+export interface TimelineEra {
+  period: string;
+  badge: LocalizedText;
+  title: LocalizedText;
+  summary: LocalizedText;
+  highlights: LocalizedText[];
+}
+
+export const PROFILE = {
+  name: "Katon",
+  handle: "hellokaton",
+  formerly: "biezhi",
+  email: "hellokaton@gmail.com",
+  url: "https://hellokaton.me",
+  avatar: "/hi.webp",
+  location: {
+    zh: "互联网 · UTC+8",
+    en: "Internet · UTC+8",
+    coords: "ONLINE // UTC+8",
+    timezone: "Asia/Shanghai",
+  },
+  fallbackStats: {
+    totalStars: 24300,
+    personalStars: 13633,
+    orgStars: 10667,
+    contributions12m: 34888,
+    githubFollowers: 5190,
+    xFollowers: 11933,
+    youtubeSubscribers: "20k+",
+    xiaohongshuFollowers: "14k+",
+    publicOriginalRepos: 81,
+    yearsCoding: 13,
+  },
+  socials: [
+    {
+      id: "github",
+      label: "GitHub",
+      handle: "@hellokaton",
+      metric: "5.1k · 24.3k★",
+      url: "https://github.com/hellokaton",
+    },
+    {
+      id: "x",
+      label: "X / Twitter",
+      handle: "@hellokaton",
+      metric: "11.9k",
+      url: "https://x.com/hellokaton",
+    },
+    {
+      id: "youtube",
+      label: "YouTube",
+      handle: "@hellokaton",
+      metric: "20k+",
+      url: "https://youtube.com/@hellokaton",
+    },
+    {
+      id: "zhihu",
+      label: "知乎 / Zhihu",
+      handle: "@hellokaton",
+      metric: "Tech Essays",
+      url: "https://www.zhihu.com/people/hellokaton",
+    },
+    {
+      id: "coffee",
+      label: "Buy Me a Coffee",
+      handle: "hellokaton",
+      metric: "Support OSS",
+      url: "https://buymeacoffee.com/hellokaton",
+    },
+    {
+      id: "email",
+      label: "Email",
+      handle: "hellokaton@gmail.com",
+      metric: "Direct",
+      url: "mailto:hellokaton@gmail.com",
+    },
+  ],
+  radar: [
+    { label: "AI AGENTS", score: 98 },
+    { label: "SHIPPING", score: 99 },
+    { label: "CRAFT", score: 95 },
+    { label: "SYSTEMS", score: 97 },
+    { label: "OSS SCALE", score: 98 },
+  ],
+} as const;
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "y2k-agent-themes",
+    title: "Y2K Agent Themes",
+    subtitle: {
+      zh: "2008 网吧风 AI 编程工具皮肤套件",
+      en: "2008 Chinese Netcafé Skins for AI Coding Agents",
+    },
+    description: {
+      zh: "把 2026 年的 AI 编程 Agent 直接开回 2008 年网吧：9 套 QQ / QQ 空间 / 农场 / 宠物全量浅深双色皮肤，支持 T3 Code、Codex Desktop 与 DeepSeek Harness，一句话安装。",
+      en: "Drive your 2026 AI coding agent straight back to a 2008 Chinese netcafé. 9 nostalgic QQ / QZone / Farm / Pet themes (light & dark) for T3 Code, Codex & DeepSeek Harness.",
+    },
+    category: "agent-mcp",
+    year: "2026",
+    metric: "T3 & DSH · 9 Themes",
+    featured: true,
+    image: "/images/y2k_themes_hero.webp",
+    liveUrl: "https://y2k-agent-themes.hellokaton.me",
+    repoUrl: "https://github.com/hellokaton/y2k-agent-themes",
+    stack: ["T3 Code", "DeepSeek Harness", "CSS Architecture", "Python"],
+  },
+  {
+    id: "game-copycat",
+    title: "game-copycat",
+    subtitle: {
+      zh: "一句 Prompt 端到端复刻游戏的 Agent Skill",
+      en: "Single-Prompt Game Cloning Agent Skill",
+    },
+    description: {
+      zh: "看见一款游戏，交付一款游戏：支持 Claude Code、Codex 与 Cursor 的开源 Agent Skill，自动跑通规则调研、可证明正确关卡内核、原创视觉与真实浏览器实玩验收。",
+      en: "See a game, ship a game. An open-source Agent Skill for Claude Code & Codex that builds provably-correct levels, original branding, and browser-verified playable web games.",
+    },
+    category: "agent-mcp",
+    year: "2026",
+    metric: "23★ · Agent Skill",
+    featured: true,
+    image: "/images/game_copycat_pourlab.png",
+    repoUrl: "https://github.com/hellokaton/game-copycat",
+    stack: ["Agent Skill", "SKILL.md", "TypeScript", "Playwright Verify"],
+  },
+  {
+    id: "artifox",
+    title: "Artifox",
+    subtitle: {
+      zh: "面向创作者与个人品牌的 AI 图像视频工作台",
+      en: "AI Image & Video Studio for Creators",
+    },
+    description: {
+      zh: "独立打造的 AI 图像与视频创作 SaaS 平台，围绕社交媒体视觉生产流优化生成、风格一致性与异步渲染管线，让创作者高效产出高辨识度视觉素材。",
+      en: "An indie AI image & video creation workspace engineered for social media creators and personal brands — combining multi-model pipelines, async workers, and studio-grade visual controls.",
+    },
+    category: "ai-product",
+    year: "2025–2026",
+    metric: "Production SaaS",
+    featured: true,
+    visualType: "artifox",
+    liveUrl: "https://artifox.app",
+    stack: ["Next.js", "PostgreSQL 18", "Redis 8", "AI Media Workers"],
+  },
+  {
+    id: "china-ranking",
+    title: "China GitHub Ranking",
+    subtitle: {
+      zh: "中国区 GitHub 真实开发者排行榜",
+      en: "China GitHub Developer Ranking",
+    },
+    description: {
+      zh: "区分中国区 GitHub 真实代码开发者与 Markdown 工程师，终端卡片视觉呈现，通过 GitHub Actions 每日全自动抓取与静态构建发布。",
+      en: "Separates real Chinese code contributors from Markdown-only accounts on GitHub. Features a crisp terminal card UI and automated daily builds via GitHub Actions.",
+    },
+    category: "dev-tool",
+    year: "2025–2026",
+    metric: "312★ · Daily CI",
+    featured: true,
+    image: "/images/ranking_hero.png",
+    liveUrl: "https://china-ranking.vercel.app",
+    repoUrl: "https://github.com/hellokaton/china-ranking",
+    stack: ["Astro", "Tailwind CSS", "GitHub Actions", "GraphQL"],
+  },
+  {
+    id: "unsplash-mcp-server",
+    title: "unsplash-mcp-server",
+    subtitle: {
+      zh: "面向 AI Agent 的 Unsplash MCP 服务端",
+      en: "Production MCP Server for Unsplash Search",
+    },
+    description: {
+      zh: "轻量稳定的 Model Context Protocol (MCP) 服务端，让 Claude Desktop、Cursor、Claude Code 等 AI Agent 原生检索高质量无版权摄影图源。",
+      en: "A lightweight, production-ready Model Context Protocol (MCP) server giving AI agents native Unsplash image search with clean structured metadata.",
+    },
+    category: "agent-mcp",
+    year: "2025–2026",
+    metric: "240★ · Python MCP",
+    featured: true,
+    visualType: "mcp",
+    repoUrl: "https://github.com/hellokaton/unsplash-mcp-server",
+    stack: ["Python", "MCP Protocol", "FastMCP", "Unsplash API"],
+  },
+  {
+    id: "namesage",
+    title: "NameSage",
+    subtitle: {
+      zh: "新野蛮主义风格的 AI 中文取名应用",
+      en: "Culturally Authentic AI Chinese Name Generator",
+    },
+    description: {
+      zh: "帮助海外用户获得兼具文化意涵与音韵美感的中文名字，结合 DeepSeek 推理与醒目的新野蛮主义暗黑网格视觉，已服务 12,000+ 用户。",
+      en: "Helps non-native speakers discover culturally meaningful Chinese names powered by DeepSeek, dressed in a sharp dark-grid Neobrutalist aesthetic.",
+    },
+    category: "ai-product",
+    year: "2025",
+    metric: "49★ · 12k+ Users",
+    featured: true,
+    image: "/images/namesage_hero.png",
+    liveUrl: "https://namesage.hellokaton.me",
+    repoUrl: "https://github.com/hellokaton/namesage",
+    stack: ["Next.js", "AI SDK", "DeepSeek", "Neobrutalism"],
+  },
+  {
+    id: "just-icon",
+    title: "just-icon",
+    subtitle: {
+      zh: "Go 编写的 AI 图标生成命令行工具",
+      en: "AI-Powered Icon Generation CLI in Go",
+    },
+    description: {
+      zh: "单文件二进制 CLI 工具，在终端用自然语言直接生成并导出多尺寸应用图标资产，无缝嵌入现代前端与移动端开发流。",
+      en: "A fast single-binary Go CLI that generates and exports multi-resolution app icons directly from your terminal using generative AI.",
+    },
+    category: "dev-tool",
+    year: "2025",
+    metric: "144★ · Go CLI",
+    featured: false,
+    visualType: "cli",
+    repoUrl: "https://github.com/hellokaton/just-icon",
+    stack: ["Go", "CLI", "AI Image Gen"],
+  },
+  {
+    id: "yingshu",
+    title: "荧数 Yingshu",
+    subtitle: {
+      zh: "社交媒体粉丝里程碑动画工坊",
+      en: "Social Follower Milestone Animation Studio",
+    },
+    description: {
+      zh: "为创作者快速生成高质感粉丝破千/破万庆祝动效视频与卡片，支持彩蛋、星星、烟花等多种物理粒子预设与自定义品牌配置。",
+      en: "A dark-mode motion studio helping creators craft celebratory follower milestone animations with confetti, starfield, and firework presets.",
+    },
+    category: "ai-product",
+    year: "2025",
+    metric: "Live Studio",
+    featured: false,
+    image: "/images/yingshu_hero.png",
+    liveUrl: "https://yingshu.hellokaton.me",
+    stack: ["Next.js", "Canvas Confetti", "Motion"],
+  },
+  {
+    id: "bioify",
+    title: "Bioify",
+    subtitle: {
+      zh: "多平台 AI 社交简介定制工作台",
+      en: "AI Social Bio & Profile Studio",
+    },
+    description: {
+      zh: "支持 X、Instagram、TikTok 等多平台语气的 AI 个人简介生成与实时档案预览工具，所见即所得打磨个人第一印象。",
+      en: "An AI bio studio for X, Instagram, and TikTok featuring real-time profile card previews and multi-tone generation.",
+    },
+    category: "ai-product",
+    year: "2025",
+    metric: "Live Product",
+    featured: false,
+    image: "/images/bioify_hero.png",
+    liveUrl: "https://bioify.co",
+    stack: ["Next.js", "Hono", "AI SDK", "shadcn/ui"],
+  },
+  {
+    id: "text-polish",
+    title: "Text Polish Extension",
+    subtitle: {
+      zh: "WXT 划词 AI 翻译与润色 Chrome 扩展",
+      en: "Inline AI Text Polish Chrome Extension",
+    },
+    description: {
+      zh: "基于 WXT 与 shadcn/ui 构建的极简浏览器扩展，选中任意网页文本即刻唤出悬浮菜单完成翻译、解释或一键润色复制。",
+      en: "A sleek Chrome extension built with WXT and shadcn/ui — select any text on the web to translate, explain, or polish via a floating popover.",
+    },
+    category: "dev-tool",
+    year: "2025",
+    metric: "114★ · Chrome Ext",
+    featured: false,
+    image: "/images/text_polish.jpg",
+    repoUrl: "https://github.com/hellokaton/text-polish-chrome-extension",
+    stack: ["WXT", "TypeScript", "shadcn/ui", "React"],
+  },
+  {
+    id: "remove-bg",
+    title: "Remove BG",
+    subtitle: {
+      zh: "一键 AI 去除图片背景应用",
+      en: "One-Click AI Background Removal App",
+    },
+    description: {
+      zh: "轻量极速的在线智能抠图工具，零门槛拖放即得透明底 PNG，面向电商与创作者高频工作流。",
+      en: "Fast, zero-friction AI background removal web app engineered for instant transparent PNG exports.",
+    },
+    category: "ai-product",
+    year: "2025",
+    metric: "94★ · Live App",
+    featured: false,
+    image: "/images/game_copycat_sweetpop.png",
+    liveUrl: "https://rmbg.hellokaton.me",
+    repoUrl: "https://github.com/hellokaton/remove-bg",
+    stack: ["Next.js", "TypeScript", "AI Vision"],
+  },
+  {
+    id: "nes-ascii-app",
+    title: "NES ASCII Generator",
+    subtitle: {
+      zh: "复古 8-bit 风格 AI 字符画生成器",
+      en: "Retro 8-bit AI ASCII Art Generator",
+    },
+    description: {
+      zh: "结合 NES.css 像素美学与 AI 生成能力，将任意文案一键转为适合代码注释、终端横幅与社交分享的艺术字符画。",
+      en: "Transforms plain text into crisp multi-style ASCII artwork with NES.css aesthetics and AI-assisted composition.",
+    },
+    category: "dev-tool",
+    year: "2025",
+    metric: "Live + Video",
+    featured: false,
+    video: "https://static.hellokaton.me/video/nes_app.mp4",
+    liveUrl: "https://nes-ascii-app.vercel.app",
+    repoUrl: "https://github.com/hellokaton/nes-ascii-app",
+    stack: ["Nuxt", "NES.css", "AI SDK"],
+  },
+  {
+    id: "blade",
+    title: "Blade Framework",
+    subtitle: {
+      zh: "轻量、优雅、高性能的 Java Web MVC 框架",
+      en: "Lightning-Fast & Elegant Java MVC Framework",
+    },
+    description: {
+      zh: "基于 Netty 打造的零侵入轻量级 Java MVC 框架，无需复杂 XML 配置即可开箱构建高性能 Web 服务，收获全球开发者 5,866+ Stars。",
+      en: "A minimalist, Netty-powered Java MVC web framework engineered for speed and elegance — loved by developers with 5,866+ GitHub stars.",
+    },
+    category: "oss",
+    year: "2015–2024",
+    metric: "5,866★ · Java OSS",
+    featured: false,
+    visualType: "blade",
+    repoUrl: "https://github.com/lets-blade/blade",
+    stack: ["Java", "Netty", "MVC", "Open Source"],
+  },
+  {
+    id: "tale",
+    title: "Tale Blog Engine",
+    subtitle: {
+      zh: "基于 Blade 的极简独立博客系统",
+      en: "Minimalist Java Blog Engine Built on Blade",
+    },
+    description: {
+      zh: "使用自研 Blade 框架与 SQLite 打造的独立博客引擎，极低内存占用、优雅主题体系，累计收获 4,801+ Stars。",
+      en: "A lightweight, self-hosted Java blog engine powered by Blade and SQLite, earning 4,801+ GitHub stars across the developer community.",
+    },
+    category: "oss",
+    year: "2017–2023",
+    metric: "4,801★ · Java OSS",
+    featured: false,
+    image: "/images/anima.png",
+    repoUrl: "https://github.com/otale/tale",
+    stack: ["Java", "Blade", "SQLite", "Markdown"],
+  },
+];
+
+export const OSS_LEDGER: OssRepoItem[] = [
+  {
+    fullName: "lets-blade/blade",
+    url: "https://github.com/lets-blade/blade",
+    stars: 5866,
+    forks: 1218,
+    summary: {
+      zh: "基于 Netty 的轻量高性能 Java MVC Web 框架",
+      en: "Lightning-fast, minimalist MVC web framework for Java",
+    },
+    languages: [
+      { name: "Java", pct: 94, color: "#b07219" },
+      { name: "HTML", pct: 6, color: "#e34c26" },
+    ],
+    era: "OSS Flagship",
+  },
+  {
+    fullName: "otale/tale",
+    url: "https://github.com/otale/tale",
+    stars: 4801,
+    forks: 1620,
+    summary: {
+      zh: "基于 Blade 构建的优雅轻量级独立博客系统",
+      en: "Elegant, low-footprint self-hosted Java blog engine",
+    },
+    languages: [
+      { name: "Java", pct: 76, color: "#b07219" },
+      { name: "JavaScript", pct: 16, color: "#f1e05a" },
+      { name: "CSS", pct: 8, color: "#563d7c" },
+    ],
+    era: "OSS Flagship",
+  },
+  {
+    fullName: "hellokaton/java-bible",
+    url: "https://github.com/hellokaton/java-bible",
+    stars: 2951,
+    forks: 651,
+    summary: {
+      zh: "系统化后端架构、IoC/AOP、设计模式与 Linux 工程笔记",
+      en: "Structured systems engineering, design patterns & Linux notes",
+    },
+    languages: [{ name: "Markdown", pct: 100, color: "#7b8cff" }],
+    era: "Knowledge",
+  },
+  {
+    fullName: "hellokaton/30-seconds-of-java8",
+    url: "https://github.com/hellokaton/30-seconds-of-java8",
+    stars: 2392,
+    forks: 422,
+    summary: {
+      zh: "30 秒速查函数式编程与现代 Java 精选代码片段集",
+      en: "Curated 30-second modern Java functional code snippets",
+    },
+    languages: [{ name: "Java", pct: 100, color: "#b07219" }],
+    era: "Knowledge",
+  },
+  {
+    fullName: "hellokaton/oh-my-email",
+    url: "https://github.com/hellokaton/oh-my-email",
+    stars: 728,
+    forks: 215,
+    summary: {
+      zh: "极简流式 API 的 Java 邮件发送组件库",
+      en: "Minimalist fluent-API Java email library with template support",
+    },
+    languages: [{ name: "Java", pct: 100, color: "#b07219" }],
+    era: "Library",
+  },
+  {
+    fullName: "hellokaton/china-ranking",
+    url: "https://github.com/hellokaton/china-ranking",
+    stars: 312,
+    forks: 22,
+    summary: {
+      zh: "每日自动更新的中国区 GitHub 真实开发者排行榜",
+      en: "Daily-updated ranking of real Chinese GitHub developers",
+    },
+    languages: [
+      { name: "Astro", pct: 68, color: "#ff5a03" },
+      { name: "TypeScript", pct: 32, color: "#3178c6" },
+    ],
+    era: "2025–2026",
+  },
+  {
+    fullName: "hellokaton/unsplash-mcp-server",
+    url: "https://github.com/hellokaton/unsplash-mcp-server",
+    stars: 240,
+    forks: 25,
+    summary: {
+      zh: "面向 Claude / Cursor / Codex 的 Unsplash 图片检索 MCP Server",
+      en: "Model Context Protocol server for Unsplash image search",
+    },
+    languages: [{ name: "Python", pct: 100, color: "#3572a5" }],
+    era: "AI / MCP",
+  },
+  {
+    fullName: "hellokaton/just-icon",
+    url: "https://github.com/hellokaton/just-icon",
+    stars: 144,
+    forks: 8,
+    summary: {
+      zh: "Go 编写的 AI 图标生成命令行工具",
+      en: "AI-powered icon generation CLI built in Go",
+    },
+    languages: [{ name: "Go", pct: 100, color: "#00add8" }],
+    era: "AI / CLI",
+  },
+];
+
+export const TIMELINE: TimelineEra[] = [
+  {
+    period: "2024 — NOW",
+    badge: { zh: "AI NATIVE ERA", en: "AI NATIVE ERA" },
+    title: {
+      zh: "AI Native Builder · Agent Harness 与独立产品矩阵",
+      en: "AI Native Builder · Agent Harnesses & Product Matrix",
+    },
+    summary: {
+      zh: "全面转向 AI 原生工程范式：以多 Agent 编排、MCP 协议、Agent Skills 与自动化验证管线重构软件交付速度，近一年创下 34,888+ 工程提交。",
+      en: "Fully transitioned into agentic software engineering — orchestrating multi-agent harnesses, MCP servers, Agent Skills, and shipping AI-native products at 34.8k+ annual contribution velocity.",
+    },
+    highlights: [
+      {
+        zh: "构建 Artifox（artifox.app），面向创作者与个人品牌的 AI 图像视频工作台",
+        en: "Built Artifox (artifox.app), an AI image & video studio for creators and personal brands",
+      },
+      {
+        zh: "开源 game-copycat（Agent Skill）、unsplash-mcp-server（240★）、just-icon（144★）、y2k-agent-themes 等新一代 AI 生态工具",
+        en: "Shipped open-source AI tooling: game-copycat (Agent Skill), unsplash-mcp-server (240★), just-icon (144★) & y2k-agent-themes",
+      },
+      {
+        zh: "在 X（11.9k+）与小红书（14k+，Veo 视觉实验）持续公开分享 AI 产品与工程实践",
+        en: "Sharing AI product notes, agent workflows, and generative visual craft in public across X (11.9k+) & Xiaohongshu (14k+)",
+      },
+    ],
+  },
+  {
+    period: "2016 — 2023",
+    badge: { zh: "OPEN SOURCE & CREATOR", en: "OPEN SOURCE & CREATOR" },
+    title: {
+      zh: "24,000+ Stars 开源作者与技术内容创作者",
+      en: "24,000+ Stars Open-Source Author & Educator",
+    },
+    summary: {
+      zh: "长期深耕开发者基础设施与开源社区，以极简优雅的 API 设计哲学打造多个千星级项目，并通过视频教程陪伴数万名工程师成长。",
+      en: "Crafted minimalist developer frameworks and libraries with over 24,000 cumulative GitHub stars while mentoring tens of thousands of engineers through video courses.",
+    },
+    highlights: [
+      {
+        zh: "创作 Java MVC 框架 Blade（5,866★）与独立博客引擎 Tale（4,801★）",
+        en: "Created Blade MVC framework (5,866★) and Tale self-hosted blog engine (4,801★)",
+      },
+      {
+        zh: "开源 java-bible（2.9k★）、30-seconds-of-java8（2.4k★）、oh-my-email（728★）、anima（230★）等 80+ 原创仓",
+        en: "Published 80+ original repos including java-bible (2.9k★), 30-seconds-of-java8 (2.4k★), oh-my-email (728★) & anima (230★)",
+      },
+      {
+        zh: "YouTube 技术频道（@hellokaton）积累 20,000+ 开发者订阅",
+        en: "Grew YouTube developer education channel (@hellokaton) to 20,000+ subscribers",
+      },
+    ],
+  },
+  {
+    period: "SYSTEMS FOUNDATION",
+    badge: { zh: "HIGH-SCALE ARCHITECTURE", en: "HIGH-SCALE ARCHITECTURE" },
+    title: {
+      zh: "高并发金融交易、十万商户财税 SaaS 与开放平台架构",
+      en: "High-Concurrency Financial, Tax SaaS & Open Platform Systems",
+    },
+    summary: {
+      zh: "在真实高并发商业生产环境中锤炼出的底层架构功底，是今天能把 AI Agent 从玩具推进到生产级可靠系统的根基。",
+      en: "Battle-tested production architecture from high-stakes financial and enterprise SaaS — the foundation behind turning AI agents from demos into reliable production systems.",
+    },
+    highlights: [
+      {
+        zh: "设计金融交易核心系统架构，历经百万级高并发流量考验",
+        en: "Architected financial trading core systems handling million-scale concurrent traffic",
+      },
+      {
+        zh: "主导财税 SaaS 平台研发，稳定服务超 100,000 家企业商户开票与税务流转",
+        en: "Led engineering for a finance & tax SaaS platform serving 100,000+ business merchants",
+      },
+      {
+        zh: "搭建企业级集成开放平台，实现复杂多方接口的统一治理与高可用对接",
+        en: "Built unified enterprise open platforms standardizing complex multi-party API integrations",
+      },
+    ],
+  },
+];
