@@ -8,7 +8,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { copyToClipboard } from "@/components/motion-primitives";
 import { useVisualWorld } from "@/components/style-provider";
 import { PROFILE } from "@/data/profile";
@@ -23,6 +23,10 @@ export function AgentMarkdownView({ locale }: { locale: "zh" | "en" }) {
   const [source, setSource] = useState<"mirror" | "llms">("mirror");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const zh = locale === "zh";
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   const content =
     source === "mirror" ? buildMarkdownMirror(locale) : buildLlmsTxt();
