@@ -1,0 +1,786 @@
+---
+import {
+  OSS_LEDGER,
+  PROFILE,
+  PROJECTS,
+  type ProjectCategory,
+} from "@/data/profile";
+import type { ContributionDay, GithubTelemetry } from "@/lib/github";
+
+interface Props {
+  locale: "zh" | "en";
+  telemetry: GithubTelemetry;
+  isRoot?: boolean;
+}
+
+const { locale, telemetry, isRoot = false } = Astro.props;
+const zh = locale === "zh";
+
+const ATELIER_SCREENS = [
+  { id: "artifox", label: "Artifox", image: "/images/artifox_hero.webp" },
+  {
+    id: "y2k-agent-themes",
+    label: "Y2K Themes",
+    image: "/images/y2k_themes_hero.webp",
+  },
+  {
+    id: "china-ranking",
+    label: "China Ranking",
+    image: "/images/ranking_hero.webp",
+  },
+] as const;
+
+const SELECTED_IDS = [
+  "artifox",
+  "y2k-agent-themes",
+  "china-ranking",
+  "namesage",
+  "bioify",
+  "yingshu",
+] as const;
+
+const CURATED_OSS_ORDER = [
+  "hellokaton/unsplash-mcp-server",
+  "hellokaton/china-ranking",
+  "hellokaton/just-icon",
+  "lets-blade/blade",
+  "otale/tale",
+  "hellokaton/30-seconds-of-java8",
+] as const;
+
+const CATEGORY_BADGE: Record<ProjectCategory, { zh: string; en: string }> = {
+  "ai-product": { zh: "AI 产品", en: "AI Product" },
+  "agent-mcp": { zh: "Agent & MCP", en: "Agent & MCP" },
+  "dev-tool": { zh: "开发工具", en: "DevTool" },
+  oss: { zh: "开源经典", en: "OSS" },
+};
+
+const selectedCards = SELECTED_IDS.map((id) =>
+  PROJECTS.find((p) => p.id === id),
+).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const curatedOss = CURATED_OSS_ORDER.map((fullName) =>
+  OSS_LEDGER.find((r) => r.fullName === fullName),
+).filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+const days = telemetry.days.slice(-364);
+const weeks: ContributionDay[][] = [];
+for (let i = 0; i < days.length; i += 7) {
+  weeks.push(days.slice(i, i + 7));
+}
+
+const starsK = `${Math.floor(telemetry.totalStars / 1000)}K+`;
+const commitsFull = telemetry.contributions12m.toLocaleString();
+const homeBaseHref = isRoot ? "/" : `/${locale}/`;
+const projectsBaseHref = `/${locale}/projects/`;
+
+const STACK_ITEMS = [
+  { label: "Astro 7", kind: "astro" },
+  { label: "TypeScript", kind: "ts" },
+  { label: "Three.js PBR", kind: "three" },
+  { label: "Claude Code", kind: "claude" },
+  { label: "MCP Protocol", kind: "mcp" },
+  { label: "Open Source 24k★", kind: "github" },
+  { label: "Agent Skills", kind: "claude" },
+  { label: "Tailwind v4", kind: "astro" },
+] as const;
+---
+
+<main id="atelier-root" data-locale={locale}>
+  <div
+    id="atelier-main-shell"
+    class="relative bg-[var(--bg)] text-[var(--fg)] min-h-dvh pb-24 sm:pb-28"
+  >
+    <div class="mx-auto max-w-[1120px] grid grid-cols-1 sm:grid-cols-[30px_1fr_30px] border-x border-[var(--border)]">
+      <div
+        aria-hidden="true"
+        class="hidden sm:block hatched-rail border-r border-[var(--border)]"
+      />
+
+      <div class="min-w-0 bg-[var(--bg)]">
+        {/* Unified Header */}
+        <header class="h-14 px-4 sm:px-9 border-b border-[var(--border)] flex items-center justify-between gap-2 bg-[var(--bg)]/88 backdrop-blur-md">
+          <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+            <a
+              href={homeBaseHref}
+              data-base-href={homeBaseHref}
+              class="inline-flex items-center gap-2 text-xs font-semibold tracking-tight text-[var(--fg)] shrink-0"
+            >
+              <img
+                src="/hi-avatar.webp"
+                alt={PROFILE.name}
+                width={24}
+                height={24}
+                decoding="async"
+                class="size-6 rounded-[4px] object-cover border border-[var(--border-strong)]"
+              />
+              <span class="font-mono tracking-tight">hellokaton</span>
+            </a>
+
+            <nav
+              aria-label="Primary"
+              class="hidden md:flex items-center gap-4 text-xs text-[var(--fg-muted)]"
+            >
+              <a
+                href={projectsBaseHref}
+                data-base-href={projectsBaseHref}
+                class="py-2 transition-colors hover:text-[var(--fg)]"
+              >
+                {zh ? "作品" : "Work"}
+              </a>
+              <a
+                href="#telemetry"
+                class="py-2 hover:text-[var(--fg)] transition-colors"
+              >
+                {zh ? "数据" : "Pulse"}
+              </a>
+              <a
+                href="#oss"
+                class="py-2 hover:text-[var(--fg)] transition-colors"
+              >
+                {zh ? "开源" : "OSS"}
+              </a>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              data-open-cmdk
+              aria-label={zh ? "搜索" : "Search"}
+              class="sm:hidden size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] active:scale-[0.97] cursor-pointer"
+            >
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+
+            <button
+              type="button"
+              data-open-cmdk
+              class="hidden sm:inline-flex items-center justify-between w-[200px] h-8 px-3 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <span class="inline-flex items-center gap-2">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>{zh ? "搜索作品或命令..." : "Search artifacts..."}</span>
+              </span>
+              <kbd class="font-mono text-xs text-[var(--fg-subtle)]">⌘K</kbd>
+            </button>
+
+            <button
+              type="button"
+              data-toggle-agent
+              aria-label={zh ? "切换 Agent Markdown 视图" : "Switch to Agent Markdown view"}
+              title={zh ? "切换 Agent Markdown / llms.txt 视图 (M)" : "Agent Markdown / llms.txt (M)"}
+              class="inline-flex items-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--accent)] active:scale-[0.97] transition-all cursor-pointer"
+            >
+              <svg class="size-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+              <span class="hidden sm:inline">llms.txt</span>
+            </button>
+
+            <nav
+              aria-label="Language"
+              class="inline-flex items-center p-0.5 h-8 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs"
+            >
+              <a
+                href="/zh/"
+                data-base-href="/zh/"
+                aria-current={zh ? "page" : undefined}
+                class={`px-2 h-full inline-flex items-center rounded-[3px] transition-colors ${
+                  zh
+                    ? "bg-[var(--surface-alt)] text-[var(--fg)] font-semibold"
+                    : "text-[var(--fg-subtle)] hover:text-[var(--fg)]"
+                }`}
+              >
+                中
+              </a>
+              <a
+                href="/en/"
+                data-base-href="/en/"
+                aria-current={!zh ? "page" : undefined}
+                class={`px-2 h-full inline-flex items-center rounded-[3px] transition-colors ${
+                  !zh
+                    ? "bg-[var(--surface-alt)] text-[var(--fg)] font-semibold"
+                    : "text-[var(--fg-subtle)] hover:text-[var(--fg)]"
+                }`}
+              >
+                EN
+              </a>
+            </nav>
+          </div>
+        </header>
+
+        {/* 01 · Editorial Serif-Accented Split Hero + Instant-Paint Monitor → Seamless 3D Upgrade */}
+        <section class="px-4 sm:px-9 py-10 sm:py-16 border-b border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono text-xs text-[var(--accent)]">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                <span data-scramble="AI NATIVE ATELIER · @hellokaton">
+                  AI NATIVE ATELIER · @hellokaton
+                </span>
+              </span>
+            </div>
+
+            <h1 class="text-[28px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-[1.18] text-[var(--fg)]">
+              {
+                zh ? (
+                  <>
+                    代码归于无限，
+                    <br />用
+                    <span class="font-serif italic font-normal text-[var(--accent)] mx-1.5">
+                      Taste
+                    </span>
+                    雕刻下一代造物。
+                  </>
+                ) : (
+                  <>
+                    Code is infinite.
+                    <br />
+                    Sculpting what&apos;s next with{" "}
+                    <span class="font-serif italic font-normal text-[var(--accent)]">
+                      taste
+                    </span>
+                    .
+                  </>
+                )
+              }
+            </h1>
+
+            <p class="text-sm sm:text-[15px] leading-[1.76] text-[var(--fg-muted)] max-w-[46ch]">
+              {
+                zh
+                  ? "我是 Katon。24k+ GitHub Stars 开源作者，正用多 Agent 编排持续交付有品味的 AI 产品、Skills 与开源基础设施。"
+                  : "I'm Katon—24k+ GitHub stars in open source, now orchestrating autonomous agents to ship opinionated AI products, Skills, and developer tools."
+              }
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <div class="magnetic-cta">
+                <a
+                  href={projectsBaseHref}
+                  data-base-href={projectsBaseHref}
+                  class="group inline-flex items-center gap-1.5 h-10 px-4 rounded-[4px] bg-[var(--cta-bg)] text-[var(--cta-fg)] text-xs font-semibold hover:opacity-90 active:scale-[0.97] transition-transform"
+                >
+                  {zh ? "浏览全部作品" : "Explore Work"}
+                  <svg class="size-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                class="inline-flex items-center gap-1.5 h-10 px-4 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] text-xs font-medium text-[var(--fg)] hover:bg-[var(--surface-alt)] transition-colors"
+              >
+                <svg class="size-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                {zh ? "联系我" : "Get in touch"}
+              </a>
+              <a
+                href="https://github.com/hellokaton"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="size-10 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-4"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </a>
+              <a
+                href="https://x.com/hellokaton"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                class="size-10 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-3.5"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-2.5">
+            <div id="hero-3d-stage" class="relative w-full h-[245px] sm:h-[325px]">
+              {/* Instant 0ms SSR Monitor Underlay (LCP paints immediately with zero JS wait) */}
+              <div
+                id="hero-monitor-underlay"
+                class="absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-300 opacity-100"
+              >
+                <div class="relative w-[84%] max-w-[410px] rounded-[5px] p-[5px] bg-[#22201e] border border-[var(--border-strong)] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65)]">
+                  <span
+                    aria-hidden="true"
+                    class="absolute -top-[1.5px] left-3 right-3 h-[2px] rounded-full bg-[var(--accent)]"
+                  />
+                  <div class="aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-zinc-950">
+                    <img
+                      id="hero-screen-img"
+                      src="/images/artifox_hero.webp"
+                      alt="Artifox"
+                      width={800}
+                      height={500}
+                      fetchpriority="high"
+                      decoding="sync"
+                      class="size-full object-cover"
+                    />
+                  </div>
+                </div>
+                <div class="w-7 h-5 bg-gradient-to-b from-zinc-500/70 to-zinc-600/80" />
+                <div class="w-28 h-1.5 rounded-[2px] bg-zinc-500/70 shadow-md" />
+              </div>
+
+              {/* Interactive WebGL 3D Monitor mount target (fades in smoothly after load or on first hover/drag) */}
+              <div
+                id="hero-3d-mount"
+                role="img"
+                aria-label="Interactive 3D hardware display showcasing Katon's live products — drag to orbit"
+                class="absolute inset-0 w-full h-full select-none touch-pan-y cursor-grab active:cursor-grabbing transition-opacity duration-300 opacity-0"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              {
+                ATELIER_SCREENS.map((s, idx) => (
+                  <button
+                    type="button"
+                    data-screen-image={s.image}
+                    data-screen-label={s.label}
+                    class={`h-7 px-3 rounded-[4px] font-mono text-xs border active:scale-[0.97] transition-colors cursor-pointer ${
+                      idx === 0
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))
+              }
+              <span class="font-mono text-xs text-[var(--fg-subtle)] pl-1">
+                {zh ? "拖拽旋转 3D" : "Drag to orbit"}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* Core Engineering Stack Marquee */}
+        <section
+          aria-label="Core engineering stack"
+          class="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]/50 py-3"
+          style="mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);"
+        >
+          <div class="animate-marquee gap-8 pr-8">
+            {
+              [0, 1].map(() => (
+                <div class="flex items-center gap-8 shrink-0">
+                  {STACK_ITEMS.map(({ label, kind }) => (
+                    <span class="inline-flex items-center gap-2 font-mono text-xs text-[var(--fg-muted)] whitespace-nowrap">
+                      {kind === "astro" && (
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-3.5 text-[var(--accent)] shrink-0"><path d="M8.3 20.4c-1-.9-1.3-2.9-.9-4.3.7.9 1.7 1.2 2.8 1.3 1.6.2 3.2.1 4.7-.6.2-.1.3-.2.5-.3.4 1.1.3 2.2-.3 3.1-.7.9-1.8 1.5-2.8 2.1-.6.3-1.2.7-1.6 1.3-.8-1-1.6-1.8-2.4-2.6zm-4.1-3.8L9.1 2.7c.2-.5.6-.7 1.1-.7h3.6c.5 0 .9.2 1.1.7l4.9 13.9c-1.8-1-3.8-1.6-5.9-1.9l-1.7-5.6c-.1-.2-.3-.2-.4 0l-1.7 5.6c-2.1.3-4.1.9-5.9 1.9z"/></svg>
+                      )}
+                      {kind === "ts" && (
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-3.5 text-[var(--accent)] shrink-0"><path d="M2 2h20v20H2V2zm10.8 10.6h2.7v-1.7H8.4v1.7h2.7v7.5h1.7v-7.5zm6.5 4.8c0-1.6-1-2.3-2.6-2.9l-.6-.2c-.8-.3-1.2-.6-1.2-1.1 0-.6.5-1 1.3-1 .8 0 1.3.3 1.7 1l1.3-.9c-.6-1.1-1.6-1.7-3-1.7-1.8 0-3 1.1-3 2.7 0 1.4.8 2.2 2.5 2.8l.6.2c.9.3 1.3.7 1.3 1.3 0 .7-.6 1.1-1.5 1.1-1 0-1.6-.4-2-1.2l-1.4.8c.6 1.3 1.7 2 3.4 2 2 0 3.2-1.1 3.2-2.8z"/></svg>
+                      )}
+                      {kind === "three" && (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" class="size-3.5 text-[var(--accent)] shrink-0"><path d="M4 4l16 4.5L8.5 20 4 4z"/><path d="M12 6.2L6.3 12l5.8 1.6L12 6.2z"/></svg>
+                      )}
+                      {kind === "claude" && (
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-3.5 text-[var(--accent)] shrink-0"><path d="M12 2l1.8 6.9L20.5 6l-4.9 5.2L22 14l-7 1.2 2.1 6.8L12 17.1 6.9 22 9 15.2 2 14l6.4-2.8L3.5 6l6.7 2.9L12 2z"/></svg>
+                      )}
+                      {kind === "mcp" && (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-3.5 text-[var(--accent)] shrink-0"><path d="M4 14l6-6a3 3 0 0 1 4.2 4.2L9 17.5"/><path d="M9 19l6.5-6.5a3 3 0 0 1 4.2 4.2L14 22"/><path d="M14 4l6 6"/></svg>
+                      )}
+                      {kind === "github" && (
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-3.5 text-[var(--accent)] shrink-0"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                      )}
+                      <span>{label}</span>
+                    </span>
+                  ))}
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        {/* 02 · 6-Card Curated Visual Gallery (3×2 Balanced Grid) */}
+        <section
+          id="artifacts"
+          class="cv-auto px-4 sm:px-9 py-10 border-b border-[var(--border)] space-y-5"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-0.5">
+              <h2 class="font-mono text-xs tracking-wider text-[var(--fg-subtle)]">
+                SELECTED ARTIFACTS
+              </h2>
+              <p class="text-xs text-[var(--fg-muted)]">
+                {
+                  zh
+                    ? "精选 6 件最具视觉与工程代表性的 AI 产品、Agent Skills 与工具"
+                    : "6 visually selected AI products, Agent Skills, and developer tools"
+                }
+              </p>
+            </div>
+            <a
+              href={projectsBaseHref}
+              data-base-href={projectsBaseHref}
+              class="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors shrink-0"
+            >
+              {zh ? `全部 ${PROJECTS.length} 件` : `All ${PROJECTS.length}`}
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {
+              selectedCards.map((item) => {
+                const badge = CATEGORY_BADGE[item.category];
+                return (
+                  <div
+                    data-tilt
+                    class="spotlight-card group specular-card rounded-[6px] hover:border-[var(--border-strong)]"
+                  >
+                    <a
+                      href={item.liveUrl || item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="block p-3.5 space-y-3"
+                    >
+                      <div class="aspect-[16/10] w-full overflow-hidden rounded-[3px] border border-[var(--border)] bg-zinc-950">
+                        {item.image && (
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            width={640}
+                            height={400}
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
+                            class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        )}
+                      </div>
+                      <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <h3 class="text-sm font-semibold text-[var(--fg)] truncate">
+                            {item.title}
+                          </h3>
+                          <span class="px-1.5 py-0.5 rounded-[3px] border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono text-xs text-[var(--accent)] shrink-0">
+                            {badge[locale]}
+                          </span>
+                        </div>
+                        <p class="text-xs leading-relaxed text-[var(--fg-muted)] line-clamp-2">
+                          {item.subtitle[locale]}
+                        </p>
+                      </div>
+                    </a>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </section>
+
+        {/* 03 · Interactive 52-Week GitHub Heatmap (Compact Zero-React Markup) */}
+        <section id="telemetry" class="cv-auto border-b border-[var(--border)]">
+          <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] border-b border-[var(--border)]">
+            <div class="px-6 py-6 flex items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--fg)] tabular">
+                  {starsK}
+                </div>
+                <div class="font-mono text-xs text-[var(--fg-subtle)]">
+                  {zh ? "GitHub 累计开源 Stars" : "Cumulative GitHub Stars"}
+                </div>
+              </div>
+              <span class="size-9 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] inline-flex items-center justify-center shrink-0">
+                <svg class="size-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+            </div>
+
+            <div class="px-6 py-6 flex items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--fg)] tabular">
+                  {commitsFull}
+                </div>
+                <div class="font-mono text-xs text-[var(--fg-subtle)]">
+                  {zh ? "近 12 个月工程提交" : "12-Month Contributions"}
+                </div>
+              </div>
+              <span class="size-9 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] inline-flex items-center justify-center shrink-0">
+                <svg class="size-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/></svg>
+              </span>
+            </div>
+
+            <div class="px-6 py-6 flex items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--fg)] tabular">
+                  46K+
+                </div>
+                <div class="font-mono text-xs text-[var(--fg-subtle)]">
+                  {zh ? "X · YouTube · 小红书" : "X · YouTube · XHS Reach"}
+                </div>
+              </div>
+              <span class="size-9 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] inline-flex items-center justify-center shrink-0">
+                <svg class="size-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-9 py-6 bg-[var(--surface)]/55 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div class="inline-flex items-center gap-2 font-mono text-[var(--fg)]">
+                <svg class="size-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+                <span id="hm-readout">
+                  {
+                    zh
+                      ? "过去 52 周真实贡献热力图 · 悬停查看单日"
+                      : "52-Week Contribution Graph · Hover any day"
+                  }
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  id="hm-peaks-btn"
+                  type="button"
+                  aria-pressed="false"
+                  class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] font-mono text-xs active:scale-[0.97] transition-colors cursor-pointer"
+                >
+                  <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                  <span>{zh ? "高产爆发日" : "Peak Bursts"}</span>
+                </button>
+
+                <div class="hidden sm:flex items-center gap-1.5 font-mono text-xs text-[var(--fg-subtle)]">
+                  <span>{zh ? "少" : "Less"}</span>
+                  {
+                    ([0, 1, 2, 3, 4] as const).map((lvl) => (
+                      <span
+                        class="size-2.5 rounded-[2px] inline-block border border-[var(--border)]"
+                        style={`background-color: var(--heat-${lvl});`}
+                      />
+                    ))
+                  }
+                  <span>{zh ? "多" : "More"}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto pb-1">
+              <div
+                id="hm-grid"
+                role="img"
+                aria-label="52-week GitHub contribution heatmap"
+                class="hm-grid"
+                style={`grid-template-columns: repeat(${weeks.length}, minmax(0, 1fr));`}
+              >
+                {
+                  weeks.map((week) => (
+                    <div class="hm-col">
+                      {week.map((day) => (
+                        <button
+                          type="button"
+                          class="hm-cell"
+                          data-l={day.level}
+                          data-d={day.date}
+                          data-c={day.count}
+                          aria-label={`${day.date}: ${day.count}`}
+                        />
+                      ))}
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 04 · Curated 2-Chapter Open-Source Ledger */}
+        <section id="oss" class="cv-auto">
+          <div class="px-4 sm:px-9 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-mono text-xs tracking-wider text-[var(--fg-subtle)]">
+                OPEN SOURCE · 24K+ STARS
+              </h2>
+              <p class="mt-0.5 text-xs text-[var(--fg-muted)]">
+                {
+                  zh
+                    ? "前沿 AI / MCP 工具链与十年千星底层开源代表作"
+                    : "AI-era MCP & CLI tooling alongside foundational high-star open source"
+                }
+              </p>
+            </div>
+            <a
+              href="https://github.com/hellokaton"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] shrink-0"
+            >
+              GitHub
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+
+          <div class="divide-y divide-[var(--border)]">
+            {
+              curatedOss.map((repo) => (
+                <div class="spotlight-card">
+                  <div class="group px-4 sm:px-9 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0 flex-1"
+                    >
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-mono text-sm font-medium text-[var(--fg)] group-hover:underline underline-offset-4">
+                          {repo.fullName}
+                        </span>
+                        <span class="px-1.5 py-0.5 rounded-[3px] border border-[var(--border)] bg-[var(--surface-alt)] font-mono text-[11px] text-[var(--fg-muted)]">
+                          {repo.era}
+                        </span>
+                      </div>
+                      <span class="text-xs text-[var(--fg-muted)] truncate">
+                        {repo.summary[locale]}
+                      </span>
+                    </a>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <button
+                        type="button"
+                        data-clone-repo={repo.fullName}
+                        title={zh ? "复制 git clone 命令" : "Copy git clone command"}
+                        class="inline-flex items-center gap-1 h-7 px-2 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] active:scale-[0.97] transition-all cursor-pointer"
+                      >
+                        <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span>clone</span>
+                      </button>
+
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent)] tabular min-w-[68px] justify-end"
+                      >
+                        ★ {repo.stars.toLocaleString()}
+                        <svg class="size-3.5 text-[var(--fg-subtle)] group-hover:text-[var(--fg)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        {/* Unified Footer */}
+        <footer
+          id="contact"
+          class="px-4 sm:px-9 py-8 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--bg)]"
+        >
+          <div class="flex items-center gap-2">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              title="Email"
+              class="size-9 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a
+              href="https://github.com/hellokaton"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              class="size-9 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-4"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
+            <a
+              href="https://x.com/hellokaton"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              title="X"
+              class="size-9 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-3.5"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a
+              href="https://youtube.com/@hellokaton"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              title="YouTube"
+              class="size-9 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-4"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[var(--fg-subtle)]">
+            <button
+              type="button"
+              data-toggle-agent
+              class="inline-flex items-center gap-1.5 hover:text-[var(--fg)] transition-colors cursor-pointer"
+            >
+              <svg class="size-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+              <span>{zh ? "Agent 视图 · /llms.txt" : "Agent View · /llms.txt"}</span>
+            </button>
+            <span>© 2026 Katon</span>
+            <span aria-hidden="true">·</span>
+            <span class="inline-flex items-center gap-1.5 font-mono tabular">
+              <span class="relative flex size-1.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-65" />
+                <span class="relative inline-flex rounded-full size-1.5 bg-emerald-500" />
+              </span>
+              <span id="utc8-clock-text">UTC+8</span>
+            </span>
+          </div>
+        </footer>
+      </div>
+
+      <div
+        aria-hidden="true"
+        class="hidden sm:block hatched-rail border-l border-[var(--border)]"
+      />
+    </div>
+  </div>
+</main>
+
+{/* Floating Utility Dock (Zero-JS Theme Icons via CSS) */}
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 pb-[max(0.85rem,env(safe-area-inset-bottom))]">
+  <div class="flex items-center gap-1 p-1 border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md rounded-[6px] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.48)]">
+    <button
+      type="button"
+      data-toggle-theme
+      aria-label="Toggle color theme"
+      title="Theme (D)"
+      class="h-9 sm:h-8 px-2.5 inline-flex items-center gap-1.5 rounded-[4px] text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+    >
+      <svg class="only-dark size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <svg class="only-light size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span class="only-dark hidden sm:inline font-mono">{zh ? "浅色" : "Light"}</span>
+      <span class="only-light hidden sm:inline font-mono">{zh ? "深色" : "Dark"}</span>
+    </button>
+
+    <span aria-hidden="true" class="w-px h-4 bg-[var(--border-strong)] mx-0.5" />
+
+    <button
+      type="button"
+      data-toggle-agent
+      data-dock-agent
+      aria-pressed="false"
+      aria-label="Toggle Agent Markdown View (M)"
+      title={zh ? "切换 Agent Markdown 视图 (M)" : "Agent Markdown View (M)"}
+      class="h-9 sm:h-8 px-2.5 inline-flex items-center gap-1 rounded-[4px] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+    >
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+      <span>md</span>
+    </button>
+
+    <button
+      type="button"
+      data-open-cmdk
+      aria-label="Search & Command Menu (⌘K)"
+      title="⌘K"
+      class="h-9 sm:h-8 px-2.5 inline-flex items-center gap-1 rounded-[4px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+    >
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="font-mono text-xs">⌘K</span>
+    </button>
+  </div>
+</div>
+
+<script src="@/scripts/atelier-runtime.ts"></script>

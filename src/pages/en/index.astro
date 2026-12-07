@@ -1,5 +1,5 @@
 ---
-import { HomeApp } from "@/components/app-shell";
+import AtelierHome from "@/components/AtelierHome.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getGithubTelemetry } from "@/lib/github";
 
@@ -10,6 +10,7 @@ const telemetry = await getGithubTelemetry();
   locale="en"
   title="Katon (@hellokaton) — AI Native Builder"
   description="24k★ in open source. Now shipping with a fleet of agents. AI Native Builder crafting Artifox, Y2K Agent Themes, NameSage, and open-source tooling."
+  preloadHero={true}
 >
-  <HomeApp client:load locale="en" telemetry={telemetry} />
+  <AtelierHome locale="en" telemetry={telemetry} />
 </BaseLayout>

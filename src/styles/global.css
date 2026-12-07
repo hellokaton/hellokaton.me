@@ -1,15 +1,51 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Self-hosted subsetted latin fonts (zero third-party DNS/TLS roundtrips) */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
 @theme inline {
   --font-sans:
-    "Geist", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system,
+    "Geist", "PingFang SC", "Hiragino Sans GB", -apple-system,
     BlinkMacSystemFont, sans-serif;
   --font-display:
-    "Geist", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system,
+    "Geist", "PingFang SC", "Hiragino Sans GB", -apple-system,
     BlinkMacSystemFont, sans-serif;
-  --font-serif:
-    "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-serif: "Instrument Serif", "Songti SC", Georgia, serif;
   --font-mono:
     "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -107,6 +143,14 @@
   }
 }
 
+/* Zero-JS theme icon/label visibility */
+[data-theme="dark"] .only-light {
+  display: none;
+}
+[data-theme="light"] .only-dark {
+  display: none;
+}
+
 [cmdk-input]:focus,
 [cmdk-input]:focus-visible {
   outline: none;
@@ -135,6 +179,101 @@
   );
 }
 
+/* Zero-dependency GPU spotlight & subtle 3D perspective tilt */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, -300px) var(--my, -300px),
+    var(--spotlight),
+    transparent 75%
+  );
+  transition: opacity 200ms ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.magnetic-cta {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Compact 52-week GitHub heatmap (saves ~90 KB of repeated inline styles) */
+.hm-grid {
+  display: grid;
+  gap: 3px;
+  min-width: 640px;
+}
+
+.hm-col {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.hm-cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.hm-cell:hover,
+.hm-cell:focus-visible {
+  transform: scale(1.25);
+}
+
+.hm-cell[data-l="0"] {
+  background-color: var(--heat-0);
+}
+.hm-cell[data-l="1"] {
+  background-color: var(--heat-1);
+}
+.hm-cell[data-l="2"] {
+  background-color: var(--heat-2);
+}
+.hm-cell[data-l="3"] {
+  background-color: var(--heat-3);
+}
+.hm-cell[data-l="4"] {
+  background-color: var(--heat-4);
+}
+
+.hm-grid[data-peaks="1"] .hm-cell[data-l="0"],
+.hm-grid[data-peaks="1"] .hm-cell[data-l="1"],
+.hm-grid[data-peaks="1"] .hm-cell[data-l="2"] {
+  opacity: 0.18;
+}
+
+/* Skip offscreen layout & paint during initial frame */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 560px;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);
@@ -157,5 +296,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
+  }
+  .spotlight-card,
+  .magnetic-cta,
+  .hm-cell {
+    transition: none;
   }
 }

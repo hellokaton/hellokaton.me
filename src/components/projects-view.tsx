@@ -1,17 +1,11 @@
 "use client";
 
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { AgentMarkdownView } from "@/components/agent-markdown-view";
 import { CommandMenu } from "@/components/command-menu";
 import { FloatingDock } from "@/components/floating-dock";
 import { GitHubIcon } from "@/components/icons";
-import {
-  BlurFade,
-  EASE_OUT,
-  MotionProvider,
-} from "@/components/motion-primitives";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { StyleProvider, useVisualWorld } from "@/components/style-provider";
 import { PROJECTS, type ProjectCategory } from "@/data/profile";
@@ -70,81 +64,71 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
         <SiteHeader locale={locale} currentPath="projects" />
 
         <div className="px-5 sm:px-9 py-10 sm:py-12">
-          <BlurFade>
-            <div className="space-y-6 pb-8 border-b border-[var(--border)]">
-              <div className="space-y-2">
-                <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
-                  {zh
-                    ? "全部作品与开源档案"
-                    : "Artifacts & Open-Source Archive"}
-                </h1>
-                <p className="text-sm text-[var(--fg-muted)] max-w-[58ch]">
-                  {zh
-                    ? "AI 原生产品、Agent Skills、MCP 服务端、浏览器插件与底层框架。"
-                    : "AI-native products, Agent Skills, MCP servers, extensions, and frameworks."}
-                </p>
+          <div className="space-y-6 pb-8 border-b border-[var(--border)]">
+            <div className="space-y-2">
+              <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
+                {zh ? "全部作品与开源档案" : "Artifacts & Open-Source Archive"}
+              </h1>
+              <p className="text-sm text-[var(--fg-muted)] max-w-[58ch]">
+                {zh
+                  ? "AI 原生产品、Agent Skills、MCP 服务端、浏览器插件与底层框架。"
+                  : "AI-native products, Agent Skills, MCP servers, extensions, and frameworks."}
+              </p>
+            </div>
+
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+              <div className="flex flex-nowrap overflow-x-auto gap-1.5 pb-1 -mx-1 px-1">
+                {(
+                  ["all", "ai-product", "agent-mcp", "dev-tool", "oss"] as const
+                ).map((cat) => {
+                  const count =
+                    cat === "all"
+                      ? PROJECTS.length
+                      : PROJECTS.filter((p) => p.category === cat).length;
+                  const active = category === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setCategory(cat)}
+                      className={`h-9 px-3.5 shrink-0 rounded-[4px] text-xs font-medium border active:scale-[0.97] transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] border-transparent"
+                          : "bg-[var(--surface)] text-[var(--fg-muted)] border-[var(--border-strong)] hover:text-[var(--fg)]"
+                      }`}
+                    >
+                      {labels[cat]} ({count})
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
-                <div className="flex flex-nowrap overflow-x-auto gap-1.5 pb-1 -mx-1 px-1">
-                  {(
-                    [
-                      "all",
-                      "ai-product",
-                      "agent-mcp",
-                      "dev-tool",
-                      "oss",
-                    ] as const
-                  ).map((cat) => {
-                    const count =
-                      cat === "all"
-                        ? PROJECTS.length
-                        : PROJECTS.filter((p) => p.category === cat).length;
-                    const active = category === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setCategory(cat)}
-                        className={`h-9 px-3.5 shrink-0 rounded-[4px] text-xs font-medium border active:scale-[0.97] transition-colors cursor-pointer ${
-                          active
-                            ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] border-transparent"
-                            : "bg-[var(--surface)] text-[var(--fg-muted)] border-[var(--border-strong)] hover:text-[var(--fg)]"
-                        }`}
-                      >
-                        {labels[cat]} ({count})
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="relative w-full md:w-72">
-                  <Search
-                    className="size-3.5 text-[var(--fg-muted)] absolute left-3 top-1/2 -translate-y-1/2"
-                    strokeWidth={1.7}
-                  />
-                  <input
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder={
-                      zh ? "搜索作品或技术栈..." : "Search artifacts..."
-                    }
-                    className="w-full h-9 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] pl-8 pr-8 text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)]"
-                  />
-                  {query && (
-                    <button
-                      type="button"
-                      aria-label="Clear search"
-                      onClick={() => setQuery("")}
-                      className="size-7 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
-                    >
-                      <X className="size-3.5" />
-                    </button>
-                  )}
-                </div>
+              <div className="relative w-full md:w-72">
+                <Search
+                  className="size-3.5 text-[var(--fg-muted)] absolute left-3 top-1/2 -translate-y-1/2"
+                  strokeWidth={1.7}
+                />
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={
+                    zh ? "搜索作品或技术栈..." : "Search artifacts..."
+                  }
+                  className="w-full h-9 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] pl-8 pr-8 text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)]"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => setQuery("")}
+                    className="size-7 absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                )}
               </div>
             </div>
-          </BlurFade>
+          </div>
 
           {filtered.length === 0 ? (
             <div className="py-20 text-center space-y-4">
@@ -166,16 +150,9 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
             </div>
           ) : (
             <div className="pt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((project, idx) => (
-                <motion.article
+              {filtered.map((project) => (
+                <article
                   key={project.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.24,
-                    delay: Math.min(idx * 0.025, 0.18),
-                    ease: EASE_OUT,
-                  }}
                   className="group specular-card rounded-[6px] p-4 flex flex-col justify-between space-y-4 hover:border-[var(--border-strong)] transition-colors"
                 >
                   <div className="space-y-3">
@@ -274,7 +251,7 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
                       )}
                     </div>
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
           )}
@@ -288,14 +265,12 @@ function ProjectsInner({ locale }: { locale: "en" | "zh" }) {
 
 export function ProjectsApp({ locale }: { locale: "en" | "zh" }) {
   return (
-    <MotionProvider>
-      <StyleProvider>
-        <main>
-          <ProjectsInner locale={locale} />
-        </main>
-        <FloatingDock locale={locale} />
-        <CommandMenu locale={locale} />
-      </StyleProvider>
-    </MotionProvider>
+    <StyleProvider>
+      <main>
+        <ProjectsInner locale={locale} />
+      </main>
+      <FloatingDock locale={locale} />
+      <CommandMenu locale={locale} />
+    </StyleProvider>
   );
 }

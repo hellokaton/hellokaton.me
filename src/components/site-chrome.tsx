@@ -40,10 +40,11 @@ export function SiteHeader({ locale, currentPath = "home" }: SiteChromeProps) {
           className="inline-flex items-center gap-2 text-xs font-semibold tracking-tight text-[var(--fg)] shrink-0"
         >
           <img
-            src={PROFILE.avatar}
+            src="/hi-avatar.webp"
             alt={PROFILE.name}
             width={24}
             height={24}
+            decoding="async"
             className="size-6 rounded-[4px] object-cover border border-[var(--border-strong)]"
           />
           <span className="font-mono tracking-tight">hellokaton</span>

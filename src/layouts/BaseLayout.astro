@@ -7,10 +7,19 @@ interface Props {
   title: string;
   description: string;
   path?: string;
+  canonicalUrl?: string;
+  preloadHero?: boolean;
 }
 
-const { locale, title, description, path = "" } = Astro.props;
-const canonical = `${PROFILE.url}/${locale}${path}`;
+const {
+  locale,
+  title,
+  description,
+  path = "",
+  canonicalUrl,
+  preloadHero = false,
+} = Astro.props;
+const canonical = canonicalUrl ?? `${PROFILE.url}/${locale}${path}`;
 const ogImage = `${PROFILE.url}/og-card.png`;
 const umamiWebsiteId =
   process.env.PUBLIC_UMAMI_WEBSITE_ID ||
@@ -26,7 +35,7 @@ const personJsonLd = {
   "@type": "Person",
   name: PROFILE.name,
   alternateName: [PROFILE.handle, PROFILE.formerly],
-  url: `${PROFILE.url}/${locale}`,
+  url: canonical,
   image: `${PROFILE.url}${PROFILE.avatar}`,
   jobTitle: "AI Native Builder & Open-Source Author",
   sameAs: [
@@ -49,7 +58,7 @@ const personJsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh" href={`${PROFILE.url}/zh${path}`} />
     <link rel="alternate" hreflang="en" href={`${PROFILE.url}/en${path}`} />
-    <link rel="alternate" hreflang="x-default" href={`${PROFILE.url}/en${path}`} />
+    <link rel="alternate" hreflang="x-default" href={`${PROFILE.url}${path || "/"}`} />
     <link rel="describedby" href="/llms.txt" />
     <link rel="alternate" type="text/markdown" href={`/${locale}.md`} />
 
@@ -71,21 +80,23 @@ const personJsonLd = {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-icon-180x180.png" />
 
-    <link rel="preload" as="image" href="/images/artifox_hero.webp" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {
+      preloadHero && (
+        <link
+          rel="preload"
+          as="image"
+          href="/images/artifox_hero.webp"
+          fetchpriority="high"
+        />
+      )
+    }
     <link
       rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
+      as="font"
+      type="font/woff2"
+      href="/fonts/geist-latin.woff2"
+      crossorigin
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
 
     <script is:inline>
       (() => {
@@ -107,7 +118,25 @@ const personJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
     {
       umamiWebsiteId && (
-        <script defer src={umamiScriptSrc} data-website-id={umamiWebsiteId} />
+        <script
+          is:inline
+          define:vars={{ umamiScriptSrc, umamiWebsiteId }}
+        >
+          window.addEventListener("load", () => {
+            const loadUmami = () => {
+              const s = document.createElement("script");
+              s.async = true;
+              s.src = umamiScriptSrc;
+              s.dataset.websiteId = umamiWebsiteId;
+              document.head.appendChild(s);
+            };
+            if ("requestIdleCallback" in window) {
+              requestIdleCallback(loadUmami, { timeout: 2500 });
+            } else {
+              setTimeout(loadUmami, 1200);
+            }
+          });
+        </script>
       )
     }
   </head>
