@@ -15,6 +15,144 @@ interface ThreeStudioProps {
 
 const CHAMPAGNE_GOLD = 0xd4a359;
 
+function roundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/**
+ * Generates a high-DPI die-cut vinyl IP sticker texture from Katon's avatar (/hi.webp)
+ * with matte ivory vinyl margin, Champagne Gold inner ring, and crisp typographic stamp.
+ */
+function createAvatarStickerTexture(
+  avatarUrl: string,
+  onLoaded: (tex: THREE.CanvasTexture) => void,
+) {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    const W = 512;
+    const H = 608;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // 1. Die-cut matte ivory vinyl outer backing with soft drop shadow
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.42)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 8;
+    roundedRectPath(ctx, 22, 18, W - 44, H - 42, 44);
+    ctx.fillStyle = "#f5efe6";
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle crisp inner contour line
+    roundedRectPath(ctx, 30, 26, W - 60, H - 58, 36);
+    ctx.strokeStyle = "rgba(20, 18, 16, 0.10)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 2. Avatar artwork frame (clipped rounded square)
+    const pad = 48;
+    const artSize = W - pad * 2;
+    ctx.save();
+    roundedRectPath(ctx, pad, 44, artSize, artSize, 26);
+    ctx.clip();
+    ctx.drawImage(img, pad, 44, artSize, artSize);
+    ctx.restore();
+
+    // Champagne Gold hairline border around avatar
+    roundedRectPath(ctx, pad, 44, artSize, artSize, 26);
+    ctx.strokeStyle = "#d4a359";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // 3. Typographic IP label on lower vinyl chin
+    ctx.fillStyle = "#171410";
+    ctx.font =
+      '700 34px "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("KATON", pad + 4, 44 + artSize + 44);
+
+    ctx.fillStyle = "#9c681c";
+    ctx.font = '600 20px "Geist Mono", ui-monospace, monospace';
+    ctx.textAlign = "left";
+    ctx.fillText("@HELLOKATON · 2026", pad + 4, 44 + artSize + 80);
+
+    // Corner gold emblem badge
+    ctx.save();
+    roundedRectPath(ctx, W - pad - 88, 44 + artSize + 30, 84, 34, 6);
+    ctx.fillStyle = "#171410";
+    ctx.fill();
+    ctx.fillStyle = "#d4a359";
+    ctx.font = '600 16px "Geist Mono", ui-monospace, monospace';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("IP // 01", W - pad - 46, 44 + artSize + 48);
+    ctx.restore();
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    tex.needsUpdate = true;
+    onLoaded(tex);
+  };
+  img.src = avatarUrl;
+}
+
+/** Small secondary die-cut Champagne Gold studio tag sticker */
+function createTagStickerTexture(): THREE.CanvasTexture | null {
+  const W = 420;
+  const H = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetY = 5;
+  roundedRectPath(ctx, 14, 14, W - 28, H - 28, 22);
+  ctx.fillStyle = "#d4a359";
+  ctx.fill();
+  ctx.restore();
+
+  roundedRectPath(ctx, 22, 22, W - 44, H - 44, 15);
+  ctx.strokeStyle = "rgba(9,8,7,0.35)";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = "#090807";
+  ctx.font = '700 26px "Geist Mono", ui-monospace, monospace';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("BUILT WITH TASTE", W / 2, H / 2 + 1);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 /**
  * Physical PBR 3D brushed-titanium hardware display showcasing Katon's live product screenshots.
  * - Framed with full headroom so the top light bar & bottom aluminum stand never clip.
@@ -159,6 +297,54 @@ export default function ThreeStudio({
     base.position.set(0, -1.82, 0.04);
     root.add(base);
 
+    // 5. Backplate Die-Cut Vinyl IP Stickers (Easter egg when orbiting 180° to the back!)
+    const stickerGeo = new THREE.PlaneGeometry(1.18, 1.4);
+    const stickerMat = new THREE.MeshPhysicalMaterial({
+      transparent: true,
+      opacity: 0,
+      roughness: 0.62,
+      metalness: 0.02,
+      clearcoat: 0.22,
+      clearcoatRoughness: 0.35,
+      envMapIntensity: 0.5,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    });
+    const stickerMesh = new THREE.Mesh(stickerGeo, stickerMat);
+    stickerMesh.position.set(0.18, 0.12, -0.084);
+    stickerMesh.rotation.set(0, Math.PI, -0.085);
+    root.add(stickerMesh);
+
+    let disposed = false;
+    let stickerTex: THREE.CanvasTexture | null = null;
+    createAvatarStickerTexture("/hi.webp", (tex) => {
+      if (disposed) {
+        tex.dispose();
+        return;
+      }
+      stickerTex = tex;
+      stickerMat.map = tex;
+      stickerMat.opacity = 1;
+      stickerMat.needsUpdate = true;
+    });
+
+    const tagGeo = new THREE.PlaneGeometry(0.92, 0.28);
+    const tagTex = createTagStickerTexture();
+    const tagMat = new THREE.MeshPhysicalMaterial({
+      map: tagTex,
+      transparent: true,
+      roughness: 0.58,
+      metalness: 0.06,
+      clearcoat: 0.22,
+      envMapIntensity: 0.55,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    });
+    const tagMesh = new THREE.Mesh(tagGeo, tagMat);
+    tagMesh.position.set(-1.18, -0.78, -0.084);
+    tagMesh.rotation.set(0, Math.PI, 0.09);
+    root.add(tagMesh);
+
     const disposables: { dispose: () => void }[] = [
       envRT,
       chassisGeo,
@@ -170,6 +356,11 @@ export default function ThreeStudio({
       standMat,
       neckGeo,
       baseGeo,
+      stickerGeo,
+      stickerMat,
+      tagGeo,
+      tagMat,
+      ...(tagTex ? [tagTex] : []),
     ];
 
     // Interactive drag-to-orbit + gentle idle float
@@ -258,6 +449,7 @@ export default function ThreeStudio({
     animate();
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
@@ -267,6 +459,7 @@ export default function ThreeStudio({
       container.removeEventListener("pointercancel", onPointerUp);
       screenMatRef.current?.map?.dispose();
       screenMatRef.current = null;
+      stickerTex?.dispose();
       for (const d of disposables) d.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
