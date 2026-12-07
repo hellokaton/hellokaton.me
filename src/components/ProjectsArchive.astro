@@ -1,0 +1,267 @@
+---
+import FloatingDock from "@/components/FloatingDock.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import { PROJECTS, type ProjectCategory } from "@/data/profile";
+
+interface Props {
+  locale: "zh" | "en";
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+
+const CATEGORY_BADGE: Record<ProjectCategory, string> = {
+  "ai-product":
+    "border-orange-500/25 bg-orange-500/10 text-orange-600 dark:text-orange-400",
+  "agent-mcp":
+    "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+  "dev-tool": "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-400",
+  oss: "border-[var(--border-strong)] bg-[var(--surface-alt)] text-[var(--fg-muted)]",
+};
+
+const labels: Record<"all" | ProjectCategory, string> = zh
+  ? {
+      all: "全部",
+      "ai-product": "AI 产品",
+      "agent-mcp": "Agent & MCP",
+      "dev-tool": "开发工具",
+      oss: "开源经典",
+    }
+  : {
+      all: "All",
+      "ai-product": "AI Products",
+      "agent-mcp": "Agents & MCP",
+      "dev-tool": "Dev Tools",
+      oss: "Open Source",
+    };
+
+const categories = [
+  "all",
+  "ai-product",
+  "agent-mcp",
+  "dev-tool",
+  "oss",
+] as const;
+---
+
+<main id="atelier-root" data-locale={locale}>
+  <div id="atelier-main-shell" class="bg-[var(--bg)] text-[var(--fg)] min-h-dvh pb-28">
+    <div class="mx-auto max-w-[1120px] grid grid-cols-1 sm:grid-cols-[30px_1fr_30px] border-x border-[var(--border)]">
+      <div
+        aria-hidden="true"
+        class="hidden sm:block hatched-rail border-r border-[var(--border)]"
+      />
+
+      <div class="min-w-0 bg-[var(--bg)]">
+        <SiteHeader locale={locale} currentPath="projects" />
+
+        <div class="px-5 sm:px-9 py-10 sm:py-12">
+          <div class="space-y-6 pb-8 border-b border-[var(--border)]">
+            <div class="space-y-2">
+              <h1 class="text-3xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
+                {zh ? "全部作品与开源档案" : "Artifacts & Open-Source Archive"}
+              </h1>
+              <p class="text-sm text-[var(--fg-muted)] max-w-[58ch]">
+                {
+                  zh
+                    ? "AI 原生产品、Agent Skills、MCP 服务端、浏览器插件与底层框架。"
+                    : "AI-native products, Agent Skills, MCP servers, extensions, and frameworks."
+                }
+              </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+              <div class="flex flex-nowrap overflow-x-auto gap-1.5 pb-1 -mx-1 px-1">
+                {
+                  categories.map((cat) => {
+                    const count =
+                      cat === "all"
+                        ? PROJECTS.length
+                        : PROJECTS.filter((p) => p.category === cat).length;
+                    const active = cat === "all";
+                    return (
+                      <button
+                        type="button"
+                        data-cat-btn={cat}
+                        aria-pressed={active ? "true" : "false"}
+                        class={`h-9 px-3.5 shrink-0 rounded-[4px] text-xs font-medium border active:scale-[0.97] transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[var(--cta-bg)] text-[var(--cta-fg)] border-transparent"
+                            : "bg-[var(--surface)] text-[var(--fg-muted)] border-[var(--border-strong)] hover:text-[var(--fg)]"
+                        }`}
+                      >
+                        {labels[cat]} ({count})
+                      </button>
+                    );
+                  })
+                }
+              </div>
+
+              <div class="relative w-full md:w-72">
+                <svg class="size-3.5 text-[var(--fg-muted)] absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input
+                  id="projects-search"
+                  type="text"
+                  autocomplete="off"
+                  placeholder={zh ? "搜索作品或技术栈..." : "Search artifacts..."}
+                  class="w-full h-9 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] pl-8 pr-8 text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)]"
+                />
+                <button
+                  id="projects-search-clear"
+                  type="button"
+                  aria-label="Clear search"
+                  class="hidden size-7 absolute right-1 top-1/2 -translate-y-1/2 items-center justify-center text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
+                >
+                  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="projects-empty"
+            class="hidden py-20 text-center space-y-4"
+          >
+            <p class="text-sm text-[var(--fg-muted)]">
+              {
+                zh
+                  ? "没有匹配的作品，试试切换分类或清空搜索词。"
+                  : "No matching artifacts found."
+              }
+            </p>
+            <button
+              id="projects-reset"
+              type="button"
+              class="h-9 px-4 rounded-[4px] bg-[var(--cta-bg)] text-[var(--cta-fg)] text-xs font-medium hover:opacity-90 active:scale-[0.97] cursor-pointer"
+            >
+              {zh ? "重置筛选" : "Reset Filters"}
+            </button>
+          </div>
+
+          <div
+            id="projects-grid"
+            class="pt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {
+              PROJECTS.map((project) => (
+                <article
+                  data-project-card
+                  data-category={project.category}
+                  data-search={`${project.title} ${project.description[locale]} ${project.stack.join(" ")}`.toLowerCase()}
+                  class="group specular-card rounded-[6px] p-4 flex flex-col justify-between space-y-4 hover:border-[var(--border-strong)] transition-colors"
+                >
+                  <div class="space-y-3">
+                    {project.image && project.id !== "unsplash-mcp-server" ? (
+                      <a
+                        href={project.liveUrl || project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="block aspect-[16/10] w-full overflow-hidden rounded-[3px] border border-[var(--border)] bg-zinc-950"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          width={640}
+                          height={400}
+                          loading="lazy"
+                          decoding="async"
+                          class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </a>
+                    ) : project.video ? (
+                      <div class="aspect-[16/10] w-full overflow-hidden rounded-[3px] border border-[var(--border)] bg-black">
+                        <video
+                          src={project.video}
+                          autoplay
+                          loop
+                          muted
+                          playsinline
+                          class="size-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <a
+                        href={project.liveUrl || project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="aspect-[16/10] w-full rounded-[3px] border border-[var(--border)] bg-[var(--surface-alt)] p-4 flex flex-col justify-between"
+                      >
+                        <span class="font-mono text-xs text-[var(--fg-subtle)]">
+                          {project.year}
+                        </span>
+                        <span class="text-base font-semibold text-[var(--fg)]">
+                          {project.title}
+                        </span>
+                        <span class="font-mono text-xs text-[var(--fg-muted)]">
+                          {project.metric}
+                        </span>
+                      </a>
+                    )}
+
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm font-semibold text-[var(--fg)]">
+                          {project.title}
+                        </h2>
+                        <span
+                          class={`px-2 py-0.5 rounded-[3px] border font-mono text-xs shrink-0 ${CATEGORY_BADGE[project.category]}`}
+                        >
+                          {labels[project.category]}
+                        </span>
+                      </div>
+                      <p class="text-xs leading-relaxed text-[var(--fg-muted)]">
+                        {project.description[locale]}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                    <span class="font-mono text-xs text-[var(--fg-subtle)] tabular">
+                      {project.metric}
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Open Live"
+                          title="Live"
+                          class="size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border-strong)] text-[var(--fg)] hover:bg-[var(--surface-alt)]"
+                        >
+                          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                        </a>
+                      )}
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="GitHub Repo"
+                          title="GitHub"
+                          class="size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                        >
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-3.5"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <SiteFooter locale={locale} />
+      </div>
+
+      <div
+        aria-hidden="true"
+        class="hidden sm:block hatched-rail border-l border-[var(--border)]"
+      />
+    </div>
+  </div>
+</main>
+
+<FloatingDock locale={locale} />

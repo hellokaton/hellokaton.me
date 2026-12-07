@@ -406,13 +406,13 @@ export function mountThreeStudio(
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
-  const clock = new THREE.Clock();
+  const startMs = performance.now();
   let rafId = 0;
 
   const animate = () => {
     rafId = requestAnimationFrame(animate);
     if (!visible) return;
-    const t = clock.getElapsedTime();
+    const t = (performance.now() - startMs) * 0.001;
 
     if (!dragging && !reducedMotion) {
       root.position.y = 0.12 + Math.sin(t * 1.1) * 0.035;

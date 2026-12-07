@@ -1,0 +1,134 @@
+---
+import { PROFILE } from "@/data/profile";
+
+interface Props {
+  locale: "zh" | "en";
+  currentPath?: "home" | "projects";
+  isRoot?: boolean;
+}
+
+const { locale, currentPath = "home", isRoot = false } = Astro.props;
+const zh = locale === "zh";
+
+const homeBaseHref = isRoot ? "/" : `/${locale}/`;
+const projectsBaseHref = `/${locale}/projects/`;
+const zhBaseHref = currentPath === "projects" ? "/zh/projects/" : "/zh/";
+const enBaseHref = currentPath === "projects" ? "/en/projects/" : "/en/";
+---
+
+<header class="h-14 px-4 sm:px-9 border-b border-[var(--border)] flex items-center justify-between gap-2 bg-[var(--bg)]/88 backdrop-blur-md">
+  <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+    <a
+      href={homeBaseHref}
+      data-base-href={homeBaseHref}
+      class="inline-flex items-center gap-2 text-xs font-semibold tracking-tight text-[var(--fg)] shrink-0"
+    >
+      <img
+        src="/hi-avatar.webp"
+        alt={PROFILE.name}
+        width={24}
+        height={24}
+        decoding="async"
+        class="size-6 rounded-[4px] object-cover border border-[var(--border-strong)]"
+      />
+      <span class="font-mono tracking-tight">hellokaton</span>
+    </a>
+
+    <nav
+      aria-label="Primary"
+      class="hidden md:flex items-center gap-4 text-xs text-[var(--fg-muted)]"
+    >
+      <a
+        href={projectsBaseHref}
+        data-base-href={projectsBaseHref}
+        class={`py-2 transition-colors hover:text-[var(--fg)] ${
+          currentPath === "projects" ? "text-[var(--fg)] font-medium" : ""
+        }`}
+      >
+        {zh ? "作品" : "Work"}
+      </a>
+      {
+        currentPath === "home" && (
+          <>
+            <a
+              href="#telemetry"
+              class="py-2 hover:text-[var(--fg)] transition-colors"
+            >
+              {zh ? "数据" : "Pulse"}
+            </a>
+            <a
+              href="#oss"
+              class="py-2 hover:text-[var(--fg)] transition-colors"
+            >
+              {zh ? "开源" : "OSS"}
+            </a>
+          </>
+        )
+      }
+    </nav>
+  </div>
+
+  <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+    <button
+      type="button"
+      data-open-cmdk
+      aria-label={zh ? "搜索" : "Search"}
+      class="sm:hidden size-8 inline-flex items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] active:scale-[0.97] cursor-pointer"
+    >
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+
+    <button
+      type="button"
+      data-open-cmdk
+      class="hidden sm:inline-flex items-center justify-between w-[200px] h-8 px-3 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)] hover:border-[var(--border-strong)] active:scale-[0.98] transition-all cursor-pointer"
+    >
+      <span class="inline-flex items-center gap-2">
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>{zh ? "搜索作品或命令..." : "Search artifacts..."}</span>
+      </span>
+      <kbd class="font-mono text-xs text-[var(--fg-subtle)]">⌘K</kbd>
+    </button>
+
+    <button
+      type="button"
+      data-toggle-agent
+      aria-label={zh ? "切换 Agent Markdown 视图" : "Switch to Agent Markdown view"}
+      title={zh ? "切换 Agent Markdown / llms.txt 视图 (M)" : "Agent Markdown / llms.txt (M)"}
+      class="inline-flex items-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:border-[var(--accent)] active:scale-[0.97] transition-all cursor-pointer"
+    >
+      <svg class="size-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+      <span class="hidden sm:inline">llms.txt</span>
+    </button>
+
+    <nav
+      aria-label="Language"
+      class="inline-flex items-center p-0.5 h-8 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] font-mono text-xs"
+    >
+      <a
+        href={zhBaseHref}
+        data-base-href={zhBaseHref}
+        aria-current={zh ? "page" : undefined}
+        class={`px-2 h-full inline-flex items-center rounded-[3px] transition-colors ${
+          zh
+            ? "bg-[var(--surface-alt)] text-[var(--fg)] font-semibold"
+            : "text-[var(--fg-subtle)] hover:text-[var(--fg)]"
+        }`}
+      >
+        中
+      </a>
+      <a
+        href={enBaseHref}
+        data-base-href={enBaseHref}
+        aria-current={!zh ? "page" : undefined}
+        class={`px-2 h-full inline-flex items-center rounded-[3px] transition-colors ${
+          !zh
+            ? "bg-[var(--surface-alt)] text-[var(--fg)] font-semibold"
+            : "text-[var(--fg-subtle)] hover:text-[var(--fg)]"
+        }`}
+      >
+        EN
+      </a>
+    </nav>
+  </div>
+</header>

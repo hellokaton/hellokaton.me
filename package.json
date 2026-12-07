@@ -11,17 +11,13 @@
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0 --port 3099",
     "typecheck": "astro check && tsc --noEmit",
-    "lint": "biome check src/",
-    "format": "biome check --write src/"
+    "lint": "biome check src/ scripts/",
+    "format": "biome check --write src/ scripts/",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
-    "cmdk": "^1.1.1",
-    "lucide-react": "^1.88.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0"
   },
@@ -29,8 +25,6 @@
     "@astrojs/check": "^0.9.6",
     "@biomejs/biome": "^2.6.10",
     "@types/node": "^22.15.0",
-    "@types/react": "^19.1.0",
-    "@types/react-dom": "^19.1.0",
     "@types/three": "^0.187.0",
     "typescript": "^5.9.3"
   },

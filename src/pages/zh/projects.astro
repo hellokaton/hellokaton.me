@@ -1,5 +1,5 @@
 ---
-import { ProjectsApp } from "@/components/projects-view";
+import ProjectsArchive from "@/components/ProjectsArchive.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
@@ -9,5 +9,5 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
   description="Katon 的 AI 原生产品、Agent Skills、MCP 服务端与 24k+★ 开源项目全集。"
   path="/projects"
 >
-  <ProjectsApp client:load locale="zh" />
+  <ProjectsArchive locale="zh" />
 </BaseLayout>

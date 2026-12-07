@@ -1,0 +1,51 @@
+---
+interface Props {
+  locale: "zh" | "en";
+}
+
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 pb-[max(0.85rem,env(safe-area-inset-bottom))]">
+  <div class="flex items-center gap-1 p-1 border border-[var(--border-strong)] bg-[var(--surface)]/95 backdrop-blur-md rounded-[6px] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.48)]">
+    <button
+      type="button"
+      data-toggle-theme
+      aria-label="Toggle color theme"
+      title="Theme (D)"
+      class="h-9 sm:h-8 px-2.5 inline-flex items-center gap-1.5 rounded-[4px] text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+    >
+      <svg class="only-dark size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <svg class="only-light size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span class="only-dark hidden sm:inline font-mono">{zh ? "浅色" : "Light"}</span>
+      <span class="only-light hidden sm:inline font-mono">{zh ? "深色" : "Dark"}</span>
+    </button>
+
+    <span aria-hidden="true" class="w-px h-4 bg-[var(--border-strong)] mx-0.5" />
+
+    <button
+      type="button"
+      data-toggle-agent
+      data-dock-agent
+      aria-pressed="false"
+      aria-label="Toggle Agent Markdown View (M)"
+      title={zh ? "切换 Agent Markdown 视图 (M)" : "Agent Markdown View (M)"}
+      class="h-9 sm:h-8 px-2.5 inline-flex items-center gap-1 rounded-[4px] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+    >
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+      <span>md</span>
+    </button>
+
+    <button
+      type="button"
+      data-open-cmdk
+      aria-label="Search & Command Menu (⌘K)"
+      title="⌘K"
+      class="h-9 sm:h-8 px-2.5 inline-flex items-center gap-1 rounded-[4px] text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-alt)] active:scale-[0.96] transition-colors cursor-pointer"
+    >
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="font-mono text-xs">⌘K</span>
+    </button>
+  </div>
+</div>

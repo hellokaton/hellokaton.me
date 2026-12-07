@@ -47,95 +47,93 @@ if (rootEl) {
     "hero-screen-img",
   ) as HTMLImageElement | null;
 
-  const initThree = () => {
-    if (threeLoading || threeHandle || !mountEl) return;
-    threeLoading = true;
-    import("@/lib/three-studio")
-      .then(({ mountThreeStudio }) => {
-        if (!mountEl) return;
-        threeHandle = mountThreeStudio(mountEl, {
-          theme: getTheme(),
-          screenImage: currentScreenImage,
-          onReady: () => {
-            mountEl.classList.remove("opacity-0");
-            mountEl.classList.add("opacity-100");
-            if (underlayEl) {
-              underlayEl.classList.remove("opacity-100");
-              underlayEl.classList.add("opacity-0", "pointer-events-none");
-              underlayEl.setAttribute("aria-hidden", "true");
-            }
-          },
+  if (stageEl && mountEl) {
+    const initThree = () => {
+      if (threeLoading || threeHandle) return;
+      threeLoading = true;
+      import("@/lib/three-studio")
+        .then(({ mountThreeStudio }) => {
+          threeHandle = mountThreeStudio(mountEl, {
+            theme: getTheme(),
+            screenImage: currentScreenImage,
+            onReady: () => {
+              mountEl.classList.remove("opacity-0");
+              mountEl.classList.add("opacity-100");
+              if (underlayEl) {
+                underlayEl.classList.remove("opacity-100");
+                underlayEl.classList.add("opacity-0", "pointer-events-none");
+                underlayEl.setAttribute("aria-hidden", "true");
+              }
+            },
+          });
+        })
+        .catch(() => {
+          threeLoading = false;
         });
-      })
-      .catch(() => {
-        threeLoading = false;
-      });
-  };
-
-  // Upgrade immediately if the user hovers/touches the 3D monitor stage
-  stageEl?.addEventListener("pointerenter", initThree, { once: true });
-  stageEl?.addEventListener("pointerdown", initThree, { once: true });
-  stageEl?.addEventListener("touchstart", initThree, {
-    once: true,
-    passive: true,
-  });
-
-  // Also upgrade gently in idle time well AFTER window.load so LCP/TBT stay untouched
-  const scheduleIdle3d = () => {
-    const startAfterPaint = () => {
-      const win = window as Window & {
-        requestIdleCallback?: (
-          cb: () => void,
-          opts?: { timeout: number },
-        ) => number;
-      };
-      if (win.requestIdleCallback) {
-        win.requestIdleCallback(initThree, { timeout: 2200 });
-      } else {
-        setTimeout(initThree, 800);
-      }
     };
-    setTimeout(startAfterPaint, 900);
-  };
 
-  if (document.readyState === "complete") {
-    scheduleIdle3d();
-  } else {
-    window.addEventListener("load", scheduleIdle3d, { once: true });
+    stageEl.addEventListener("pointerenter", initThree, { once: true });
+    stageEl.addEventListener("pointerdown", initThree, { once: true });
+    stageEl.addEventListener("touchstart", initThree, {
+      once: true,
+      passive: true,
+    });
+
+    const scheduleIdle3d = () => {
+      const startAfterPaint = () => {
+        const win = window as Window & {
+          requestIdleCallback?: (
+            cb: () => void,
+            opts?: { timeout: number },
+          ) => number;
+        };
+        if (win.requestIdleCallback) {
+          win.requestIdleCallback(initThree, { timeout: 2200 });
+        } else {
+          setTimeout(initThree, 800);
+        }
+      };
+      setTimeout(startAfterPaint, 900);
+    };
+
+    if (document.readyState === "complete") {
+      scheduleIdle3d();
+    } else {
+      window.addEventListener("load", scheduleIdle3d, { once: true });
+    }
+
+    const screenBtns = document.querySelectorAll<HTMLButtonElement>(
+      "[data-screen-image]",
+    );
+    screenBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const img = btn.dataset.screenImage;
+        const label = btn.dataset.screenLabel || "";
+        if (!img) return;
+        currentScreenImage = img;
+        if (screenImgEl) {
+          screenImgEl.src = img;
+          screenImgEl.alt = label;
+        }
+        screenBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("border-[var(--accent)]", active);
+          b.classList.toggle("bg-[var(--accent-soft)]", active);
+          b.classList.toggle("text-[var(--accent)]", active);
+          b.classList.toggle("border-[var(--border)]", !active);
+          b.classList.toggle("bg-[var(--surface)]", !active);
+          b.classList.toggle("text-[var(--fg-muted)]", !active);
+        });
+        if (threeHandle) {
+          threeHandle.setScreen(img);
+        } else {
+          initThree();
+        }
+      });
+    });
   }
 
-  // Screen switcher buttons work instantaneously at 0ms (CSS underlay + 3D sync)
-  const screenBtns = document.querySelectorAll<HTMLButtonElement>(
-    "[data-screen-image]",
-  );
-  screenBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const img = btn.dataset.screenImage;
-      const label = btn.dataset.screenLabel || "";
-      if (!img) return;
-      currentScreenImage = img;
-      if (screenImgEl) {
-        screenImgEl.src = img;
-        screenImgEl.alt = label;
-      }
-      screenBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("border-[var(--accent)]", active);
-        b.classList.toggle("bg-[var(--accent-soft)]", active);
-        b.classList.toggle("text-[var(--accent)]", active);
-        b.classList.toggle("border-[var(--border)]", !active);
-        b.classList.toggle("bg-[var(--surface)]", !active);
-        b.classList.toggle("text-[var(--fg-muted)]", !active);
-      });
-      if (threeHandle) {
-        threeHandle.setScreen(img);
-      } else {
-        initThree();
-      }
-    });
-  });
-
-  /* ---- 2. Delegated Spotlight Glow + Subtle 3D Tilt (Zero motion/react) ---- */
+  /* ---- 2. Delegated Spotlight Glow + Subtle 3D Tilt ---- */
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
@@ -207,48 +205,172 @@ if (rootEl) {
     });
   }
 
-  /* ---- 4. Interactive 52-Week GitHub Heatmap ---- */
+  /* ---- 4. Progressive 52-Week GitHub Heatmap Hydration ---- */
   const hmGrid = document.getElementById("hm-grid");
   const hmReadout = document.getElementById("hm-readout");
   const hmPeaksBtn = document.getElementById("hm-peaks-btn");
 
-  if (hmGrid && hmReadout) {
-    const defaultLabel = hmReadout.textContent || "";
-    const showCell = (target: EventTarget | null) => {
-      const btn = (target as HTMLElement | null)?.closest<HTMLElement>(
-        ".hm-cell",
-      );
-      if (!btn) return;
-      const d = btn.dataset.d;
-      const c = btn.dataset.c;
-      if (d && c !== undefined) {
-        hmReadout.textContent = zh
-          ? `${d} · ${c} 次贡献`
-          : `${d} · ${c} contributions`;
+  if (hmGrid?.dataset.hm) {
+    let hydrated = false;
+    const hydrateHeatmap = () => {
+      if (hydrated) return;
+      hydrated = true;
+      const raw = hmGrid.dataset.hm || "";
+      const [startStr, body] = raw.split("|");
+      if (!startStr || !body) return;
+
+      const entries = body.split(",");
+      const baseTime = Date.parse(`${startStr}T00:00:00Z`);
+      const dayMs = 86_400_000;
+      const frag = document.createDocumentFragment();
+
+      for (let w = 0; w < entries.length; w += 7) {
+        const col = document.createElement("div");
+        col.className = "hm-col";
+        for (let j = 0; j < 7 && w + j < entries.length; j++) {
+          const idx = w + j;
+          const [lvl, cnt] = entries[idx].split(":");
+          const dateStr = new Date(baseTime + idx * dayMs)
+            .toISOString()
+            .slice(0, 10);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hm-cell";
+          btn.dataset.l = lvl || "0";
+          btn.dataset.d = dateStr;
+          btn.dataset.c = cnt || "0";
+          btn.setAttribute("aria-label", `${dateStr}: ${cnt || "0"}`);
+          col.appendChild(btn);
+        }
+        frag.appendChild(col);
       }
+
+      hmGrid.style.gridTemplateColumns = `repeat(${Math.ceil(entries.length / 7)}, minmax(0, 1fr))`;
+      hmGrid.appendChild(frag);
     };
-    hmGrid.addEventListener("mouseover", (e) => showCell(e.target));
-    hmGrid.addEventListener("focusin", (e) => showCell(e.target));
-    hmGrid.addEventListener("mouseleave", () => {
-      hmReadout.textContent = defaultLabel;
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            hydrateHeatmap();
+            io.disconnect();
+          }
+        },
+        { rootMargin: "420px 0px" },
+      );
+      io.observe(hmGrid);
+    } else {
+      hydrateHeatmap();
+    }
+
+    if (hmReadout) {
+      const defaultLabel = hmReadout.textContent || "";
+      const showCell = (target: EventTarget | null) => {
+        const btn = (target as HTMLElement | null)?.closest<HTMLElement>(
+          ".hm-cell",
+        );
+        if (!btn) return;
+        const d = btn.dataset.d;
+        const c = btn.dataset.c;
+        if (d && c !== undefined) {
+          hmReadout.textContent = zh
+            ? `${d} · ${c} 次贡献`
+            : `${d} · ${c} contributions`;
+        }
+      };
+      hmGrid.addEventListener("mouseover", (e) => showCell(e.target));
+      hmGrid.addEventListener("focusin", (e) => showCell(e.target));
+      hmGrid.addEventListener("mouseleave", () => {
+        hmReadout.textContent = defaultLabel;
+      });
+    }
+
+    hmPeaksBtn?.addEventListener("click", () => {
+      hydrateHeatmap();
+      const next = hmGrid.dataset.peaks === "1" ? "0" : "1";
+      hmGrid.dataset.peaks = next;
+      const on = next === "1";
+      hmPeaksBtn.setAttribute("aria-pressed", String(on));
+      hmPeaksBtn.classList.toggle("border-[var(--accent)]", on);
+      hmPeaksBtn.classList.toggle("bg-[var(--accent-soft)]", on);
+      hmPeaksBtn.classList.toggle("text-[var(--accent)]", on);
+      hmPeaksBtn.classList.toggle("border-[var(--border)]", !on);
+      hmPeaksBtn.classList.toggle("bg-[var(--surface)]", !on);
+      hmPeaksBtn.classList.toggle("text-[var(--fg-muted)]", !on);
     });
   }
 
-  hmPeaksBtn?.addEventListener("click", () => {
-    if (!hmGrid) return;
-    const next = hmGrid.dataset.peaks === "1" ? "0" : "1";
-    hmGrid.dataset.peaks = next;
-    const on = next === "1";
-    hmPeaksBtn.setAttribute("aria-pressed", String(on));
-    hmPeaksBtn.classList.toggle("border-[var(--accent)]", on);
-    hmPeaksBtn.classList.toggle("bg-[var(--accent-soft)]", on);
-    hmPeaksBtn.classList.toggle("text-[var(--accent)]", on);
-    hmPeaksBtn.classList.toggle("border-[var(--border)]", !on);
-    hmPeaksBtn.classList.toggle("bg-[var(--surface)]", !on);
-    hmPeaksBtn.classList.toggle("text-[var(--fg-muted)]", !on);
-  });
+  /* ---- 5. Projects Archive Instant Category & Search Filter ---- */
+  const projectsGrid = document.getElementById("projects-grid");
+  if (projectsGrid) {
+    const cards = Array.from(
+      projectsGrid.querySelectorAll<HTMLElement>("[data-project-card]"),
+    );
+    const catBtns = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-cat-btn]"),
+    );
+    const searchInput = document.getElementById(
+      "projects-search",
+    ) as HTMLInputElement | null;
+    const clearBtn = document.getElementById("projects-search-clear");
+    const emptyEl = document.getElementById("projects-empty");
+    const resetBtn = document.getElementById("projects-reset");
 
-  /* ---- 5. OSS Clone Button Clipboard Copy ---- */
+    let activeCat = "all";
+
+    const applyFilter = () => {
+      const q = (searchInput?.value || "").trim().toLowerCase();
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !q);
+        clearBtn.classList.toggle("inline-flex", Boolean(q));
+      }
+      let visibleCount = 0;
+      for (const card of cards) {
+        const matchCat =
+          activeCat === "all" || card.dataset.category === activeCat;
+        const matchQ = !q || (card.dataset.search || "").includes(q);
+        const show = matchCat && matchQ;
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      }
+      projectsGrid.classList.toggle("hidden", visibleCount === 0);
+      emptyEl?.classList.toggle("hidden", visibleCount > 0);
+    };
+
+    const setCat = (cat: string) => {
+      activeCat = cat;
+      for (const btn of catBtns) {
+        const on = btn.dataset.catBtn === cat;
+        btn.setAttribute("aria-pressed", String(on));
+        btn.classList.toggle("bg-[var(--cta-bg)]", on);
+        btn.classList.toggle("text-[var(--cta-fg)]", on);
+        btn.classList.toggle("border-transparent", on);
+        btn.classList.toggle("bg-[var(--surface)]", !on);
+        btn.classList.toggle("text-[var(--fg-muted)]", !on);
+        btn.classList.toggle("border-[var(--border-strong)]", !on);
+      }
+      applyFilter();
+    };
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.catBtn) setCat(btn.dataset.catBtn);
+      });
+    });
+    searchInput?.addEventListener("input", applyFilter);
+    clearBtn?.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      applyFilter();
+      searchInput?.focus();
+    });
+    resetBtn?.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      setCat("all");
+    });
+  }
+
+  /* ---- 6. OSS Clone Button Clipboard Copy ---- */
   document
     .querySelectorAll<HTMLButtonElement>("[data-clone-repo]")
     .forEach((btn) => {
@@ -257,35 +379,19 @@ if (rootEl) {
       const origHtml = btn.innerHTML;
       btn.addEventListener("click", async () => {
         const cmd = `git clone https://github.com/${repo}.git`;
-        let ok = false;
         try {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(cmd);
-            ok = true;
+            btn.innerHTML = `<svg class="size-3 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="text-[var(--accent)]">${zh ? "已复制" : "Copied"}</span>`;
+            setTimeout(() => {
+              btn.innerHTML = origHtml;
+            }, 1500);
           }
         } catch {}
-        if (!ok) {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = cmd;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            ok = document.execCommand("copy");
-            ta.remove();
-          } catch {}
-        }
-        if (ok) {
-          btn.innerHTML = `<svg class="size-3 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="text-[var(--accent)]">${zh ? "已复制" : "Copied"}</span>`;
-          setTimeout(() => {
-            btn.innerHTML = origHtml;
-          }, 1500);
-        }
       });
     });
 
-  /* ---- 6. Live UTC+8 Studio Clock ---- */
+  /* ---- 7. Live UTC+8 Studio Clock ---- */
   const clockEl = document.getElementById("utc8-clock-text");
   if (clockEl) {
     const fmt = new Intl.DateTimeFormat("en-GB", {
@@ -302,7 +408,7 @@ if (rootEl) {
     setInterval(tick, 1000);
   }
 
-  /* ---- 7. Theme, Command Menu (⌘K) & Agent Markdown View (M) ---- */
+  /* ---- 8. Theme, Command Menu (⌘K) & Agent Markdown View (M) ---- */
   let overlaysPromise: Promise<typeof import("@/lib/atelier-overlays")> | null =
     null;
   const loadOverlays = () => {

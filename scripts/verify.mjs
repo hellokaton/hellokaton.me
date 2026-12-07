@@ -1,0 +1,172 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { gzipSync } from "node:zlib";
+
+const DIST = "dist";
+const PUBLIC = "public";
+const SRC = "src";
+
+const failures = [];
+const ok = (msg) => console.log(`  ✓ ${msg}`);
+const fail = (msg) => {
+  console.error(`  ✗ ${msg}`);
+  failures.push(msg);
+};
+
+function walkFiles(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkFiles(p));
+    else out.push(p);
+  }
+  return out;
+}
+
+console.log("\n=== hellokaton.me Harness Verify ===\n");
+
+// 1. Required routes & platform files
+const requiredFiles = [
+  "index.html",
+  "zh/index.html",
+  "en/index.html",
+  "zh/projects/index.html",
+  "en/projects/index.html",
+  "llms.txt",
+  "llms-full.txt",
+  "zh.md",
+  "en.md",
+  "sitemap.xml",
+  "sw.js",
+  "b28cbc2decb0641663d9dbf4acc75f0c.txt",
+];
+for (const rel of requiredFiles) {
+  try {
+    const sz = statSync(join(DIST, rel)).size;
+    if (sz === 0) fail(`Empty output file: dist/${rel}`);
+  } catch {
+    fail(`Missing required output: dist/${rel}`);
+  }
+}
+if (failures.length === 0) {
+  ok(`All ${requiredFiles.length} required static routes & platform files present`);
+}
+
+// 2. Homepage HTML payload & zero render-blocking external CSS/fonts
+const homeHtml = readFileSync(join(DIST, "index.html"), "utf8");
+const homeRawKb = Buffer.byteLength(homeHtml, "utf8") / 1024;
+const homeGzKb = gzipSync(homeHtml, { level: 9 }).length / 1024;
+const MAX_HTML_GZ_KB = 20.0;
+if (homeGzKb <= MAX_HTML_GZ_KB) {
+  ok(
+    `Homepage HTML: ${homeRawKb.toFixed(1)} KB raw / ${homeGzKb.toFixed(1)} KB gz (budget <= ${MAX_HTML_GZ_KB} KB)`,
+  );
+} else {
+  fail(
+    `Homepage HTML gzipped ${homeGzKb.toFixed(1)} KB exceeds budget ${MAX_HTML_GZ_KB} KB`,
+  );
+}
+
+if (homeHtml.includes('rel="stylesheet"')) {
+  fail("Found render-blocking external <link rel='stylesheet'> in dist/index.html");
+} else {
+  ok("Zero render-blocking external CSS stylesheets");
+}
+
+if (homeHtml.includes("fonts.googleapis.com") || homeHtml.includes("fonts.gstatic.com")) {
+  fail("Found third-party Google Fonts reference in dist/index.html");
+} else {
+  ok("Zero third-party font origins");
+}
+
+if (
+  homeHtml.includes("data:font/woff2;base64,") &&
+  homeHtml.includes("data:image/webp;base64,")
+) {
+  ok("Inlined Taste. serif font + Hero LQIP backdrop present");
+} else {
+  fail("Missing inlined Taste. font or Hero LQIP in dist/index.html");
+}
+
+// 3. Critical JS & zero React chunks
+const astroAssets = readdirSync(join(DIST, "_astro"));
+const reactChunks = astroAssets.filter(
+  (f) => f.includes("react") || f.startsWith("client."),
+);
+if (reactChunks.length > 0) {
+  fail(`Forbidden React runtime chunks found: ${reactChunks.join(", ")}`);
+} else {
+  ok(`Zero React chunks in dist/_astro/ (${astroAssets.length} lean chunks total)`);
+}
+
+const scriptMatches = [
+  ...homeHtml.matchAll(/<script[^>]+src="\/_astro\/([^"]+)"/g),
+].map((m) => m[1]);
+const MAX_CRITICAL_JS_GZ_KB = 5.5;
+const visited = new Set();
+let totalCritRaw = 0;
+let totalCritGz = 0;
+let indirectionWrappers = 0;
+function measureJs(file) {
+  if (visited.has(file)) return;
+  visited.add(file);
+  const buf = readFileSync(join(DIST, "_astro", file));
+  if (buf.length < 120) indirectionWrappers++;
+  totalCritRaw += buf.length;
+  totalCritGz += gzipSync(buf, { level: 9 }).length;
+  const text = buf.toString("utf8");
+  for (const m of text.matchAll(/import\s*(?:[^"']*from\s*)?["']\.\/([^"']+\.js)["']/g)) {
+    measureJs(m[1]);
+  }
+}
+for (const file of scriptMatches) measureJs(file);
+if (indirectionWrappers > 0) {
+  fail(`Found ${indirectionWrappers} tiny JS wrapper chunk(s) causing an extra waterfall RTT`);
+} else if (totalCritGz / 1024 <= MAX_CRITICAL_JS_GZ_KB) {
+  ok(
+    `Homepage critical JS (${visited.size} file, 0 wrappers): ${(totalCritRaw / 1024).toFixed(1)} KB raw / ${(totalCritGz / 1024).toFixed(1)} KB gz (budget <= ${MAX_CRITICAL_JS_GZ_KB} KB)`,
+  );
+} else {
+  fail(
+    `Homepage critical JS ${(totalCritGz / 1024).toFixed(1)} KB gz exceeds budget ${MAX_CRITICAL_JS_GZ_KB} KB`,
+  );
+}
+
+// 4. Zero unreferenced dead files in public/
+const PRESERVED_PUBLIC = new Set([
+  "b28cbc2decb0641663d9dbf4acc75f0c.txt",
+  "robots.txt",
+  "manifest.json",
+  "og-card.png",
+  "hi.webp",
+  "hi-avatar.webp",
+  "sw.js",
+  "favicons/favicon.ico",
+  "favicons/favicon-16x16.png",
+  "favicons/favicon-32x32.png",
+  "favicons/apple-icon-180x180.png",
+]);
+const srcCorpus = walkFiles(SRC)
+  .map((f) => readFileSync(f, "utf8"))
+  .join("\n");
+const deadPublic = [];
+for (const file of walkFiles(PUBLIC)) {
+  const rel = relative(PUBLIC, file).replaceAll("\\", "/");
+  if (PRESERVED_PUBLIC.has(rel)) continue;
+  const base = rel.split("/").pop() || rel;
+  if (!srcCorpus.includes(rel) && !srcCorpus.includes(base)) {
+    deadPublic.push(rel);
+  }
+}
+if (deadPublic.length > 0) {
+  fail(`Unreferenced dead files in public/: ${deadPublic.join(", ")}`);
+} else {
+  ok("Zero unreferenced dead assets in public/");
+}
+
+console.log("");
+if (failures.length > 0) {
+  console.error(`FAILED: ${failures.length} harness check(s) failed.`);
+  process.exit(1);
+}
+console.log("PASSED: All Swiss-Army-Knife harness checks green!");

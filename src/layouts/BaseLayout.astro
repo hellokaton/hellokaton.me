@@ -79,6 +79,7 @@ const personJsonLd = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-icon-180x180.png" />
+    <link rel="manifest" href="/manifest.json" />
 
     {
       preloadHero && (
@@ -123,6 +124,13 @@ const personJsonLd = {
     </script>
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script is:inline>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+    </script>
     {
       umamiWebsiteId && (
         <script
@@ -149,5 +157,6 @@ const personJsonLd = {
   </head>
   <body class="antialiased min-h-dvh">
     <slot />
+    <script src="@/scripts/atelier-runtime.ts"></script>
   </body>
 </html>
