@@ -11,7 +11,7 @@ interface Props {
 
 const { locale, title, description, path = "" } = Astro.props;
 const canonical = `${PROFILE.url}/${locale}${path}`;
-const ogImage = `${PROFILE.url}/images/artifox_hero.png`;
+const ogImage = `${PROFILE.url}/og-card.png`;
 const umamiWebsiteId =
   process.env.PUBLIC_UMAMI_WEBSITE_ID ||
   process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
@@ -59,6 +59,8 @@ const personJsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="hellokaton.me" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@hellokaton" />
     <meta name="twitter:title" content={title} />
