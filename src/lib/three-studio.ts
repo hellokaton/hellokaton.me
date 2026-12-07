@@ -152,11 +152,16 @@ export function mountThreeStudio(
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(28, width / height, 0.1, 100);
+  const halfFovTan = Math.tan(THREE.MathUtils.degToRad(14));
   const updateCameraDistance = (w: number, h: number) => {
     const aspect = w / Math.max(h, 1);
-    const z = aspect < 1.35 ? 8.85 : 7.85;
+    // Guarantee full 3D bounding-sphere clearance at ANY 360° Y-swivel + ±0.36 rad X-tilt (YXZ order)
+    const zVert = 2.25 + 1.85 / halfFovTan;
+    const zHoriz = 0.6 + 2.48 / (halfFovTan * Math.max(aspect, 0.55));
+    const z = Math.max(zVert, zHoriz);
     camera.aspect = aspect;
-    camera.position.set(0, -0.02, z);
+    camera.position.set(0, 0, z);
+    camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
   };
   updateCameraDistance(width, height);
@@ -187,9 +192,10 @@ export function mountThreeStudio(
   rimLight.position.set(-4.5, 2.5, 4.5);
   scene.add(rimLight);
 
-  // ALWAYS starts facing the FRONT screen; user drags to discover the backplate sticker
+  // ALWAYS starts facing the FRONT screen; YXZ order swivels around vertical Y after X-tilt so corners never shoot up/clip!
   const root = new THREE.Group();
-  root.position.set(0, 0.22, 0);
+  root.rotation.order = "YXZ";
+  root.position.set(0, 0.12, 0);
   root.rotation.set(0.05, -0.2, 0);
   scene.add(root);
 
@@ -358,8 +364,8 @@ export function mountThreeStudio(
     if (dragging) {
       targetRotY += (e.clientX - lastX) * 0.009;
       targetRotX = Math.max(
-        -0.45,
-        Math.min(0.45, targetRotX + (e.clientY - lastY) * 0.007),
+        -0.36,
+        Math.min(0.36, targetRotX + (e.clientY - lastY) * 0.007),
       );
       lastX = e.clientX;
       lastY = e.clientY;
@@ -409,7 +415,7 @@ export function mountThreeStudio(
     const t = clock.getElapsedTime();
 
     if (!dragging && !reducedMotion) {
-      root.position.y = 0.22 + Math.sin(t * 1.1) * 0.04;
+      root.position.y = 0.12 + Math.sin(t * 1.1) * 0.035;
     }
 
     const desiredX = targetRotX + (dragging ? 0 : pointer.y * 0.08);
