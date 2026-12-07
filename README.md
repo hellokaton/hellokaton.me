@@ -90,3 +90,7 @@ PUBLIC_UMAMI_HOST=https://umami.hellokaton.me
 ## License
 
 [MIT](./LICENSE) © Katon (`@hellokaton`)
+
+## Community & Links
+
+- [LINUX DO](https://linux.do) — 真诚、友善、团结、专业，共建你我引以为荣之社区。
