@@ -25,24 +25,24 @@ const HERO_LQIP =
 const ATELIER_SCREENS = [
   { id: "artifox", label: "Artifox", image: "/images/artifox_hero.webp" },
   {
+    id: "little-years",
+    label: zh ? "少走弯路" : "Little Years",
+    image: "/images/little_years_hero.webp",
+  },
+  {
     id: "y2k-agent-themes",
     label: "Y2K Themes",
     image: "/images/y2k_themes_hero.webp",
-  },
-  {
-    id: "china-ranking",
-    label: "China Ranking",
-    image: "/images/ranking_hero.webp",
   },
 ] as const;
 
 const SELECTED_IDS = [
   "artifox",
+  "little-years",
   "y2k-agent-themes",
   "china-ranking",
   "namesage",
   "bioify",
-  "yingshu",
 ] as const;
 
 const CURATED_OSS_ORDER = [

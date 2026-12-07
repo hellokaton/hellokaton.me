@@ -120,6 +120,30 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "little-years",
+    title: "少走弯路 · Little Years",
+    subtitle: {
+      zh: "写给中国年轻父母的 20–36 个月科学养育互动小书",
+      en: "Interactive Science-Backed Parenting Field Guide (20–36m)",
+    },
+    description: {
+      zh: "不想靠打骂、又怕惯坏孩子？用 Monocle × 企鹅布面装帧打造的 13 章在线带娃实战手册，含双镜头心智图、暖金荧光划线、10 秒降温短话术，并附 /prompt.md 让 AI Agent 一句话复刻任意月龄版本。",
+      en: "A 13-chapter Monocle × Penguin clothbound web book for young parents: dual-lens mental models, 10-second de-escalation scripts, and an Agent-native /prompt.md to generate custom age editions in one sentence.",
+    },
+    category: "ai-product",
+    year: "2026",
+    metric: "Web Book · /prompt.md",
+    featured: true,
+    image: "/images/little_years_hero.webp",
+    liveUrl: "https://little-years.hellokaton.me",
+    stack: [
+      "Interactive Web Book",
+      "Editorial Design",
+      "Agent Prompt",
+      "Zero-JS Static",
+    ],
+  },
+  {
     id: "y2k-agent-themes",
     title: "Y2K Agent Themes",
     subtitle: {
