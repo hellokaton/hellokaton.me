@@ -147,7 +147,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "y2k-agent-themes",
     title: "Y2K Agent Themes",
     subtitle: {
-      zh: "2008 网吧风 AI 编程工具皮肤套件",
+      zh: "2008 网吧风 AI 编程工具主题皮肤",
       en: "2008 Chinese Netcafé Skins for AI Coding Agents",
     },
     description: {
