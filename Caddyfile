@@ -1,0 +1,68 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:80} {
+	log {
+		format json
+	}
+
+	respond /health 200
+
+	header {
+		X-XSS-Protection "1; mode=block"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Canonical 301 redirects (eliminate trailing-slash & /zh duplicates)
+	redir /zh / 301
+	redir /en /en/ 301
+	redir /zh/projects /zh/projects/ 301
+	redir /en/projects /en/projects/ 301
+
+	root * /app/dist
+
+	@immutable path /_astro/* /fonts/* /images/* /favicons/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	encode {
+		gzip
+		zstd
+	}
+
+	# Static Astro routes only — NO SPA /index.html fallback so missing URLs return real 404
+	@existing file {
+		try_files {path} {path}/index.html
+	}
+	handle @existing {
+		rewrite * {http.matchers.file.relative}
+		file_server {
+			hide .git
+			hide .env*
+		}
+	}
+
+	handle {
+		error 404
+	}
+
+	handle_errors {
+		@404 expression `{err.status_code} == 404`
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}
