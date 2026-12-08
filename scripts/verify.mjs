@@ -218,6 +218,19 @@ if (sitemapUrls.length === 0) {
       fail(`Internal link to non-canonical /zh/ found in ${htmlFile}`);
       seoFailures++;
     }
+
+    if (!html.includes('"@type":"Organization"')) {
+      fail(`Missing Organization JSON-LD schema in ${htmlFile}`);
+      seoFailures++;
+    }
+
+    if (
+      url.endsWith("/projects/") &&
+      !html.includes('"@type":"ItemList"')
+    ) {
+      fail(`Missing ItemList JSON-LD schema on collection page ${htmlFile}`);
+      seoFailures++;
+    }
   }
 
   const zhAliasHtml = readFileSync(join(DIST, "zh/index.html"), "utf8");

@@ -1,5 +1,5 @@
 ---
-import { PROFILE } from "@/data/profile";
+import { PROFILE, PROJECTS } from "@/data/profile";
 import "@/styles/global.css";
 
 interface Props {
@@ -38,51 +38,97 @@ const umamiHost =
   "https://umami.hellokaton.me";
 const umamiScriptSrc = `${umamiHost.replace(/\/$/, "")}/script.js`;
 
+const structuredDataGraph: Record<string, unknown>[] = [
+  {
+    "@type": "Person",
+    "@id": `${PROFILE.url}/#person`,
+    name: PROFILE.name,
+    alternateName: [PROFILE.handle, PROFILE.formerly],
+    url: `${PROFILE.url}/`,
+    image: `${PROFILE.url}${PROFILE.avatar}`,
+    jobTitle: "AI Native Builder & Open-Source Author",
+    knowsAbout: [
+      "AI Agent Harnesses",
+      "Model Context Protocol (MCP)",
+      "TypeScript",
+      "Astro",
+      "Java",
+      "Open Source Software",
+    ],
+    sameAs: [
+      "https://github.com/hellokaton",
+      "https://x.com/hellokaton",
+      "https://youtube.com/@hellokaton",
+      "https://www.zhihu.com/people/hellokaton",
+    ],
+  },
+  {
+    "@type": "Organization",
+    "@id": `${PROFILE.url}/#organization`,
+    name: "hellokaton",
+    alternateName: ["Katon Studio", "hellokaton.me"],
+    url: `${PROFILE.url}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${PROFILE.url}/favicons/apple-icon-180x180.png`,
+      width: 180,
+      height: 180,
+    },
+    image: ogImage,
+    description:
+      "Independent AI-native software studio and open-source workshop founded by Katon (@hellokaton), crafting Artifox, Agent Harnesses, MCP servers, and developer tools.",
+    founder: { "@id": `${PROFILE.url}/#person` },
+    sameAs: [
+      "https://github.com/hellokaton",
+      "https://x.com/hellokaton",
+      "https://youtube.com/@hellokaton",
+      "https://www.zhihu.com/people/hellokaton",
+    ],
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${PROFILE.url}/#website`,
+    url: `${PROFILE.url}/`,
+    name: "hellokaton.me",
+    inLanguage: ["zh-CN", "en"],
+    publisher: { "@id": `${PROFILE.url}/#organization` },
+  },
+  {
+    "@type": isHome ? "ProfilePage" : "CollectionPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: locale === "zh" ? "zh-CN" : "en",
+    isPartOf: { "@id": `${PROFILE.url}/#website` },
+    mainEntity: isHome
+      ? { "@id": `${PROFILE.url}/#person` }
+      : { "@id": `${canonical}#itemlist` },
+  },
+];
+
+if (!isHome && cleanPath === "projects") {
+  structuredDataGraph.push({
+    "@type": "ItemList",
+    "@id": `${canonical}#itemlist`,
+    name:
+      locale === "zh"
+        ? "Katon 全部作品与开源档案"
+        : "Katon Artifacts & Open-Source Archive",
+    numberOfItems: PROJECTS.length,
+    itemListElement: PROJECTS.map((p, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: p.title,
+      description: p.description[locale],
+      url: p.liveUrl || p.repoUrl || canonical,
+    })),
+  });
+}
+
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${PROFILE.url}/#person`,
-      name: PROFILE.name,
-      alternateName: [PROFILE.handle, PROFILE.formerly],
-      url: `${PROFILE.url}/`,
-      image: `${PROFILE.url}${PROFILE.avatar}`,
-      jobTitle: "AI Native Builder & Open-Source Author",
-      knowsAbout: [
-        "AI Agent Harnesses",
-        "Model Context Protocol (MCP)",
-        "TypeScript",
-        "Astro",
-        "Java",
-        "Open Source Software",
-      ],
-      sameAs: [
-        "https://github.com/hellokaton",
-        "https://x.com/hellokaton",
-        "https://youtube.com/@hellokaton",
-        "https://www.zhihu.com/people/hellokaton",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${PROFILE.url}/#website`,
-      url: `${PROFILE.url}/`,
-      name: "hellokaton.me",
-      inLanguage: ["zh-CN", "en"],
-      publisher: { "@id": `${PROFILE.url}/#person` },
-    },
-    {
-      "@type": isHome ? "ProfilePage" : "CollectionPage",
-      "@id": `${canonical}#webpage`,
-      url: canonical,
-      name: title,
-      description,
-      inLanguage: locale === "zh" ? "zh-CN" : "en",
-      isPartOf: { "@id": `${PROFILE.url}/#website` },
-      mainEntity: { "@id": `${PROFILE.url}/#person` },
-    },
-  ],
+  "@graph": structuredDataGraph,
 };
 ---
 
