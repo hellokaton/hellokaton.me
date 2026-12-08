@@ -270,10 +270,10 @@ export function openCommandMenu(
     },
     {
       group: "actions",
-      title: zh ? "Switch to English (/en)" : "切换到中文 (/zh)",
+      title: zh ? "Switch to English (/en/)" : "切换到中文 (/)",
       searchText: "language english chinese 语言",
       run: () => {
-        const next = zh ? "/en/" : "/zh/";
+        const next = zh ? "/en/" : "/";
         window.location.href = `${next}${window.location.search}`;
       },
     },

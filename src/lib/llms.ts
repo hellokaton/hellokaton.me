@@ -100,7 +100,7 @@ export function buildMarkdownMirror(locale: "en" | "zh"): string {
 ${list}
 
 ## ${isZh ? "联系与链接" : "Links"}
-- Website: ${PROFILE.url}/${locale}
+- Website: ${locale === "zh" ? `${PROFILE.url}/` : `${PROFILE.url}/en/`}
 - Agent Index: ${PROFILE.url}/llms.txt
 - GitHub: https://github.com/${PROFILE.handle}
 - X: https://x.com/${PROFILE.handle}

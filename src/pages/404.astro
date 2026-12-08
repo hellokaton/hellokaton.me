@@ -1,0 +1,42 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="zh"
+  title="404 — Page Not Found · hellokaton.me"
+  description="The requested page could not be found on hellokaton.me."
+  noindex={true}
+>
+  <main class="min-h-dvh flex items-center justify-center px-6 bg-[var(--bg)] text-[var(--fg)]">
+    <div class="max-w-md w-full border border-[var(--border)] bg-[var(--surface)] rounded-[6px] p-8 space-y-5">
+      <div class="font-mono text-xs tracking-wider uppercase text-[var(--accent)]">
+        HTTP 404 · Not Found
+      </div>
+      <h1 class="text-2xl font-semibold tracking-tight">页面不存在 / Page Not Found</h1>
+      <p class="text-sm text-[var(--fg-muted)] leading-relaxed">
+        你访问的路径已迁移或不存在。可以返回首页或查看全部作品档案。
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-2 text-xs font-mono">
+        <a
+          href="/"
+          class="inline-flex items-center h-9 px-4 rounded-[4px] bg-[var(--fg)] text-[var(--bg)] font-medium hover:opacity-90 transition-opacity"
+        >
+          返回中文首页 /
+        </a>
+        <a
+          href="/en/"
+          class="inline-flex items-center h-9 px-4 rounded-[4px] border border-[var(--border-strong)] text-[var(--fg)] hover:border-[var(--accent)] transition-colors"
+        >
+          English Home
+        </a>
+        <a
+          href="/zh/projects/"
+          class="inline-flex items-center h-9 px-4 rounded-[4px] border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+        >
+          全部作品
+        </a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

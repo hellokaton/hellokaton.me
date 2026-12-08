@@ -9,6 +9,7 @@ interface Props {
   path?: string;
   canonicalUrl?: string;
   preloadHero?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -18,8 +19,15 @@ const {
   path = "",
   canonicalUrl,
   preloadHero = false,
+  noindex = false,
 } = Astro.props;
-const canonical = canonicalUrl ?? `${PROFILE.url}/${locale}${path}`;
+
+const cleanPath = path.replace(/^\/+|\/+$/g, "");
+const isHome = cleanPath.length === 0;
+const zhUrl = isHome ? `${PROFILE.url}/` : `${PROFILE.url}/zh/${cleanPath}/`;
+const enUrl = isHome ? `${PROFILE.url}/en/` : `${PROFILE.url}/en/${cleanPath}/`;
+const xDefaultUrl = zhUrl;
+const canonical = canonicalUrl ?? (locale === "zh" ? zhUrl : enUrl);
 const ogImage = `${PROFILE.url}/og-card.png`;
 const umamiWebsiteId =
   process.env.PUBLIC_UMAMI_WEBSITE_ID ||
@@ -30,19 +38,50 @@ const umamiHost =
   "https://umami.hellokaton.me";
 const umamiScriptSrc = `${umamiHost.replace(/\/$/, "")}/script.js`;
 
-const personJsonLd = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: PROFILE.name,
-  alternateName: [PROFILE.handle, PROFILE.formerly],
-  url: canonical,
-  image: `${PROFILE.url}${PROFILE.avatar}`,
-  jobTitle: "AI Native Builder & Open-Source Author",
-  sameAs: [
-    "https://github.com/hellokaton",
-    "https://x.com/hellokaton",
-    "https://youtube.com/@hellokaton",
-    "https://www.zhihu.com/people/hellokaton",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${PROFILE.url}/#person`,
+      name: PROFILE.name,
+      alternateName: [PROFILE.handle, PROFILE.formerly],
+      url: `${PROFILE.url}/`,
+      image: `${PROFILE.url}${PROFILE.avatar}`,
+      jobTitle: "AI Native Builder & Open-Source Author",
+      knowsAbout: [
+        "AI Agent Harnesses",
+        "Model Context Protocol (MCP)",
+        "TypeScript",
+        "Astro",
+        "Java",
+        "Open Source Software",
+      ],
+      sameAs: [
+        "https://github.com/hellokaton",
+        "https://x.com/hellokaton",
+        "https://youtube.com/@hellokaton",
+        "https://www.zhihu.com/people/hellokaton",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${PROFILE.url}/#website`,
+      url: `${PROFILE.url}/`,
+      name: "hellokaton.me",
+      inLanguage: ["zh-CN", "en"],
+      publisher: { "@id": `${PROFILE.url}/#person` },
+    },
+    {
+      "@type": isHome ? "ProfilePage" : "CollectionPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: locale === "zh" ? "zh-CN" : "en",
+      isPartOf: { "@id": `${PROFILE.url}/#website` },
+      mainEntity: { "@id": `${PROFILE.url}/#person` },
+    },
   ],
 };
 ---
@@ -55,10 +94,17 @@ const personJsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090807" />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh" href={`${PROFILE.url}/zh${path}`} />
-    <link rel="alternate" hreflang="en" href={`${PROFILE.url}/en${path}`} />
-    <link rel="alternate" hreflang="x-default" href={`${PROFILE.url}${path || "/"}`} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="zh" href={zhUrl} />
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+        </>
+      )
+    }
     <link rel="describedby" href="/llms.txt" />
     <link rel="alternate" type="text/markdown" href={`/${locale}.md`} />
 
@@ -123,7 +169,7 @@ const personJsonLd = {
       })();
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script is:inline>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {

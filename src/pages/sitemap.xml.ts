@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { PROFILE } from "@/data/profile";
 
-const ROUTES = ["/zh/", "/en/", "/zh/projects/", "/en/projects/", "/llms.txt"];
+const ROUTES = ["/", "/en/", "/zh/projects/", "/en/projects/"];
 
 export const GET: APIRoute = () => {
   const now = new Date().toISOString();

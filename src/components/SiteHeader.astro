@@ -7,12 +7,12 @@ interface Props {
   isRoot?: boolean;
 }
 
-const { locale, currentPath = "home", isRoot = false } = Astro.props;
+const { locale, currentPath = "home" } = Astro.props;
 const zh = locale === "zh";
 
-const homeBaseHref = isRoot ? "/" : `/${locale}/`;
+const homeBaseHref = zh ? "/" : "/en/";
 const projectsBaseHref = `/${locale}/projects/`;
-const zhBaseHref = currentPath === "projects" ? "/zh/projects/" : "/zh/";
+const zhBaseHref = currentPath === "projects" ? "/zh/projects/" : "/";
 const enBaseHref = currentPath === "projects" ? "/en/projects/" : "/en/";
 ---
 

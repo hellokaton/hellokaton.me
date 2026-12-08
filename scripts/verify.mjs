@@ -37,6 +37,7 @@ const requiredFiles = [
   "zh.md",
   "en.md",
   "sitemap.xml",
+  "404.html",
   "sw.js",
   "b28cbc2decb0641663d9dbf4acc75f0c.txt",
 ];
@@ -162,6 +163,88 @@ if (deadPublic.length > 0) {
   fail(`Unreferenced dead files in public/: ${deadPublic.join(", ")}`);
 } else {
   ok("Zero unreferenced dead assets in public/");
+}
+
+// 5. Technical SEO & AI Discoverability invariants
+const SITE = "https://hellokaton.me";
+const sitemapXml = readFileSync(join(DIST, "sitemap.xml"), "utf8");
+const sitemapUrls = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(
+  (m) => m[1],
+);
+if (sitemapUrls.length === 0) {
+  fail("dist/sitemap.xml contains no <loc> entries");
+} else {
+  const sitemapSet = new Set(sitemapUrls);
+  let seoFailures = 0;
+
+  if (sitemapUrls.some((u) => !u.endsWith("/") || u.endsWith(".txt"))) {
+    fail(
+      `Sitemap must only contain trailing-slash HTML URLs: ${sitemapUrls.join(", ")}`,
+    );
+    seoFailures++;
+  }
+
+  for (const url of sitemapUrls) {
+    const relPath = url.replace(SITE, "").replace(/^\/+/, "");
+    const htmlFile = join(DIST, relPath, "index.html");
+    let html = "";
+    try {
+      html = readFileSync(htmlFile, "utf8");
+    } catch {
+      fail(`Sitemap URL ${url} missing built file ${htmlFile}`);
+      seoFailures++;
+      continue;
+    }
+
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (canonical !== url) {
+      fail(`Canonical mismatch on ${htmlFile}: got ${canonical}, expected ${url}`);
+      seoFailures++;
+    }
+
+    const hreflangs = [
+      ...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g),
+    ];
+    for (const [, lang, href] of hreflangs) {
+      if (!sitemapSet.has(href)) {
+        fail(
+          `Broken/non-canonical hreflang="${lang}" (${href}) on ${htmlFile} — not in sitemap`,
+        );
+        seoFailures++;
+      }
+    }
+
+    if (html.includes('href="/zh/"')) {
+      fail(`Internal link to non-canonical /zh/ found in ${htmlFile}`);
+      seoFailures++;
+    }
+  }
+
+  const zhAliasHtml = readFileSync(join(DIST, "zh/index.html"), "utf8");
+  const zhAliasCanonical = zhAliasHtml.match(
+    /<link rel="canonical" href="([^"]+)"/,
+  )?.[1];
+  if (zhAliasCanonical !== `${SITE}/`) {
+    fail(
+      `dist/zh/index.html must canonicalize to ${SITE}/ (got ${zhAliasCanonical})`,
+    );
+    seoFailures++;
+  }
+
+  const notFoundHtml = readFileSync(join(DIST, "404.html"), "utf8");
+  if (
+    !notFoundHtml.includes('content="noindex, nofollow"') ||
+    notFoundHtml.includes('rel="canonical"')
+  ) {
+    fail("dist/404.html must have noindex, nofollow and no rel=canonical");
+    seoFailures++;
+  }
+
+  if (seoFailures === 0) {
+    ok(
+      `SEO & hreflang invariants green (${sitemapUrls.length} canonical URLs, 0 non-canonical links, 404.html ready)`,
+    );
+  }
 }
 
 console.log("");
