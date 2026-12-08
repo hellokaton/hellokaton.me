@@ -1,6 +1,5 @@
-const CACHE_NAME = "hk-atelier-v1";
+const CACHE_NAME = "hk-atelier-v2";
 const PRECACHE_URLS = [
-  "/",
   "/fonts/geist-latin.woff2",
   "/fonts/geist-mono-latin.woff2",
   "/hi-avatar.webp",
@@ -39,12 +38,40 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Never intercept Agent raw endpoints or non-cacheable probes
-  if (url.pathname.endsWith(".txt") || url.pathname.endsWith(".xml")) return;
+  if (
+    url.pathname.endsWith(".txt") ||
+    url.pathname.endsWith(".xml") ||
+    url.pathname.endsWith(".md")
+  ) {
+    return;
+  }
 
-  // Stale-While-Revalidate: return local cache in ~3-8ms, refresh silently in background
+  // HTML navigations: Network-First so new deploys show immediately on first visit (cache fallback offline)
+  const isNav =
+    req.mode === "navigate" ||
+    (req.headers.get("accept") || "").includes("text/html");
+  if (isNav) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.type === "basic") {
+            const copy = res.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((c) => c.put(req, copy))
+              .catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true })),
+    );
+    return;
+  }
+
+  // Static assets (fonts, images, hashed /_astro/*): Cache-First + background refresh
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: req.mode === "navigate" });
+      const cached = await cache.match(req);
       const networkFetch = fetch(req)
         .then((res) => {
           if (res && res.ok && res.type === "basic") {
