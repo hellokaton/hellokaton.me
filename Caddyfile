@@ -28,6 +28,7 @@
 
 	# Canonical 301 redirects (eliminate trailing-slash & /zh duplicates)
 	redir /zh / 301
+	redir /zh/ / 301
 	redir /en /en/ 301
 	redir /zh/projects /zh/projects/ 301
 	redir /en/projects /en/projects/ 301

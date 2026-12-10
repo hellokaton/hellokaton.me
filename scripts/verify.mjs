@@ -253,6 +253,20 @@ if (sitemapUrls.length === 0) {
     seoFailures++;
   }
 
+  const caddyfile = readFileSync("Caddyfile", "utf8");
+  for (const rule of [
+    "redir /zh / 301",
+    "redir /zh/ / 301",
+    "redir /en /en/ 301",
+    "redir /zh/projects /zh/projects/ 301",
+    "redir /en/projects /en/projects/ 301",
+  ]) {
+    if (!caddyfile.includes(rule)) {
+      fail(`Missing canonical redirect rule in Caddyfile: ${rule}`);
+      seoFailures++;
+    }
+  }
+
   if (seoFailures === 0) {
     ok(
       `SEO & hreflang invariants green (${sitemapUrls.length} canonical URLs, 0 non-canonical links, 404.html ready)`,
