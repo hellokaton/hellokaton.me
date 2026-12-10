@@ -1,5 +1,5 @@
 ---
-import { PROFILE, PROJECTS } from "@/data/profile";
+import { localizeTitle, PROFILE, PROJECTS } from "@/data/profile";
 import "@/styles/global.css";
 
 interface Props {
@@ -76,7 +76,7 @@ const structuredDataGraph: Record<string, unknown>[] = [
     },
     image: ogImage,
     description:
-      "Independent AI-native software studio and open-source workshop founded by Katon (@hellokaton), crafting Artifox, Agent Harnesses, MCP servers, and developer tools.",
+      "Independent AI software studio and open-source workshop by Katon (@hellokaton), building Blade 3.0, Artifox, Agent Skills, and MCP servers.",
     founder: { "@id": `${PROFILE.url}/#person` },
     sameAs: [
       "https://github.com/hellokaton",
@@ -114,12 +114,12 @@ if (!isHome && cleanPath === "projects") {
     name:
       locale === "zh"
         ? "Katon 全部作品与开源档案"
-        : "Katon Artifacts & Open-Source Archive",
+        : "Katon — Work & Open Source",
     numberOfItems: PROJECTS.length,
     itemListElement: PROJECTS.map((p, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
-      name: p.title,
+      name: localizeTitle(p.title, locale),
       description: p.description[locale],
       url: p.liveUrl || p.repoUrl || canonical,
     })),

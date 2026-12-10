@@ -2,7 +2,11 @@
 import FloatingDock from "@/components/FloatingDock.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
-import { PROJECTS, type ProjectCategory } from "@/data/profile";
+import {
+  localizeTitle,
+  PROJECTS,
+  type ProjectCategory,
+} from "@/data/profile";
 
 interface Props {
   locale: "zh" | "en";
@@ -60,13 +64,13 @@ const categories = [
           <div class="space-y-6 pb-8 border-b border-[var(--border)]">
             <div class="space-y-2">
               <h1 class="text-3xl font-semibold tracking-[-0.03em] text-[var(--fg)]">
-                {zh ? "全部作品与开源档案" : "Artifacts & Open-Source Archive"}
+                {zh ? "全部作品与开源档案" : "Work & Open Source"}
               </h1>
               <p class="text-sm text-[var(--fg-muted)] max-w-[58ch]">
                 {
                   zh
                     ? "AI 原生产品、Agent Skills、MCP 服务端、浏览器插件与底层框架。"
-                    : "AI-native products, Agent Skills, MCP servers, extensions, and frameworks."
+                    : "AI products, Agent Skills, MCP servers, browser extensions, and open-source frameworks."
                 }
               </p>
             </div>
@@ -104,7 +108,7 @@ const categories = [
                   id="projects-search"
                   type="text"
                   autocomplete="off"
-                  placeholder={zh ? "搜索作品或技术栈..." : "Search artifacts..."}
+                  placeholder={zh ? "搜索作品或技术栈..." : "Search projects or stack..."}
                   class="w-full h-9 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] pl-8 pr-8 text-xs text-[var(--fg)] placeholder:text-[var(--fg-muted)]"
                 />
                 <button
@@ -127,7 +131,7 @@ const categories = [
               {
                 zh
                   ? "没有匹配的作品，试试切换分类或清空搜索词。"
-                  : "No matching artifacts found."
+                  : "No matching projects found."
               }
             </p>
             <button
@@ -144,11 +148,13 @@ const categories = [
             class="pt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {
-              PROJECTS.map((project) => (
+              PROJECTS.map((project) => {
+                const title = localizeTitle(project.title, locale);
+                return (
                 <article
                   data-project-card
                   data-category={project.category}
-                  data-search={`${project.title} ${project.description[locale]} ${project.stack.join(" ")}`.toLowerCase()}
+                  data-search={`${title} ${project.description[locale]} ${project.stack.join(" ")}`.toLowerCase()}
                   class="group specular-card rounded-[6px] p-4 flex flex-col justify-between space-y-4 hover:border-[var(--border-strong)] transition-colors"
                 >
                   <div class="space-y-3">
@@ -161,7 +167,7 @@ const categories = [
                       >
                         <img
                           src={project.image}
-                          alt={project.title}
+                          alt={title}
                           width={640}
                           height={400}
                           loading="lazy"
@@ -191,7 +197,7 @@ const categories = [
                           {project.year}
                         </span>
                         <span class="text-base font-semibold text-[var(--fg)]">
-                          {project.title}
+                          {title}
                         </span>
                         <span class="font-mono text-xs text-[var(--fg-muted)]">
                           {project.metric}
@@ -202,7 +208,7 @@ const categories = [
                     <div class="space-y-1.5">
                       <div class="flex items-center justify-between gap-2">
                         <h2 class="text-sm font-semibold text-[var(--fg)]">
-                          {project.title}
+                          {title}
                         </h2>
                         <span
                           class={`px-2 py-0.5 rounded-[3px] border font-mono text-xs shrink-0 ${CATEGORY_BADGE[project.category]}`}
@@ -248,7 +254,8 @@ const categories = [
                     </div>
                   </div>
                 </article>
-              ))
+                );
+              })
             }
           </div>
         </div>

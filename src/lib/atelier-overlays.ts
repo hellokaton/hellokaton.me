@@ -1,4 +1,4 @@
-import { OSS_LEDGER, PROFILE, PROJECTS } from "@/data/profile";
+import { localizeTitle, OSS_LEDGER, PROFILE, PROJECTS } from "@/data/profile";
 import { buildLlmsTxt, buildMarkdownMirror } from "@/lib/llms";
 
 type Locale = "zh" | "en";
@@ -78,7 +78,7 @@ export function toggleAgentView(locale: Locale, forceState?: boolean): void {
 
   const agentPrompt = zh
     ? `阅读 ${PROFILE.url}/llms.txt 并总结 Katon (@hellokaton) 的核心开源项目、AI 产品与技术方向。`
-    : `Read ${PROFILE.url}/llms.txt and summarize Katon (@hellokaton)'s core open-source systems, AI products, and engineering focus.`;
+    : `Read ${PROFILE.url}/llms.txt and summarize Katon (@hellokaton)'s open-source projects, AI products, and engineering work.`;
 
   const wrapper = document.createElement("div");
   wrapper.id = "atelier-agent-view";
@@ -281,7 +281,7 @@ export function openCommandMenu(
       group: "actions",
       title: zh
         ? `全部作品档案 (${PROJECTS.length})`
-        : `All Artifacts Archive (${PROJECTS.length})`,
+        : `All Projects (${PROJECTS.length})`,
       searchText: "projects 全部作品 archive",
       run: () => {
         window.location.href = `/${locale}/projects/${window.location.search}`;
@@ -313,18 +313,21 @@ export function openCommandMenu(
         closeCommandMenu();
       },
     },
-    ...PROJECTS.map<CmdEntry>((p) => ({
-      group: "artifacts",
-      title: p.title,
-      subtitle: p.subtitle[locale],
-      meta: `${p.metric} ↗`,
-      searchText: `${p.title} ${p.subtitle[locale]} ${p.stack.join(" ")}`,
-      run: () => {
-        const href = p.liveUrl || p.repoUrl;
-        if (href) window.open(href, "_blank", "noopener,noreferrer");
-        closeCommandMenu();
-      },
-    })),
+    ...PROJECTS.map<CmdEntry>((p) => {
+      const title = localizeTitle(p.title, locale);
+      return {
+        group: "artifacts",
+        title,
+        subtitle: p.subtitle[locale],
+        meta: `${p.metric} ↗`,
+        searchText: `${title} ${p.subtitle[locale]} ${p.stack.join(" ")}`,
+        run: () => {
+          const href = p.liveUrl || p.repoUrl;
+          if (href) window.open(href, "_blank", "noopener,noreferrer");
+          closeCommandMenu();
+        },
+      };
+    }),
     ...OSS_LEDGER.map<CmdEntry>((r) => ({
       group: "oss",
       title: r.fullName,
@@ -346,7 +349,7 @@ export function openCommandMenu(
         <input data-cmdk-input type="text" autocomplete="off" spellcheck="false" placeholder="${
           zh
             ? `搜索 ${PROJECTS.length} 件作品、开源仓或执行快捷操作...`
-            : `Search ${PROJECTS.length} artifacts, repos, or actions...`
+            : `Search ${PROJECTS.length} projects, repos, or actions...`
         }" class="h-full w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none" />
         <span data-cmdk-copied style="display:none" class="items-center gap-1 rounded-[2px] bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-500 shrink-0"></span>
         <button type="button" data-cmdk-esc class="h-6 px-2 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg)] font-mono text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer shrink-0">ESC</button>
@@ -382,7 +385,7 @@ export function openCommandMenu(
     actions: zh ? "快捷操作 · ACTIONS" : "ACTIONS",
     artifacts: zh
       ? `全部作品 · ARTIFACTS (${PROJECTS.length})`
-      : `ARTIFACTS (${PROJECTS.length})`,
+      : `PROJECTS (${PROJECTS.length})`,
     oss: zh ? "开源仓库 · OPEN SOURCE" : "OPEN SOURCE",
   };
 

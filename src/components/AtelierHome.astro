@@ -3,6 +3,7 @@ import FloatingDock from "@/components/FloatingDock.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import {
+  localizeTitle,
   OSS_LEDGER,
   PROFILE,
   PROJECTS,
@@ -127,11 +128,10 @@ const STACK_ITEMS = [
                   <>
                     Code is infinite.
                     <br />
-                    Sculpting what&apos;s next with{" "}
                     <span class="font-serif italic font-normal text-[var(--accent)]">
-                      taste
-                    </span>
-                    .
+                      Taste
+                    </span>{" "}
+                    is the edge.
                   </>
                 )
               }
@@ -141,7 +141,7 @@ const STACK_ITEMS = [
               {
                 zh
                   ? "我是 Katon。24k+ GitHub Stars 开源作者，正用多 Agent 编排持续交付有品味的 AI 产品、Skills 与开源基础设施。"
-                  : "I'm Katon—24k+ GitHub stars in open source, now orchestrating autonomous agents to ship opinionated AI products, Skills, and developer tools."
+                  : "I'm Katon—24k+ GitHub stars in open source, now building AI products, Agent Skills, and dev tools with coding agents."
               }
             </p>
 
@@ -296,13 +296,13 @@ const STACK_ITEMS = [
           <div class="flex items-start justify-between gap-4">
             <div class="space-y-0.5">
               <h2 class="font-mono text-xs tracking-wider text-[var(--fg-subtle)]">
-                SELECTED ARTIFACTS
+                {zh ? "SELECTED ARTIFACTS" : "SELECTED WORK"}
               </h2>
               <p class="text-xs text-[var(--fg-muted)]">
                 {
                   zh
                     ? "精选 6 件最具视觉与工程代表性的 AI 产品、Agent Skills 与工具"
-                    : "6 visually selected AI products, Agent Skills, and developer tools"
+                    : "Six handpicked AI products, Agent Skills, and dev tools."
                 }
               </p>
             </div>
@@ -320,6 +320,7 @@ const STACK_ITEMS = [
             {
               selectedCards.map((item) => {
                 const badge = CATEGORY_BADGE[item.category];
+                const title = localizeTitle(item.title, locale);
                 return (
                   <div
                     data-tilt
@@ -335,7 +336,7 @@ const STACK_ITEMS = [
                         {item.image && (
                           <img
                             src={item.image}
-                            alt={item.title}
+                            alt={title}
                             width={640}
                             height={400}
                             loading="lazy"
@@ -348,7 +349,7 @@ const STACK_ITEMS = [
                       <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
                           <h3 class="text-sm font-semibold text-[var(--fg)] truncate">
-                            {item.title}
+                            {title}
                           </h3>
                           <span class="px-1.5 py-0.5 rounded-[3px] border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono text-xs text-[var(--accent)] shrink-0">
                             {badge[locale]}
@@ -375,7 +376,7 @@ const STACK_ITEMS = [
                   {starsK}
                 </div>
                 <div class="font-mono text-xs text-[var(--fg-subtle)]">
-                  {zh ? "GitHub 累计开源 Stars" : "Cumulative GitHub Stars"}
+                  {zh ? "GitHub 累计开源 Stars" : "GitHub Stars"}
                 </div>
               </div>
               <span class="size-9 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] inline-flex items-center justify-center shrink-0">
@@ -389,7 +390,7 @@ const STACK_ITEMS = [
                   {commitsFull}
                 </div>
                 <div class="font-mono text-xs text-[var(--fg-subtle)]">
-                  {zh ? "近 12 个月工程提交" : "12-Month Contributions"}
+                  {zh ? "近 12 个月工程提交" : "Contributions (12m)"}
                 </div>
               </div>
               <span class="size-9 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] inline-flex items-center justify-center shrink-0">
@@ -403,7 +404,7 @@ const STACK_ITEMS = [
                   46K+
                 </div>
                 <div class="font-mono text-xs text-[var(--fg-subtle)]">
-                  {zh ? "X · YouTube · 小红书" : "X · YouTube · XHS Reach"}
+                  {zh ? "X · YouTube · 小红书" : "X · YouTube · RedNote"}
                 </div>
               </div>
               <span class="size-9 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] inline-flex items-center justify-center shrink-0">
@@ -433,7 +434,7 @@ const STACK_ITEMS = [
                   class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] font-mono text-xs active:scale-[0.97] transition-colors cursor-pointer"
                 >
                   <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-                  <span>{zh ? "高产爆发日" : "Peak Bursts"}</span>
+                  <span>{zh ? "高产爆发日" : "Peak Days"}</span>
                 </button>
 
                 <div class="hidden sm:flex items-center gap-1.5 font-mono text-xs text-[var(--fg-subtle)]">
@@ -475,7 +476,7 @@ const STACK_ITEMS = [
                 {
                   zh
                     ? "前沿 AI / MCP 工具链与十年千星底层开源代表作"
-                    : "AI-era MCP & CLI tooling alongside foundational high-star open source"
+                    : "MCP servers and CLIs for the AI era, plus long-running open-source libraries."
                 }
               </p>
             </div>
