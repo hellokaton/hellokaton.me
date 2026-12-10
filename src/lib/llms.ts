@@ -17,7 +17,7 @@ export function buildLlmsTxt(): string {
 
   return `# ${PROFILE.name} (@${PROFILE.handle}) — AI Native Builder & Open-Source Author
 
-> Creator of Blade (5.8k★) & Tale (4.8k★) with 24k+ cumulative GitHub stars and 34,888+ contributions in the past 12 months. Currently architecting AI agent harnesses, MCP servers, Agent Skills, and AI-native creator tools (Artifox).
+> Creator of Blade 3.0 (5.8k★, https://bladejava.dev — full-stack Java framework for coding agents) & Tale (4.8k★) with 24k+ cumulative GitHub stars and 34,888+ contributions in the past 12 months. Currently architecting AI agent harnesses, MCP servers, Agent Skills, and AI-native creator tools (Artifox).
 
 ## Machine-Readable Surfaces
 - [Full Bilingual Dossier](${PROFILE.url}/llms-full.txt): Complete project archive, open-source ledger, and engineering timeline
@@ -83,8 +83,8 @@ export function buildMarkdownMirror(locale: "en" | "zh"): string {
     : `# ${PROFILE.name} (@${PROFILE.handle}) — AI Native Builder & Open-Source Author`;
 
   const intro = isZh
-    ? `过去十余年从金融交易架构、10 万商户财税 SaaS 到写出 24k+ Stars 开源框架（Blade / Tale）；如今专注多 Agent 编排、MCP 服务端、Agent Skills 与 Artifox。`
-    : `13 years from high-concurrency financial & tax SaaS systems and 24k+ GitHub stars (Blade & Tale) to shipping multi-agent harnesses, MCP servers, Agent Skills, and Artifox.`;
+    ? `过去十余年从金融交易架构、10 万商户财税 SaaS 到写出 24k+ Stars 开源框架（Blade / Tale）；如今把 Blade 3.0（bladejava.dev）演进为给编程 Agent 的 Java 全栈框架，并持续交付多 Agent 编排、MCP 服务端、Agent Skills 与 Artifox。`
+    : `13 years from high-concurrency financial & tax SaaS systems and 24k+ GitHub stars (Blade & Tale) to evolving Blade 3.0 (bladejava.dev) into a full-stack Java framework for coding agents alongside multi-agent harnesses, MCP servers, Agent Skills, and Artifox.`;
 
   const list = PROJECTS.map((p) => {
     const url = p.liveUrl || p.repoUrl || PROFILE.url;

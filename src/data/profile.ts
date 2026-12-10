@@ -120,6 +120,27 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "blade",
+    title: "Blade",
+    subtitle: {
+      zh: "给编程 Agent 的 Java 全栈框架",
+      en: "Full-Stack Java Framework for Coding Agents",
+    },
+    description: {
+      zh: "说出你要做什么，一小时后它已经上线。内置 Java 27、Postgres、类型化 React 页面、启动前 SQL 核对、断点续跑任务与开箱即用 MCP，1 容器即可让 Claude Code / Codex / Gemini 稳定交付生产应用，累计 5,865+ Stars。",
+      en: "Say what you want to build. An hour later it's online. Full-stack Java for coding agents—bundling Java 27, Postgres, typed React pages, startup SQL checks, durable checkpoints, and built-in MCP in one project (5,865+★).",
+    },
+    category: "agent-mcp",
+    year: "2015–2026",
+    metric: "5.8k★ · Blade 3.0",
+    featured: true,
+    image: "/images/blade_hero.webp",
+    visualType: "blade",
+    liveUrl: "https://bladejava.dev",
+    repoUrl: "https://github.com/lets-blade/blade",
+    stack: ["Java 27", "Postgres", "Typed React", "Durable Jobs", "MCP"],
+  },
+  {
     id: "little-years",
     title: "少走弯路 · Little Years",
     subtitle: {
@@ -378,25 +399,6 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Nuxt", "NES.css", "AI SDK"],
   },
   {
-    id: "blade",
-    title: "Blade Framework",
-    subtitle: {
-      zh: "轻量、优雅、高性能的 Java Web MVC 框架",
-      en: "Lightning-Fast & Elegant Java MVC Framework",
-    },
-    description: {
-      zh: "基于 Netty 打造的零侵入轻量级 Java MVC 框架，无需复杂 XML 配置即可开箱构建高性能 Web 服务，收获全球开发者 5,866+ Stars。",
-      en: "A minimalist, Netty-powered Java MVC web framework engineered for speed and elegance — loved by developers with 5,866+ GitHub stars.",
-    },
-    category: "oss",
-    year: "2015–2024",
-    metric: "5,866★ · Java OSS",
-    featured: false,
-    visualType: "blade",
-    repoUrl: "https://github.com/lets-blade/blade",
-    stack: ["Java", "Netty", "MVC", "Open Source"],
-  },
-  {
     id: "tale",
     title: "Tale Blog Engine",
     subtitle: {
@@ -421,17 +423,17 @@ export const OSS_LEDGER: OssRepoItem[] = [
   {
     fullName: "lets-blade/blade",
     url: "https://github.com/lets-blade/blade",
-    stars: 5866,
-    forks: 1218,
+    stars: 5865,
+    forks: 1150,
     summary: {
-      zh: "基于 Netty 的轻量高性能 Java MVC Web 框架",
-      en: "Lightning-fast, minimalist MVC web framework for Java",
+      zh: "给编程 Agent 的 Java 全栈框架：Postgres、类型化 React、断点续跑与内置 MCP",
+      en: "Full-stack Java for coding agents: Postgres, typed React, durable jobs & built-in MCP",
     },
     languages: [
       { name: "Java", pct: 94, color: "#b07219" },
-      { name: "HTML", pct: 6, color: "#e34c26" },
+      { name: "TypeScript", pct: 6, color: "#3178c6" },
     ],
-    era: "OSS Flagship",
+    era: "3.0 · AI Era",
   },
   {
     fullName: "otale/tale",
@@ -539,6 +541,10 @@ export const TIMELINE: TimelineEra[] = [
       en: "Fully transitioned into agentic software engineering — orchestrating multi-agent harnesses, MCP servers, Agent Skills, and shipping AI-native products at 34.8k+ annual contribution velocity.",
     },
     highlights: [
+      {
+        zh: "将 5.8k★ 开源框架 Blade 重构演进为 Blade 3.0（bladejava.dev）——给编程 Agent 的全栈 Java 框架（启动前 SQL 核对 + 断点续跑 + 内置 MCP）",
+        en: "Re-architected the 5.8k★ Blade framework into Blade 3.0 (bladejava.dev)—a full-stack Java framework built for coding agents with startup SQL checks, durable jobs & built-in MCP",
+      },
       {
         zh: "构建 Artifox（artifox.app），面向创作者与个人品牌的 AI 图像视频工作台",
         en: "Built Artifox (artifox.app), an AI image & video studio for creators and personal brands",
