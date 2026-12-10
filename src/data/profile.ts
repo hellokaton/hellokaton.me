@@ -315,7 +315,7 @@ export const PROJECTS: ProjectItem[] = [
     metric: "Live Product",
     featured: false,
     image: "/images/bioify_hero.webp",
-    liveUrl: "https://bioify.co",
+    liveUrl: "https://bioify.hellokaton.me",
     stack: ["Next.js", "Hono", "AI SDK", "shadcn/ui"],
   },
   {
