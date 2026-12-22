@@ -3,6 +3,12 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://hellokaton.me/sitemap.xml
+Sitemap: https://bioify.hellokaton.me/sitemap.xml
+Sitemap: https://namesage.hellokaton.me/sitemap.xml
+Sitemap: https://rmbg.hellokaton.me/sitemap.xml
+Sitemap: https://yingshu.hellokaton.me/sitemap.xml
+Sitemap: https://little-years.hellokaton.me/sitemap.xml
+Sitemap: https://y2k-agent-themes.hellokaton.me/sitemap.xml
 
 # Assets
 Allow: /favicons/

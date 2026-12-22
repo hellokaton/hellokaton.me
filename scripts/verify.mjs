@@ -202,6 +202,15 @@ if (sitemapUrls.length === 0) {
       seoFailures++;
     }
 
+    const description =
+      html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    if (description.length < 110 || description.length > 160) {
+      fail(
+        `Meta description on ${htmlFile} is ${description.length} chars (Ahrefs flags < 110 or > 160)`,
+      );
+      seoFailures++;
+    }
+
     const hreflangs = [
       ...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g),
     ];

@@ -38,6 +38,11 @@
 	@immutable path /_astro/* /fonts/* /images/* /favicons/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
+	# HTML: let the edge serve it; without this every request goes back to the Los Angeles origin.
+	# s-maxage stays short because deploys do not purge the edge.
+	@html path / /en/ /zh/projects/ /en/projects/
+	header @html Cache-Control "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
+
 	encode {
 		gzip
 		zstd
