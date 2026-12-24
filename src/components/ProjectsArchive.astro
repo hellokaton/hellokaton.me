@@ -21,6 +21,8 @@ const CATEGORY_BADGE: Record<ProjectCategory, string> = {
   "agent-mcp":
     "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
   "dev-tool": "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-400",
+  "content-site":
+    "border-[var(--border-strong)] bg-[var(--surface-alt)] text-[var(--fg)]",
   oss: "border-[var(--border-strong)] bg-[var(--surface-alt)] text-[var(--fg-muted)]",
 };
 
@@ -30,6 +32,7 @@ const labels: Record<"all" | ProjectCategory, string> = zh
       "ai-product": "AI 产品",
       "agent-mcp": "Agent & MCP",
       "dev-tool": "开发工具",
+      "content-site": "内容站",
       oss: "开源经典",
     }
   : {
@@ -37,6 +40,7 @@ const labels: Record<"all" | ProjectCategory, string> = zh
       "ai-product": "AI Products",
       "agent-mcp": "Agents & MCP",
       "dev-tool": "Dev Tools",
+      "content-site": "Content",
       oss: "Open Source",
     };
 
@@ -45,6 +49,7 @@ const categories = [
   "ai-product",
   "agent-mcp",
   "dev-tool",
+  "content-site",
   "oss",
 ] as const;
 ---

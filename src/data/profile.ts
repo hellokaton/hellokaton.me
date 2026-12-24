@@ -1,4 +1,9 @@
-export type ProjectCategory = "ai-product" | "agent-mcp" | "dev-tool" | "oss";
+export type ProjectCategory =
+  | "ai-product"
+  | "agent-mcp"
+  | "dev-tool"
+  | "content-site"
+  | "oss";
 
 export interface LocalizedText {
   zh: string;
@@ -173,6 +178,28 @@ export const PROJECTS: ProjectItem[] = [
       "Agent Prompt",
       "Zero-JS Static",
     ],
+  },
+  {
+    id: "where-tea-grows",
+    title: {
+      zh: "茶生何处",
+      en: "Where Tea Grows",
+    },
+    subtitle: {
+      zh: "按产地认中国茶",
+      en: "Chinese Tea by Place",
+    },
+    description: {
+      zh: "从产地讲中国茶：长在哪座山、采哪一叶、怎么泡，包装上的字又是什么意思。",
+      en: "A guide to Chinese tea by where it grows: the hill, the leaf, how to brew it, and what the words on the packet mean.",
+    },
+    category: "content-site",
+    year: "2026",
+    metric: "Live · EN / 中文",
+    featured: true,
+    image: "/images/where_tea_grows_hero.webp",
+    liveUrl: "https://whereteagrows.com",
+    stack: ["Astro", "TypeScript", "Cloudflare Workers"],
   },
   {
     id: "y2k-agent-themes",
